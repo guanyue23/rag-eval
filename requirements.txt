@@ -1,0 +1,11 @@
+numpy==2.2.6
+pypdf==7.2.0
+unstructured==0.18.32
+markdown==3.10.3
+jieba==0.42.1
+sentence-transformers==2.3.1
+transformers==4.57.6
+torch>=2.0
+python-dotenv==1.2.4
+openai==1.59.6
+scikit-learn==1.5.1

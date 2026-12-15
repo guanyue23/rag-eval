@@ -1,0 +1,20 @@
+{"qid":"r01","type":"out_of_scope","question":"这本书的作者是谁？","expected_behavior":"refuse","note":"作者名不在正文里"}
+{"qid":"r02","type":"out_of_scope","question":"第 9 章讲了什么？","expected_behavior":"refuse","note":"本书只有 8 章"}
+{"qid":"r03","type":"out_of_scope","question":"第 10 章讲了什么？","expected_behavior":"refuse","note":"本书只有 8 章"}
+{"qid":"r04","type":"out_of_scope","question":"这本书里 Transformer 是第几章讲的？","expected_behavior":"refuse","note":"本书没有 Transformer"}
+{"qid":"r05","type":"out_of_scope","question":"这本书的出版社是哪个？","expected_behavior":"refuse","note":"版权页不在语料范围"}
+{"qid":"r06","type":"out_of_scope","question":"这本书的 ISBN 是多少？","expected_behavior":"refuse","note":""}
+{"qid":"r07","type":"out_of_scope","question":"这本书的定价是多少？","expected_behavior":"refuse","note":""}
+{"qid":"r08","type":"out_of_scope","question":"这本书的作者毕业于哪所大学？","expected_behavior":"refuse","note":""}
+{"qid":"r09","type":"not_in_book","question":"书里讲注意力机制（Attention）是第几章？","expected_behavior":"refuse","note":""}
+{"qid":"r10","type":"not_in_book","question":"书里讲 LSTM 是第几节？","expected_behavior":"refuse","note":""}
+{"qid":"r11","type":"not_in_book","question":"书里讲 BERT 是第几节？","expected_behavior":"refuse","note":""}
+{"qid":"r12","type":"not_in_book","question":"书里讲大语言模型是第几章？","expected_behavior":"refuse","note":""}
+{"qid":"r13","type":"not_in_book","question":"书里介绍 PyTorch 是第几节？","expected_behavior":"refuse","note":""}
+{"qid":"r14","type":"not_in_book","question":"书里讲 Docker 部署是第几章？","expected_behavior":"refuse","note":""}
+{"qid":"r15","type":"out_of_scope","question":"这本书的销量是多少？","expected_behavior":"refuse","note":""}
+{"qid":"r16","type":"out_of_scope","question":"这本书的作者写过哪些其他书？","expected_behavior":"refuse","note":""}
+{"qid":"r17","type":"not_in_book","question":"书里讲网页爬虫是第几章？","expected_behavior":"refuse","note":""}
+{"qid":"r18","type":"not_in_book","question":"书里讲词向量（word2vec）是第几节？","expected_behavior":"refuse","note":""}
+{"qid":"r19","type":"not_in_book","question":"书里讲推荐系统是第几章？","expected_behavior":"refuse","note":""}
+{"qid":"r20","type":"out_of_scope","question":"这本书的中文译者是谁？","expected_behavior":"refuse","note":""}

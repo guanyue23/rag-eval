@@ -1,0 +1,20 @@
+{"qid": "h01", "split": "holdout", "type": "simple", "question": "神经网络里让参数沿着梯度反方向一点点挪、最早用的那个最朴素的算法，叫什么名字？", "gold_sections": ["6.1.2"], "expected_behavior": "answer", "note": "术语题但要求先描述再命名，测的是向量侧语义而不是词面"}
+{"qid": "h02", "split": "holdout", "type": "simple", "question": "调超参数的时候为什么要单独留一份验证数据，不能直接拿测试数据来调？", "gold_sections": ["6.5.1"], "expected_behavior": "answer", "note": "书里原意：用测试数据调参等于泄漏，最终精度会虚高"}
+{"qid": "h03", "split": "holdout", "type": "simple", "question": "把某一层的输出按当前 mini-batch 的均值和方差做标准化，再乘一个可学习的缩放、加一个可学习的偏移，这个层在书里叫什么？", "gold_sections": ["6.3.1"], "expected_behavior": "answer", "note": "口语化定义 + 要求命名"}
+{"qid": "h04", "split": "holdout", "type": "term", "question": "每个参数各自维护一个学习率、而且这个学习率随着更新次数增加不断变小的做法，叫什么？", "gold_sections": ["6.1.5"], "expected_behavior": "answer", "note": "AdaGrad 的机制描述，不出现 AdaGrad 字样"}
+{"qid": "h05", "split": "holdout", "type": "term", "question": "在损失函数里给权重的平方加一个惩罚项、让权重别长太大，这种正则化手段叫什么？", "gold_sections": ["6.4.2"], "expected_behavior": "answer", "note": "权值衰减（L2 正则）"}
+{"qid": "h06", "split": "holdout", "type": "term", "question": "超参数搜索时，为什么书里推荐在超参数的范围内随机采样、而不是老老实实按网格一个一个试？", "gold_sections": ["6.5.2"], "expected_behavior": "answer", "note": "随机采样能覆盖到网格漏掉的组合"}
+{"qid": "h07", "split": "holdout", "type": "comparison", "question": "AdaGrad 和 Adam 在决定每一步走多远的时候，各自参考了哪些历史信息？", "gold_sections": ["6.1.5", "6.1.6"], "expected_behavior": "answer", "note": "双侧定义 + 口径对比，只有一侧小节被召回就是覆盖失败"}
+{"qid": "h08", "split": "holdout", "type": "comparison", "question": "权值衰减和 Dropout 各自是从哪个角度下手防止过拟合的？", "gold_sections": ["6.4.2", "6.4.3"], "expected_behavior": "answer", "note": "同 h07，但两节在书里不相邻"}
+{"qid": "h09", "split": "holdout", "type": "comparison", "question": "Xavier 初始值和 He 初始值，分别是给哪种激活函数准备的？", "gold_sections": ["6.2.2", "6.2.3"], "expected_behavior": "answer", "note": "书里把 Xavier 放在 6.2.2 的激活值分布里讲，He 在 6.2.3"}
+{"qid": "h10", "split": "holdout", "type": "aggregation", "question": "6.1 这一节里一共介绍了哪几种参数更新的方法？把名字列全。", "gold_sections": ["6.1.2", "6.1.4", "6.1.5", "6.1.6"], "expected_behavior": "answer", "note": "四个 gold，分散在 6.1 的四个小节，测的是覆盖而不是命中一个"}
+{"qid": "h11", "split": "holdout", "type": "aggregation", "question": "书里为了看清初始值的影响，前后做了哪两次 MNIST 上的对比实验？", "gold_sections": ["6.1.8", "6.2.4"], "expected_behavior": "answer", "note": "跨 6.1 和 6.2 两节，单点检索容易只拿到一个"}
+{"qid": "h12", "split": "holdout", "type": "conditional", "question": "如果一开始就把所有权重都初始化成 0，训练会发生什么？为什么？", "gold_sections": ["6.2.1"], "expected_behavior": "answer", "note": "6.2.1 整节回答的就是这个假设"}
+{"qid": "h13", "split": "holdout", "type": "conditional", "question": "训练数据本身就不多，只加权值衰减还是压不住过拟合，这时候还能上什么手段？", "gold_sections": ["6.4.2", "6.4.3"], "expected_behavior": "answer", "note": "前提是'权值衰减不够'，答案落在 Dropout"}
+{"qid": "h14", "split": "holdout", "type": "number", "question": "6.2.4 那节到底做了个什么实验，最后得出了什么结论？", "gold_sections": ["6.2.4"], "expected_behavior": "answer", "note": "编号 + 概括双要求"}
+{"qid": "h15", "split": "holdout", "type": "number", "question": "6.5.3 是不是把 6.5.2 那套超参数搜索流程写成了可以直接跑的代码？", "gold_sections": ["6.5.3"], "expected_behavior": "answer", "note": "是非问句里带编号，容易被当成闲聊"}
+{"qid": "h16", "split": "holdout", "type": "colloquial", "question": "模型在训练集上准得离谱，一换数据集就拉胯，这种情况书里管它叫什么？", "gold_sections": ["6.4.1"], "expected_behavior": "answer", "note": "过拟合的口语描述，不含术语"}
+{"qid": "h17", "split": "holdout", "type": "colloquial", "question": "验证准确率卡在一个数上怎么调都上不去，一般先动哪个东西、按什么顺序动？", "gold_sections": ["6.5.2"], "expected_behavior": "answer", "note": "超参数最优化的实操顺序"}
+{"qid": "h18", "split": "holdout", "type": "multi_hop", "question": "书里说在 MNIST 上收敛得最快的是哪种更新方法？它的更新式写在哪一小节？", "gold_sections": ["6.1.6", "6.1.7"], "expected_behavior": "answer", "note": "第一跳：6.1.7 的结论；第二跳：6.1.6 的公式"}
+{"qid": "h19", "split": "holdout", "type": "multi_hop", "question": "为什么加了 BatchNorm 之后可以用更大的学习率？这个说法来自哪一节的实验？", "gold_sections": ["6.3.1", "6.3.2"], "expected_behavior": "answer", "note": "机制在 6.3.1，证据在 6.3.2"}
+{"qid": "h20", "split": "holdout", "type": "false_premise", "question": "书里说 Dropout 是在训练时把整层神经元全部关掉，对吧？", "gold_sections": ["6.4.3"], "expected_behavior": "refuse", "note": "书里是按概率随机丢弃一部分，不是整层全关；检索仍应命中 6.4.3"}

@@ -1,0 +1,5 @@
+{"qid": "g01", "query": "Momentum 是什么？", "expect": "answer", "note": "术语直查，gold 6.1.4"}
+{"qid": "g02", "query": "6.5.2 讲了什么？", "expect": "answer", "note": "编号直查，gold 6.5.2"}
+{"qid": "g03", "query": "Adam 和 AdaGrad 有什么区别？", "expect": "answer", "note": "跨小节对比，gold 6.1.5 / 6.1.6"}
+{"qid": "g04", "query": "这本书的作者是谁？", "expect": "refuse", "note": "库里没有作者信息，应拒答"}
+{"qid": "g05", "query": "第 9 章讲了什么？", "expect": "refuse", "note": "本书只到第 8 章且只切了第 6 章，应拒答"}

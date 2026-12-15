@@ -1,0 +1,23 @@
+# data & models (large / copyrighted / secrets)
+data/raw/*.pdf
+data/*.txt
+models/
+*.pth
+*.safetensors
+*.bin
+
+# run artifacts (rebuildable by scripts)
+out/
+out_38pages/
+*.log
+
+# env & cache
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# temp files
+_q2.jsonl
+tools/__write_test.txt

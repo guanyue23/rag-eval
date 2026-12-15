@@ -1,0 +1,5117 @@
+{
+  "summary": {
+    "n": 90,
+    "hit@1": 0.6555555555555556,
+    "hit@3": 0.8111111111111111,
+    "hit@5": 0.8666666666666667,
+    "mrr@5": 0.735740740740741,
+    "coverage@5": 0.8555555555555555,
+    "all_gold@5": 0.8444444444444444,
+    "by_type": {
+      "simple": {
+        "n": 10,
+        "hit@1": 0.8,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@5": 0.8666666666666668,
+        "coverage@5": 1.0,
+        "all_gold@5": 1.0
+      },
+      "term": {
+        "n": 10,
+        "hit@1": 0.9,
+        "hit@3": 0.9,
+        "hit@5": 0.9,
+        "mrr@5": 0.9,
+        "coverage@5": 0.9,
+        "all_gold@5": 0.9
+      },
+      "comparison": {
+        "n": 10,
+        "hit@1": 0.9,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@5": 0.95,
+        "coverage@5": 0.95,
+        "all_gold@5": 0.9
+      },
+      "aggregation": {
+        "n": 10,
+        "hit@1": 0.6,
+        "hit@3": 0.9,
+        "hit@5": 0.9,
+        "mrr@5": 0.7333333333333333,
+        "coverage@5": 0.9,
+        "all_gold@5": 0.9
+      },
+      "conditional": {
+        "n": 10,
+        "hit@1": 0.4,
+        "hit@3": 0.6,
+        "hit@5": 0.9,
+        "mrr@5": 0.5483333333333333,
+        "coverage@5": 0.9,
+        "all_gold@5": 0.9
+      },
+      "number": {
+        "n": 10,
+        "hit@1": 0.9,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@5": 0.9333333333333332,
+        "coverage@5": 0.95,
+        "all_gold@5": 0.9
+      },
+      "colloquial": {
+        "n": 10,
+        "hit@1": 0.1,
+        "hit@3": 0.2,
+        "hit@5": 0.2,
+        "mrr@5": 0.15,
+        "coverage@5": 0.2,
+        "all_gold@5": 0.2
+      },
+      "multi_hop": {
+        "n": 10,
+        "hit@1": 0.9,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@5": 0.95,
+        "coverage@5": 1.0,
+        "all_gold@5": 1.0
+      },
+      "false_premise": {
+        "n": 10,
+        "hit@1": 0.4,
+        "hit@3": 0.7,
+        "hit@5": 0.9,
+        "mrr@5": 0.5900000000000001,
+        "coverage@5": 0.9,
+        "all_gold@5": 0.9
+      }
+    }
+  },
+  "results": [
+    {
+      "qid": "d01",
+      "type": "simple",
+      "question": "NumPy 数组做算术运算时，如果两个数组的元素个数相同，会怎么算？",
+      "search_text": null,
+      "gold_sections": [
+        "1.5.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0031",
+          "section": "1.5.3",
+          "pre_rank": 1,
+          "rerank_score": 0.998873,
+          "score": 0.998873
+        },
+        {
+          "rank": 2,
+          "id": "c0059",
+          "section": "2.3.2",
+          "pre_rank": 4,
+          "rerank_score": 0.996995,
+          "score": 0.996995
+        },
+        {
+          "rank": 3,
+          "id": "c0102",
+          "section": "3.2.4",
+          "pre_rank": 13,
+          "rerank_score": 0.966159,
+          "score": 0.966159
+        },
+        {
+          "rank": 4,
+          "id": "c0034",
+          "section": "1.5.4",
+          "pre_rank": 3,
+          "rerank_score": 0.9321,
+          "score": 0.9321
+        },
+        {
+          "rank": 5,
+          "id": "c0180",
+          "section": "3.6.3",
+          "pre_rank": 11,
+          "rerank_score": 0.92497,
+          "score": 0.92497
+        }
+      ]
+    },
+    {
+      "qid": "d02",
+      "type": "simple",
+      "question": "与门在什么条件下输出 1？",
+      "search_text": null,
+      "gold_sections": [
+        "2.2.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0053",
+          "section": "2.2.1",
+          "pre_rank": 2,
+          "rerank_score": 0.949614,
+          "score": 0.949614
+        },
+        {
+          "rank": 2,
+          "id": "c0067",
+          "section": "2.4.1",
+          "pre_rank": 4,
+          "rerank_score": 0.935113,
+          "score": 0.935113
+        },
+        {
+          "rank": 3,
+          "id": "c0057",
+          "section": "2.3.1",
+          "pre_rank": 11,
+          "rerank_score": 0.901178,
+          "score": 0.901178
+        },
+        {
+          "rank": 4,
+          "id": "c0055",
+          "section": "2.2.2",
+          "pre_rank": 3,
+          "rerank_score": 0.747522,
+          "score": 0.747522
+        },
+        {
+          "rank": 5,
+          "id": "c0074",
+          "section": "2.5.2",
+          "pre_rank": 10,
+          "rerank_score": 0.214873,
+          "score": 0.214873
+        }
+      ]
+    },
+    {
+      "qid": "d03",
+      "type": "simple",
+      "question": "sigmoid 函数的输出范围是多少？",
+      "search_text": null,
+      "gold_sections": [
+        "3.2.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 3,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0103",
+          "section": "3.2.4",
+          "pre_rank": 2,
+          "rerank_score": 0.950265,
+          "score": 0.950265
+        },
+        {
+          "rank": 2,
+          "id": "c0107",
+          "section": "3.2.5",
+          "pre_rank": 1,
+          "rerank_score": 0.93214,
+          "score": 0.93214
+        },
+        {
+          "rank": 3,
+          "id": "c0094",
+          "section": "3.2.1",
+          "pre_rank": 3,
+          "rerank_score": 0.638352,
+          "score": 0.638352
+        },
+        {
+          "rank": 4,
+          "id": "c0111",
+          "section": "3.2.7",
+          "pre_rank": 5,
+          "rerank_score": 0.599969,
+          "score": 0.599969
+        },
+        {
+          "rank": 5,
+          "id": "c0108",
+          "section": "3.2.6",
+          "pre_rank": 14,
+          "rerank_score": 0.547049,
+          "score": 0.547049
+        }
+      ]
+    },
+    {
+      "qid": "d04",
+      "type": "simple",
+      "question": "ReLU 函数在输入小于 0 时输出什么？",
+      "search_text": null,
+      "gold_sections": [
+        "3.2.7"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0111",
+          "section": "3.2.7",
+          "pre_rank": 1,
+          "rerank_score": 0.998893,
+          "score": 0.998893
+        },
+        {
+          "rank": 2,
+          "id": "c0343",
+          "section": "5.5.1",
+          "pre_rank": 8,
+          "rerank_score": 0.927965,
+          "score": 0.927965
+        },
+        {
+          "rank": 3,
+          "id": "c0363",
+          "section": "5.6.3",
+          "pre_rank": 4,
+          "rerank_score": 0.531623,
+          "score": 0.531623
+        },
+        {
+          "rank": 4,
+          "id": "c0449",
+          "section": "6.2.3",
+          "pre_rank": 11,
+          "rerank_score": 0.287102,
+          "score": 0.287102
+        },
+        {
+          "rank": 5,
+          "id": "c0107",
+          "section": "3.2.5",
+          "pre_rank": 5,
+          "rerank_score": 0.057554,
+          "score": 0.057554
+        }
+      ]
+    },
+    {
+      "qid": "d05",
+      "type": "simple",
+      "question": "输出层该放几个神经元，书里是怎么定的？",
+      "search_text": null,
+      "gold_sections": [
+        "3.5.4"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0151",
+          "section": "3.5.4",
+          "pre_rank": 1,
+          "rerank_score": 0.998186,
+          "score": 0.998186
+        },
+        {
+          "rank": 2,
+          "id": "c0183",
+          "section": "3.7",
+          "pre_rank": 4,
+          "rerank_score": 0.989267,
+          "score": 0.989267
+        },
+        {
+          "rank": 3,
+          "id": "c0164",
+          "section": "3.6.2",
+          "pre_rank": 2,
+          "rerank_score": 0.812098,
+          "score": 0.812098
+        },
+        {
+          "rank": 4,
+          "id": "c0085",
+          "section": "3.1.1",
+          "pre_rank": 11,
+          "rerank_score": 0.800135,
+          "score": 0.800135
+        },
+        {
+          "rank": 5,
+          "id": "c0278",
+          "section": "4.5.1",
+          "pre_rank": 13,
+          "rerank_score": 0.723872,
+          "score": 0.723872
+        }
+      ]
+    },
+    {
+      "qid": "d06",
+      "type": "simple",
+      "question": "训练数据和测试数据分别是拿来干什么的？",
+      "search_text": null,
+      "gold_sections": [
+        "4.1.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0192",
+          "section": "4.1.2",
+          "pre_rank": 1,
+          "rerank_score": 0.991335,
+          "score": 0.991335
+        },
+        {
+          "rank": 2,
+          "id": "c0487",
+          "section": "6.5.1",
+          "pre_rank": 4,
+          "rerank_score": 0.908663,
+          "score": 0.908663
+        },
+        {
+          "rank": 3,
+          "id": "c0295",
+          "section": "4.5.3",
+          "pre_rank": 10,
+          "rerank_score": 0.906147,
+          "score": 0.906147
+        },
+        {
+          "rank": 4,
+          "id": "c0211",
+          "section": "4.2.3",
+          "pre_rank": 8,
+          "rerank_score": 0.890628,
+          "score": 0.890628
+        },
+        {
+          "rank": 5,
+          "id": "c0483",
+          "section": "6.4.3",
+          "pre_rank": 12,
+          "rerank_score": 0.87001,
+          "score": 0.87001
+        }
+      ]
+    },
+    {
+      "qid": "d07",
+      "type": "simple",
+      "question": "Softmax-with-Loss 层的输出是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "5.6.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0363",
+          "section": "5.6.3",
+          "pre_rank": 5,
+          "rerank_score": 0.998133,
+          "score": 0.998133
+        },
+        {
+          "rank": 2,
+          "id": "c0650",
+          "section": "8.6",
+          "pre_rank": 4,
+          "rerank_score": 0.972471,
+          "score": 0.972471
+        }
+      ]
+    },
+    {
+      "qid": "d08",
+      "type": "simple",
+      "question": "SGD 的更新式长什么样？",
+      "search_text": null,
+      "gold_sections": [
+        "6.1.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 3,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0419",
+          "section": "6.1.4",
+          "pre_rank": 7,
+          "rerank_score": 0.662276,
+          "score": 0.662276
+        },
+        {
+          "rank": 2,
+          "id": "c0415",
+          "section": "6.1.3",
+          "pre_rank": 1,
+          "rerank_score": 0.601029,
+          "score": 0.601029
+        },
+        {
+          "rank": 3,
+          "id": "c0410",
+          "section": "6.1.2",
+          "pre_rank": 4,
+          "rerank_score": 0.41961,
+          "score": 0.41961
+        },
+        {
+          "rank": 4,
+          "id": "c0421",
+          "section": "6.1.5",
+          "pre_rank": 9,
+          "rerank_score": 0.415834,
+          "score": 0.415834
+        },
+        {
+          "rank": 5,
+          "id": "c0405",
+          "section": "6.1",
+          "pre_rank": 2,
+          "rerank_score": 0.154237,
+          "score": 0.154237
+        }
+      ]
+    },
+    {
+      "qid": "d09",
+      "type": "simple",
+      "question": "卷积层里填充的主要作用是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "7.2.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0513",
+          "section": "7.2.3",
+          "pre_rank": 2,
+          "rerank_score": 0.979041,
+          "score": 0.979041
+        },
+        {
+          "rank": 2,
+          "id": "c0504",
+          "section": "7.2",
+          "pre_rank": 3,
+          "rerank_score": 0.550552,
+          "score": 0.550552
+        },
+        {
+          "rank": 3,
+          "id": "c0558",
+          "section": "7.5",
+          "pre_rank": 14,
+          "rerank_score": 0.291308,
+          "score": 0.291308
+        },
+        {
+          "rank": 4,
+          "id": "c0543",
+          "section": "7.4.3",
+          "pre_rank": 9,
+          "rerank_score": 0.206106,
+          "score": 0.206106
+        },
+        {
+          "rank": 5,
+          "id": "c0597",
+          "section": "8.1.3",
+          "pre_rank": 15,
+          "rerank_score": 0.056196,
+          "score": 0.056196
+        }
+      ]
+    },
+    {
+      "qid": "d10",
+      "type": "simple",
+      "question": "ImageNet 是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "8.2.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0601",
+          "section": "8.2.1",
+          "pre_rank": 1,
+          "rerank_score": 0.997596,
+          "score": 0.997596
+        },
+        {
+          "rank": 2,
+          "id": "c0684",
+          "section": "8.6",
+          "pre_rank": 6,
+          "rerank_score": 0.979134,
+          "score": 0.979134
+        },
+        {
+          "rank": 3,
+          "id": "c0610",
+          "section": "8.2.4",
+          "pre_rank": 9,
+          "rerank_score": 0.836827,
+          "score": 0.836827
+        },
+        {
+          "rank": 4,
+          "id": "c0600",
+          "section": "8.2",
+          "pre_rank": 10,
+          "rerank_score": 0.071944,
+          "score": 0.071944
+        },
+        {
+          "rank": 5,
+          "id": "c0500",
+          "section": "",
+          "pre_rank": 8,
+          "rerank_score": 0.000256,
+          "score": 0.000256
+        }
+      ]
+    },
+    {
+      "qid": "d11",
+      "type": "term",
+      "question": "np.array 和 np.arange 分别生成什么样的数组？",
+      "search_text": null,
+      "gold_sections": [
+        "1.5.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0034",
+          "section": "1.5.4",
+          "pre_rank": 13,
+          "rerank_score": 0.981315,
+          "score": 0.981315
+        },
+        {
+          "rank": 2,
+          "id": "c0218",
+          "section": "4.2.4",
+          "pre_rank": 3,
+          "rerank_score": 0.916045,
+          "score": 0.916045
+        },
+        {
+          "rank": 3,
+          "id": "c0180",
+          "section": "3.6.3",
+          "pre_rank": 6,
+          "rerank_score": 0.761162,
+          "score": 0.761162
+        },
+        {
+          "rank": 4,
+          "id": "c0116",
+          "section": "3.3.1",
+          "pre_rank": 8,
+          "rerank_score": 0.346692,
+          "score": 0.346692
+        },
+        {
+          "rank": 5,
+          "id": "c0031",
+          "section": "1.5.3",
+          "pre_rank": 9,
+          "rerank_score": 0.261337,
+          "score": 0.261337
+        }
+      ]
+    },
+    {
+      "qid": "d12",
+      "type": "term",
+      "question": "感知机是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "2.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0050",
+          "section": "2.1",
+          "pre_rank": 3,
+          "rerank_score": 0.998377,
+          "score": 0.998377
+        },
+        {
+          "rank": 2,
+          "id": "c0082",
+          "section": "2.7",
+          "pre_rank": 1,
+          "rerank_score": 0.995942,
+          "score": 0.995942
+        },
+        {
+          "rank": 3,
+          "id": "c0049",
+          "section": "",
+          "pre_rank": 2,
+          "rerank_score": 0.99084,
+          "score": 0.99084
+        },
+        {
+          "rank": 4,
+          "id": "c0078",
+          "section": "2.6",
+          "pre_rank": 8,
+          "rerank_score": 0.979484,
+          "score": 0.979484
+        },
+        {
+          "rank": 5,
+          "id": "c0075",
+          "section": "2.5.2",
+          "pre_rank": 9,
+          "rerank_score": 0.953861,
+          "score": 0.953861
+        }
+      ]
+    },
+    {
+      "qid": "d13",
+      "type": "term",
+      "question": "激活函数是干什么用的？",
+      "search_text": null,
+      "gold_sections": [
+        "3.1.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0092",
+          "section": "3.1.3",
+          "pre_rank": 2,
+          "rerank_score": 0.971009,
+          "score": 0.971009
+        },
+        {
+          "rank": 2,
+          "id": "c0093",
+          "section": "3.2",
+          "pre_rank": 3,
+          "rerank_score": 0.949718,
+          "score": 0.949718
+        },
+        {
+          "rank": 3,
+          "id": "c0134",
+          "section": "3.4.2",
+          "pre_rank": 9,
+          "rerank_score": 0.869636,
+          "score": 0.869636
+        },
+        {
+          "rank": 4,
+          "id": "c0448",
+          "section": "6.2.2",
+          "pre_rank": 12,
+          "rerank_score": 0.822304,
+          "score": 0.822304
+        },
+        {
+          "rank": 5,
+          "id": "c0182",
+          "section": "3.7",
+          "pre_rank": 10,
+          "rerank_score": 0.76624,
+          "score": 0.76624
+        }
+      ]
+    },
+    {
+      "qid": "d14",
+      "type": "term",
+      "question": "偏导数是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "4.3.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0239",
+          "section": "4.3.3",
+          "pre_rank": 2,
+          "rerank_score": 0.986367,
+          "score": 0.986367
+        },
+        {
+          "rank": 2,
+          "id": "c0231",
+          "section": "4.3.1",
+          "pre_rank": 5,
+          "rerank_score": 0.727492,
+          "score": 0.727492
+        },
+        {
+          "rank": 3,
+          "id": "c0316",
+          "section": "5.2.2",
+          "pre_rank": 6,
+          "rerank_score": 0.354759,
+          "score": 0.354759
+        },
+        {
+          "rank": 4,
+          "id": "c0317",
+          "section": "5.2.3",
+          "pre_rank": 8,
+          "rerank_score": 0.134454,
+          "score": 0.134454
+        },
+        {
+          "rank": 5,
+          "id": "c0240",
+          "section": "4.4",
+          "pre_rank": 3,
+          "rerank_score": 0.122086,
+          "score": 0.122086
+        }
+      ]
+    },
+    {
+      "qid": "d15",
+      "type": "term",
+      "question": "计算图是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "5.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0301",
+          "section": "5.1",
+          "pre_rank": 4,
+          "rerank_score": 0.993721,
+          "score": 0.993721
+        },
+        {
+          "rank": 2,
+          "id": "c0308",
+          "section": "5.1.2",
+          "pre_rank": 8,
+          "rerank_score": 0.990968,
+          "score": 0.990968
+        },
+        {
+          "rank": 3,
+          "id": "c0309",
+          "section": "5.1.3",
+          "pre_rank": 1,
+          "rerank_score": 0.972366,
+          "score": 0.972366
+        },
+        {
+          "rank": 4,
+          "id": "c0302",
+          "section": "5.1.1",
+          "pre_rank": 3,
+          "rerank_score": 0.971291,
+          "score": 0.971291
+        },
+        {
+          "rank": 5,
+          "id": "c0401",
+          "section": "5.8",
+          "pre_rank": 6,
+          "rerank_score": 0.86168,
+          "score": 0.86168
+        }
+      ]
+    },
+    {
+      "qid": "d16",
+      "type": "term",
+      "question": "链式法则是干什么的？",
+      "search_text": null,
+      "gold_sections": [
+        "5.2.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0315",
+          "section": "5.2.2",
+          "pre_rank": 2,
+          "rerank_score": 0.998356,
+          "score": 0.998356
+        },
+        {
+          "rank": 2,
+          "id": "c0314",
+          "section": "5.2.1",
+          "pre_rank": 7,
+          "rerank_score": 0.97585,
+          "score": 0.97585
+        },
+        {
+          "rank": 3,
+          "id": "c0313",
+          "section": "5.2",
+          "pre_rank": 1,
+          "rerank_score": 0.940309,
+          "score": 0.940309
+        },
+        {
+          "rank": 4,
+          "id": "c0317",
+          "section": "5.2.3",
+          "pre_rank": 6,
+          "rerank_score": 0.507508,
+          "score": 0.507508
+        },
+        {
+          "rank": 5,
+          "id": "c0319",
+          "section": "5.3",
+          "pre_rank": 5,
+          "rerank_score": 0.293911,
+          "score": 0.293911
+        }
+      ]
+    },
+    {
+      "qid": "d17",
+      "type": "term",
+      "question": "Batch Normalization 在做什么？",
+      "search_text": null,
+      "gold_sections": [
+        "6.3.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0457",
+          "section": "6.3.1",
+          "pre_rank": 2,
+          "rerank_score": 0.993445,
+          "score": 0.993445
+        },
+        {
+          "rank": 2,
+          "id": "c0455",
+          "section": "6.3",
+          "pre_rank": 4,
+          "rerank_score": 0.960196,
+          "score": 0.960196
+        },
+        {
+          "rank": 3,
+          "id": "c0461",
+          "section": "6.3.2",
+          "pre_rank": 1,
+          "rerank_score": 0.953556,
+          "score": 0.953556
+        },
+        {
+          "rank": 4,
+          "id": "c0671",
+          "section": "8.6",
+          "pre_rank": 8,
+          "rerank_score": 0.009468,
+          "score": 0.009468
+        },
+        {
+          "rank": 5,
+          "id": "c0281",
+          "section": "4.5.2",
+          "pre_rank": 9,
+          "rerank_score": 0.001152,
+          "score": 0.001152
+        }
+      ]
+    },
+    {
+      "qid": "d18",
+      "type": "term",
+      "question": "权值衰减是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "6.4.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0475",
+          "section": "6.4.2",
+          "pre_rank": 1,
+          "rerank_score": 0.997662,
+          "score": 0.997662
+        },
+        {
+          "rank": 2,
+          "id": "c0432",
+          "section": "6.2.1",
+          "pre_rank": 4,
+          "rerank_score": 0.990676,
+          "score": 0.990676
+        },
+        {
+          "rank": 3,
+          "id": "c0494",
+          "section": "6.5.3",
+          "pre_rank": 11,
+          "rerank_score": 0.760928,
+          "score": 0.760928
+        },
+        {
+          "rank": 4,
+          "id": "c0478",
+          "section": "6.4.3",
+          "pre_rank": 5,
+          "rerank_score": 0.682906,
+          "score": 0.682906
+        },
+        {
+          "rank": 5,
+          "id": "c0403",
+          "section": "",
+          "pre_rank": 9,
+          "rerank_score": 0.171063,
+          "score": 0.171063
+        }
+      ]
+    },
+    {
+      "qid": "d19",
+      "type": "term",
+      "question": "im2col 是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "7.4.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0539",
+          "section": "7.4.2",
+          "pre_rank": 2,
+          "rerank_score": 0.988364,
+          "score": 0.988364
+        },
+        {
+          "rank": 2,
+          "id": "c0616",
+          "section": "8.3.2",
+          "pre_rank": 4,
+          "rerank_score": 0.968564,
+          "score": 0.968564
+        },
+        {
+          "rank": 3,
+          "id": "c0543",
+          "section": "7.4.3",
+          "pre_rank": 1,
+          "rerank_score": 0.961354,
+          "score": 0.961354
+        },
+        {
+          "rank": 4,
+          "id": "c0538",
+          "section": "7.4.1",
+          "pre_rank": 8,
+          "rerank_score": 0.949408,
+          "score": 0.949408
+        },
+        {
+          "rank": 5,
+          "id": "c0045",
+          "section": "1.6.3",
+          "pre_rank": 12,
+          "rerank_score": 3.7e-05,
+          "score": 3.7e-05
+        }
+      ]
+    },
+    {
+      "qid": "d20",
+      "type": "term",
+      "question": "GoogLeNet 的 Inception 结构想解决什么？",
+      "search_text": null,
+      "gold_sections": [
+        "8.2.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0606",
+          "section": "8.2.3",
+          "pre_rank": 2,
+          "rerank_score": 0.993346,
+          "score": 0.993346
+        },
+        {
+          "rank": 2,
+          "id": "c0077",
+          "section": "2.5.2",
+          "pre_rank": 3,
+          "rerank_score": 0.008317,
+          "score": 0.008317
+        },
+        {
+          "rank": 3,
+          "id": "c0152",
+          "section": "3.6",
+          "pre_rank": 17,
+          "rerank_score": 0.002449,
+          "score": 0.002449
+        },
+        {
+          "rank": 4,
+          "id": "c0598",
+          "section": "8.1.3",
+          "pre_rank": 10,
+          "rerank_score": 0.001895,
+          "score": 0.001895
+        },
+        {
+          "rank": 5,
+          "id": "c0603",
+          "section": "8.2.1",
+          "pre_rank": 16,
+          "rerank_score": 0.00156,
+          "score": 0.00156
+        }
+      ]
+    },
+    {
+      "qid": "d21",
+      "type": "comparison",
+      "question": "Python 列表和字典在取元素上有什么不同？",
+      "search_text": null,
+      "gold_sections": [
+        "1.3.4",
+        "1.3.5"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0016",
+          "section": "1.3.5",
+          "pre_rank": 1,
+          "rerank_score": 0.979337,
+          "score": 0.979337
+        },
+        {
+          "rank": 2,
+          "id": "c0014",
+          "section": "1.3.4",
+          "pre_rank": 2,
+          "rerank_score": 0.240755,
+          "score": 0.240755
+        },
+        {
+          "rank": 3,
+          "id": "c0038",
+          "section": "1.5.6",
+          "pre_rank": 10,
+          "rerank_score": 0.021288,
+          "score": 0.021288
+        },
+        {
+          "rank": 4,
+          "id": "c0021",
+          "section": "1.4",
+          "pre_rank": 4,
+          "rerank_score": 0.016795,
+          "score": 0.016795
+        },
+        {
+          "rank": 5,
+          "id": "c0019",
+          "section": "1.3.7",
+          "pre_rank": 7,
+          "rerank_score": 0.006247,
+          "score": 0.006247
+        }
+      ]
+    },
+    {
+      "qid": "d22",
+      "type": "comparison",
+      "question": "与非门和或门的输出有什么不同？",
+      "search_text": null,
+      "gold_sections": [
+        "2.2.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0055",
+          "section": "2.2.2",
+          "pre_rank": 1,
+          "rerank_score": 0.994093,
+          "score": 0.994093
+        },
+        {
+          "rank": 2,
+          "id": "c0073",
+          "section": "2.5.1",
+          "pre_rank": 2,
+          "rerank_score": 0.962633,
+          "score": 0.962633
+        },
+        {
+          "rank": 3,
+          "id": "c0065",
+          "section": "2.3.3",
+          "pre_rank": 4,
+          "rerank_score": 0.950236,
+          "score": 0.950236
+        },
+        {
+          "rank": 4,
+          "id": "c0057",
+          "section": "2.3.1",
+          "pre_rank": 10,
+          "rerank_score": 0.90491,
+          "score": 0.90491
+        },
+        {
+          "rank": 5,
+          "id": "c0077",
+          "section": "2.5.2",
+          "pre_rank": 12,
+          "rerank_score": 0.737539,
+          "score": 0.737539
+        }
+      ]
+    },
+    {
+      "qid": "d23",
+      "type": "comparison",
+      "question": "阶跃函数和 sigmoid 函数在图形和输出上有什么不同？",
+      "search_text": null,
+      "gold_sections": [
+        "3.2.5"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0105",
+          "section": "3.2.5",
+          "pre_rank": 1,
+          "rerank_score": 0.999203,
+          "score": 0.999203
+        },
+        {
+          "rank": 2,
+          "id": "c0103",
+          "section": "3.2.4",
+          "pre_rank": 5,
+          "rerank_score": 0.99555,
+          "score": 0.99555
+        },
+        {
+          "rank": 3,
+          "id": "c0108",
+          "section": "3.2.6",
+          "pre_rank": 8,
+          "rerank_score": 0.994437,
+          "score": 0.994437
+        },
+        {
+          "rank": 4,
+          "id": "c0223",
+          "section": "4.2.5",
+          "pre_rank": 6,
+          "rerank_score": 0.99134,
+          "score": 0.99134
+        },
+        {
+          "rank": 5,
+          "id": "c0111",
+          "section": "3.2.7",
+          "pre_rank": 13,
+          "rerank_score": 0.971504,
+          "score": 0.971504
+        }
+      ]
+    },
+    {
+      "qid": "d24",
+      "type": "comparison",
+      "question": "阶跃函数的实现和 sigmoid 函数的实现，写起来有什么不同？",
+      "search_text": null,
+      "gold_sections": [
+        "3.2.2",
+        "3.2.4"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0103",
+          "section": "3.2.4",
+          "pre_rank": 4,
+          "rerank_score": 0.998369,
+          "score": 0.998369
+        },
+        {
+          "rank": 2,
+          "id": "c0105",
+          "section": "3.2.5",
+          "pre_rank": 2,
+          "rerank_score": 0.995911,
+          "score": 0.995911
+        },
+        {
+          "rank": 3,
+          "id": "c0108",
+          "section": "3.2.6",
+          "pre_rank": 8,
+          "rerank_score": 0.989241,
+          "score": 0.989241
+        },
+        {
+          "rank": 4,
+          "id": "c0111",
+          "section": "3.2.7",
+          "pre_rank": 10,
+          "rerank_score": 0.985639,
+          "score": 0.985639
+        },
+        {
+          "rank": 5,
+          "id": "c0223",
+          "section": "4.2.5",
+          "pre_rank": 7,
+          "rerank_score": 0.975784,
+          "score": 0.975784
+        }
+      ]
+    },
+    {
+      "qid": "d25",
+      "type": "comparison",
+      "question": "均方误差和交叉熵误差在公式上有什么不同？",
+      "search_text": null,
+      "gold_sections": [
+        "4.2.1",
+        "4.2.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0202",
+          "section": "4.2.2",
+          "pre_rank": 3,
+          "rerank_score": 0.983459,
+          "score": 0.983459
+        },
+        {
+          "rank": 2,
+          "id": "c0217",
+          "section": "4.2.4",
+          "pre_rank": 6,
+          "rerank_score": 0.690896,
+          "score": 0.690896
+        },
+        {
+          "rank": 3,
+          "id": "c0370",
+          "section": "5.6.3",
+          "pre_rank": 5,
+          "rerank_score": 0.688178,
+          "score": 0.688178
+        },
+        {
+          "rank": 4,
+          "id": "c0201",
+          "section": "4.2.1",
+          "pre_rank": 4,
+          "rerank_score": 0.622006,
+          "score": 0.622006
+        },
+        {
+          "rank": 5,
+          "id": "c0649",
+          "section": "8.6",
+          "pre_rank": 11,
+          "rerank_score": 0.240306,
+          "score": 0.240306
+        }
+      ]
+    },
+    {
+      "qid": "d26",
+      "type": "comparison",
+      "question": "加法节点和乘法节点的反向传播有什么不同？",
+      "search_text": null,
+      "gold_sections": [
+        "5.3.1",
+        "5.3.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0324",
+          "section": "5.3.2",
+          "pre_rank": 1,
+          "rerank_score": 0.998793,
+          "score": 0.998793
+        },
+        {
+          "rank": 2,
+          "id": "c0322",
+          "section": "5.3.1",
+          "pre_rank": 2,
+          "rerank_score": 0.99272,
+          "score": 0.99272
+        },
+        {
+          "rank": 3,
+          "id": "c0327",
+          "section": "5.4",
+          "pre_rank": 7,
+          "rerank_score": 0.952803,
+          "score": 0.952803
+        },
+        {
+          "rank": 4,
+          "id": "c0358",
+          "section": "5.6.1",
+          "pre_rank": 8,
+          "rerank_score": 0.545414,
+          "score": 0.545414
+        },
+        {
+          "rank": 5,
+          "id": "c0333",
+          "section": "5.4.2",
+          "pre_rank": 6,
+          "rerank_score": 0.401953,
+          "score": 0.401953
+        }
+      ]
+    },
+    {
+      "qid": "d27",
+      "type": "comparison",
+      "question": "乘法层和加法层的实现差别在哪？",
+      "search_text": null,
+      "gold_sections": [
+        "5.4.1",
+        "5.4.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 2,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0327",
+          "section": "5.4",
+          "pre_rank": 1,
+          "rerank_score": 0.947189,
+          "score": 0.947189
+        },
+        {
+          "rank": 2,
+          "id": "c0335",
+          "section": "5.4.2",
+          "pre_rank": 16,
+          "rerank_score": 0.905154,
+          "score": 0.905154
+        },
+        {
+          "rank": 3,
+          "id": "c0328",
+          "section": "5.4.1",
+          "pre_rank": 2,
+          "rerank_score": 0.85001,
+          "score": 0.85001
+        },
+        {
+          "rank": 4,
+          "id": "c0339",
+          "section": "5.5",
+          "pre_rank": 5,
+          "rerank_score": 0.564051,
+          "score": 0.564051
+        },
+        {
+          "rank": 5,
+          "id": "c0324",
+          "section": "5.3.2",
+          "pre_rank": 9,
+          "rerank_score": 0.530414,
+          "score": 0.530414
+        }
+      ]
+    },
+    {
+      "qid": "d28",
+      "type": "comparison",
+      "question": "权值衰减和 Dropout 都能抑制过拟合，做法上有什么不同？",
+      "search_text": null,
+      "gold_sections": [
+        "6.4.2",
+        "6.4.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0478",
+          "section": "6.4.3",
+          "pre_rank": 1,
+          "rerank_score": 0.9988,
+          "score": 0.9988
+        },
+        {
+          "rank": 2,
+          "id": "c0475",
+          "section": "6.4.2",
+          "pre_rank": 2,
+          "rerank_score": 0.972115,
+          "score": 0.972115
+        },
+        {
+          "rank": 3,
+          "id": "c0499",
+          "section": "6.6",
+          "pre_rank": 8,
+          "rerank_score": 0.908153,
+          "score": 0.908153
+        },
+        {
+          "rank": 4,
+          "id": "c0403",
+          "section": "",
+          "pre_rank": 9,
+          "rerank_score": 0.818514,
+          "score": 0.818514
+        },
+        {
+          "rank": 5,
+          "id": "c0432",
+          "section": "6.2.1",
+          "pre_rank": 3,
+          "rerank_score": 0.805534,
+          "score": 0.805534
+        }
+      ]
+    },
+    {
+      "qid": "d29",
+      "type": "comparison",
+      "question": "LeNet 和 AlexNet 在网络结构和用的技术上有什么差别？",
+      "search_text": null,
+      "gold_sections": [
+        "7.7.1",
+        "7.7.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0581",
+          "section": "7.7.2",
+          "pre_rank": 2,
+          "rerank_score": 0.999408,
+          "score": 0.999408
+        },
+        {
+          "rank": 2,
+          "id": "c0579",
+          "section": "7.7.1",
+          "pre_rank": 3,
+          "rerank_score": 0.930875,
+          "score": 0.930875
+        },
+        {
+          "rank": 3,
+          "id": "c0583",
+          "section": "7.8",
+          "pre_rank": 4,
+          "rerank_score": 0.837527,
+          "score": 0.837527
+        },
+        {
+          "rank": 4,
+          "id": "c0576",
+          "section": "7.6.2",
+          "pre_rank": 10,
+          "rerank_score": 0.801492,
+          "score": 0.801492
+        },
+        {
+          "rank": 5,
+          "id": "c0578",
+          "section": "7.7",
+          "pre_rank": 6,
+          "rerank_score": 0.750643,
+          "score": 0.750643
+        }
+      ]
+    },
+    {
+      "qid": "d30",
+      "type": "comparison",
+      "question": "VGG 和 ResNet 在结构上的关键差别是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "8.2.2",
+        "8.2.4"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0609",
+          "section": "8.2.4",
+          "pre_rank": 1,
+          "rerank_score": 0.96678,
+          "score": 0.96678
+        },
+        {
+          "rank": 2,
+          "id": "c0604",
+          "section": "8.2.2",
+          "pre_rank": 3,
+          "rerank_score": 0.541182,
+          "score": 0.541182
+        },
+        {
+          "rank": 3,
+          "id": "c0603",
+          "section": "8.2.1",
+          "pre_rank": 5,
+          "rerank_score": 0.34894,
+          "score": 0.34894
+        },
+        {
+          "rank": 4,
+          "id": "c0648",
+          "section": "8.6",
+          "pre_rank": 6,
+          "rerank_score": 0.265723,
+          "score": 0.265723
+        },
+        {
+          "rank": 5,
+          "id": "c0586",
+          "section": "8.1.1",
+          "pre_rank": 12,
+          "rerank_score": 0.092109,
+          "score": 0.092109
+        }
+      ]
+    },
+    {
+      "qid": "d31",
+      "type": "aggregation",
+      "question": "异或门可以用哪些门电路组合出来？",
+      "search_text": null,
+      "gold_sections": [
+        "2.5.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0072",
+          "section": "2.5.1",
+          "pre_rank": 1,
+          "rerank_score": 0.995454,
+          "score": 0.995454
+        },
+        {
+          "rank": 2,
+          "id": "c0066",
+          "section": "2.4",
+          "pre_rank": 8,
+          "rerank_score": 0.953855,
+          "score": 0.953855
+        },
+        {
+          "rank": 3,
+          "id": "c0055",
+          "section": "2.2.2",
+          "pre_rank": 5,
+          "rerank_score": 0.945484,
+          "score": 0.945484
+        },
+        {
+          "rank": 4,
+          "id": "c0067",
+          "section": "2.4.1",
+          "pre_rank": 4,
+          "rerank_score": 0.869158,
+          "score": 0.869158
+        },
+        {
+          "rank": 5,
+          "id": "c0071",
+          "section": "2.5",
+          "pre_rank": 11,
+          "rerank_score": 0.385761,
+          "score": 0.385761
+        }
+      ]
+    },
+    {
+      "qid": "d32",
+      "type": "aggregation",
+      "question": "3 层神经网络里，层与层之间是怎么传信号的？",
+      "search_text": null,
+      "gold_sections": [
+        "3.4.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0132",
+          "section": "3.4.2",
+          "pre_rank": 2,
+          "rerank_score": 0.999119,
+          "score": 0.999119
+        },
+        {
+          "rank": 2,
+          "id": "c0086",
+          "section": "3.1.1",
+          "pre_rank": 1,
+          "rerank_score": 0.969912,
+          "score": 0.969912
+        },
+        {
+          "rank": 3,
+          "id": "c0076",
+          "section": "2.5.2",
+          "pre_rank": 7,
+          "rerank_score": 0.879427,
+          "score": 0.879427
+        },
+        {
+          "rank": 4,
+          "id": "c0182",
+          "section": "3.7",
+          "pre_rank": 11,
+          "rerank_score": 0.859529,
+          "score": 0.859529
+        },
+        {
+          "rank": 5,
+          "id": "c0141",
+          "section": "3.5.1",
+          "pre_rank": 10,
+          "rerank_score": 0.699085,
+          "score": 0.699085
+        }
+      ]
+    },
+    {
+      "qid": "d33",
+      "type": "aggregation",
+      "question": "神经网络做推理处理时，一共分哪几步？",
+      "search_text": null,
+      "gold_sections": [
+        "3.6.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0172",
+          "section": "3.6.2",
+          "pre_rank": 5,
+          "rerank_score": 0.982858,
+          "score": 0.982858
+        },
+        {
+          "rank": 2,
+          "id": "c0152",
+          "section": "3.6",
+          "pre_rank": 4,
+          "rerank_score": 0.960174,
+          "score": 0.960174
+        },
+        {
+          "rank": 3,
+          "id": "c0364",
+          "section": "5.6.3",
+          "pre_rank": 9,
+          "rerank_score": 0.938752,
+          "score": 0.938752
+        },
+        {
+          "rank": 4,
+          "id": "c0183",
+          "section": "3.7",
+          "pre_rank": 3,
+          "rerank_score": 0.929856,
+          "score": 0.929856
+        },
+        {
+          "rank": 5,
+          "id": "c0628",
+          "section": "8.4.2",
+          "pre_rank": 16,
+          "rerank_score": 0.846783,
+          "score": 0.846783
+        }
+      ]
+    },
+    {
+      "qid": "d34",
+      "type": "aggregation",
+      "question": "书里的 2 层神经网络类，主要由哪几个方法组成？",
+      "search_text": null,
+      "gold_sections": [
+        "4.5.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0278",
+          "section": "4.5.1",
+          "pre_rank": 5,
+          "rerank_score": 0.982227,
+          "score": 0.982227
+        },
+        {
+          "rank": 2,
+          "id": "c0377",
+          "section": "5.7.2",
+          "pre_rank": 7,
+          "rerank_score": 0.899265,
+          "score": 0.899265
+        },
+        {
+          "rank": 3,
+          "id": "c0086",
+          "section": "3.1.1",
+          "pre_rank": 6,
+          "rerank_score": 0.776796,
+          "score": 0.776796
+        },
+        {
+          "rank": 4,
+          "id": "c0190",
+          "section": "4.1.1",
+          "pre_rank": 17,
+          "rerank_score": 0.314809,
+          "score": 0.314809
+        },
+        {
+          "rank": 5,
+          "id": "c0139",
+          "section": "3.5",
+          "pre_rank": 11,
+          "rerank_score": 0.059991,
+          "score": 0.059991
+        }
+      ]
+    },
+    {
+      "qid": "d35",
+      "type": "aggregation",
+      "question": "mini-batch 版交叉熵误差的实现要处理哪几件事？",
+      "search_text": null,
+      "gold_sections": [
+        "4.2.4"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0215",
+          "section": "4.2.4",
+          "pre_rank": 1,
+          "rerank_score": 0.999423,
+          "score": 0.999423
+        },
+        {
+          "rank": 2,
+          "id": "c0203",
+          "section": "4.2.2",
+          "pre_rank": 5,
+          "rerank_score": 0.904123,
+          "score": 0.904123
+        },
+        {
+          "rank": 3,
+          "id": "c0207",
+          "section": "4.2.3",
+          "pre_rank": 11,
+          "rerank_score": 0.847343,
+          "score": 0.847343
+        },
+        {
+          "rank": 4,
+          "id": "c0283",
+          "section": "4.5.2",
+          "pre_rank": 8,
+          "rerank_score": 0.061298,
+          "score": 0.061298
+        },
+        {
+          "rank": 5,
+          "id": "c0458",
+          "section": "6.3.1",
+          "pre_rank": 12,
+          "rerank_score": 0.052564,
+          "score": 0.052564
+        }
+      ]
+    },
+    {
+      "qid": "d36",
+      "type": "aggregation",
+      "question": "用误差反向传播法实现神经网络，代码里各层是按什么顺序拼起来的？",
+      "search_text": null,
+      "gold_sections": [
+        "5.7.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0389",
+          "section": "5.7.2",
+          "pre_rank": 1,
+          "rerank_score": 0.998936,
+          "score": 0.998936
+        },
+        {
+          "rank": 2,
+          "id": "c0374",
+          "section": "5.7",
+          "pre_rank": 11,
+          "rerank_score": 0.993098,
+          "score": 0.993098
+        },
+        {
+          "rank": 3,
+          "id": "c0402",
+          "section": "5.8",
+          "pre_rank": 4,
+          "rerank_score": 0.982729,
+          "score": 0.982729
+        },
+        {
+          "rank": 4,
+          "id": "c0339",
+          "section": "5.5",
+          "pre_rank": 8,
+          "rerank_score": 0.978756,
+          "score": 0.978756
+        },
+        {
+          "rank": 5,
+          "id": "c0351",
+          "section": "5.6.1",
+          "pre_rank": 6,
+          "rerank_score": 0.974131,
+          "score": 0.974131
+        }
+      ]
+    },
+    {
+      "qid": "d37",
+      "type": "aggregation",
+      "question": "第 6 章比较了哪几种参数更新方法？",
+      "search_text": null,
+      "gold_sections": [
+        "6.1.8"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 3,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0427",
+          "section": "6.1.7",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 16.333385
+        },
+        {
+          "rank": 2,
+          "id": "c0499",
+          "section": "6.6",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 13.227914
+        },
+        {
+          "rank": 3,
+          "id": "c0429",
+          "section": "6.1.8",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 12.832204
+        },
+        {
+          "rank": 4,
+          "id": "c0430",
+          "section": "6.1.8",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 12.221401
+        },
+        {
+          "rank": 5,
+          "id": "c0405",
+          "section": "6.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 11.728285
+        }
+      ]
+    },
+    {
+      "qid": "d38",
+      "type": "aggregation",
+      "question": "超参数最优化的实现分哪几步？",
+      "search_text": null,
+      "gold_sections": [
+        "6.5.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 2,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0491",
+          "section": "6.5.2",
+          "pre_rank": 1,
+          "rerank_score": 0.998332,
+          "score": 0.998332
+        },
+        {
+          "rank": 2,
+          "id": "c0497",
+          "section": "6.5.3",
+          "pre_rank": 8,
+          "rerank_score": 0.996621,
+          "score": 0.996621
+        },
+        {
+          "rank": 3,
+          "id": "c0674",
+          "section": "8.6",
+          "pre_rank": 12,
+          "rerank_score": 0.791122,
+          "score": 0.791122
+        },
+        {
+          "rank": 4,
+          "id": "c0427",
+          "section": "6.1.7",
+          "pre_rank": 9,
+          "rerank_score": 0.254943,
+          "score": 0.254943
+        },
+        {
+          "rank": 5,
+          "id": "c0185",
+          "section": "4.1",
+          "pre_rank": 11,
+          "rerank_score": 0.00491,
+          "score": 0.00491
+        }
+      ]
+    },
+    {
+      "qid": "d39",
+      "type": "aggregation",
+      "question": "用 im2col 实现卷积层，要经过哪几步？",
+      "search_text": null,
+      "gold_sections": [
+        "7.4.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 2,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0541",
+          "section": "7.4.2",
+          "pre_rank": 1,
+          "rerank_score": 0.997248,
+          "score": 0.997248
+        },
+        {
+          "rank": 2,
+          "id": "c0545",
+          "section": "7.4.3",
+          "pre_rank": 2,
+          "rerank_score": 0.994758,
+          "score": 0.994758
+        },
+        {
+          "rank": 3,
+          "id": "c0616",
+          "section": "8.3.2",
+          "pre_rank": 3,
+          "rerank_score": 0.978287,
+          "score": 0.978287
+        },
+        {
+          "rank": 4,
+          "id": "c0538",
+          "section": "7.4.1",
+          "pre_rank": 7,
+          "rerank_score": 0.929601,
+          "score": 0.929601
+        },
+        {
+          "rank": 5,
+          "id": "c0576",
+          "section": "7.6.2",
+          "pre_rank": 9,
+          "rerank_score": 0.03048,
+          "score": 0.03048
+        }
+      ]
+    },
+    {
+      "qid": "d40",
+      "type": "aggregation",
+      "question": "第 8 章讲了哪几种代表性的深层网络？",
+      "search_text": null,
+      "gold_sections": [
+        "8.2.2",
+        "8.2.3",
+        "8.2.4"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0632",
+          "section": "8.4.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 12.800454
+        },
+        {
+          "rank": 2,
+          "id": "c0583",
+          "section": "7.8",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 10.194353
+        },
+        {
+          "rank": 3,
+          "id": "c0591",
+          "section": "8.1.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 9.346124
+        },
+        {
+          "rank": 4,
+          "id": "c0647",
+          "section": "8.6",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 7.813924
+        },
+        {
+          "rank": 5,
+          "id": "c0678",
+          "section": "8.6",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 7.573316
+        }
+      ]
+    },
+    {
+      "qid": "d41",
+      "type": "conditional",
+      "question": "如果两个 NumPy 数组形状不一样，直接相加会怎样？",
+      "search_text": null,
+      "gold_sections": [
+        "1.5.5"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 2,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0527",
+          "section": "7.2.6",
+          "pre_rank": 4,
+          "rerank_score": 0.87436,
+          "score": 0.87436
+        },
+        {
+          "rank": 2,
+          "id": "c0036",
+          "section": "1.5.5",
+          "pre_rank": 2,
+          "rerank_score": 0.557632,
+          "score": 0.557632
+        },
+        {
+          "rank": 3,
+          "id": "c0549",
+          "section": "7.4.3",
+          "pre_rank": 10,
+          "rerank_score": 0.17326,
+          "score": 0.17326
+        },
+        {
+          "rank": 4,
+          "id": "c0034",
+          "section": "1.5.4",
+          "pre_rank": 7,
+          "rerank_score": 0.110374,
+          "score": 0.110374
+        },
+        {
+          "rank": 5,
+          "id": "c0031",
+          "section": "1.5.3",
+          "pre_rank": 14,
+          "rerank_score": 0.078642,
+          "score": 0.078642
+        }
+      ]
+    },
+    {
+      "qid": "d42",
+      "type": "conditional",
+      "question": "单层感知机能表示异或门吗？",
+      "search_text": null,
+      "gold_sections": [
+        "2.4.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 5,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0077",
+          "section": "2.5.2",
+          "pre_rank": 1,
+          "rerank_score": 0.999833,
+          "score": 0.999833
+        },
+        {
+          "rank": 2,
+          "id": "c0072",
+          "section": "2.5.1",
+          "pre_rank": 6,
+          "rerank_score": 0.999191,
+          "score": 0.999191
+        },
+        {
+          "rank": 3,
+          "id": "c0082",
+          "section": "2.7",
+          "pre_rank": 4,
+          "rerank_score": 0.998508,
+          "score": 0.998508
+        },
+        {
+          "rank": 4,
+          "id": "c0071",
+          "section": "2.5",
+          "pre_rank": 2,
+          "rerank_score": 0.998109,
+          "score": 0.998109
+        },
+        {
+          "rank": 5,
+          "id": "c0067",
+          "section": "2.4.1",
+          "pre_rank": 5,
+          "rerank_score": 0.995127,
+          "score": 0.995127
+        }
+      ]
+    },
+    {
+      "qid": "d43",
+      "type": "conditional",
+      "question": "如果激活函数用线性函数，多层网络会怎样？",
+      "search_text": null,
+      "gold_sections": [
+        "3.2.6"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0110",
+          "section": "3.2.6",
+          "pre_rank": 1,
+          "rerank_score": 0.984226,
+          "score": 0.984226
+        },
+        {
+          "rank": 2,
+          "id": "c0597",
+          "section": "8.1.3",
+          "pre_rank": 5,
+          "rerank_score": 0.497836,
+          "score": 0.497836
+        },
+        {
+          "rank": 3,
+          "id": "c0092",
+          "section": "3.1.3",
+          "pre_rank": 2,
+          "rerank_score": 0.412103,
+          "score": 0.412103
+        },
+        {
+          "rank": 4,
+          "id": "c0093",
+          "section": "3.2",
+          "pre_rank": 7,
+          "rerank_score": 0.328431,
+          "score": 0.328431
+        },
+        {
+          "rank": 5,
+          "id": "c0080",
+          "section": "2.6",
+          "pre_rank": 12,
+          "rerank_score": 0.281943,
+          "score": 0.281943
+        }
+      ]
+    },
+    {
+      "qid": "d44",
+      "type": "conditional",
+      "question": "数据量很大时，为什么不用全部数据一次算损失？",
+      "search_text": null,
+      "gold_sections": [
+        "4.2.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0209",
+          "section": "4.2.3",
+          "pre_rank": 1,
+          "rerank_score": 0.962236,
+          "score": 0.962236
+        },
+        {
+          "rank": 2,
+          "id": "c0195",
+          "section": "4.2",
+          "pre_rank": 9,
+          "rerank_score": 0.055529,
+          "score": 0.055529
+        },
+        {
+          "rank": 3,
+          "id": "c0222",
+          "section": "4.2.5",
+          "pre_rank": 7,
+          "rerank_score": 0.051785,
+          "score": 0.051785
+        },
+        {
+          "rank": 4,
+          "id": "c0285",
+          "section": "4.5.2",
+          "pre_rank": 8,
+          "rerank_score": 0.035783,
+          "score": 0.035783
+        },
+        {
+          "rank": 5,
+          "id": "c0287",
+          "section": "4.5.3",
+          "pre_rank": 5,
+          "rerank_score": 0.03215,
+          "score": 0.03215
+        }
+      ]
+    },
+    {
+      "qid": "d45",
+      "type": "conditional",
+      "question": "如果只用训练数据评价模型，会有什么问题？",
+      "search_text": null,
+      "gold_sections": [
+        "4.5.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 5,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0474",
+          "section": "6.4.1",
+          "pre_rank": 6,
+          "rerank_score": 0.922091,
+          "score": 0.922091
+        },
+        {
+          "rank": 2,
+          "id": "c0486",
+          "section": "6.5.1",
+          "pre_rank": 8,
+          "rerank_score": 0.826504,
+          "score": 0.826504
+        },
+        {
+          "rank": 3,
+          "id": "c0193",
+          "section": "4.1.2",
+          "pre_rank": 9,
+          "rerank_score": 0.82238,
+          "score": 0.82238
+        },
+        {
+          "rank": 4,
+          "id": "c0478",
+          "section": "6.4.3",
+          "pre_rank": 7,
+          "rerank_score": 0.672595,
+          "score": 0.672595
+        },
+        {
+          "rank": 5,
+          "id": "c0296",
+          "section": "4.5.3",
+          "pre_rank": 2,
+          "rerank_score": 0.503127,
+          "score": 0.503127
+        }
+      ]
+    },
+    {
+      "qid": "d46",
+      "type": "conditional",
+      "question": "什么时候需要用梯度确认？",
+      "search_text": null,
+      "gold_sections": [
+        "5.7.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0391",
+          "section": "5.7.3",
+          "pre_rank": 2,
+          "rerank_score": 0.673517,
+          "score": 0.673517
+        },
+        {
+          "rank": 2,
+          "id": "c0249",
+          "section": "4.4.1",
+          "pre_rank": 1,
+          "rerank_score": 0.101496,
+          "score": 0.101496
+        },
+        {
+          "rank": 3,
+          "id": "c0402",
+          "section": "5.8",
+          "pre_rank": 9,
+          "rerank_score": 0.075721,
+          "score": 0.075721
+        },
+        {
+          "rank": 4,
+          "id": "c0255",
+          "section": "4.4.2",
+          "pre_rank": 3,
+          "rerank_score": 0.071534,
+          "score": 0.071534
+        },
+        {
+          "rank": 5,
+          "id": "c0225",
+          "section": "4.3",
+          "pre_rank": 7,
+          "rerank_score": 0.01731,
+          "score": 0.01731
+        }
+      ]
+    },
+    {
+      "qid": "d47",
+      "type": "conditional",
+      "question": "如果权重初始值的标准差设得太大或太小，会怎样？",
+      "search_text": null,
+      "gold_sections": [
+        "6.2.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 3,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0432",
+          "section": "6.2.1",
+          "pre_rank": 1,
+          "rerank_score": 0.991602,
+          "score": 0.991602
+        },
+        {
+          "rank": 2,
+          "id": "c0462",
+          "section": "6.3.2",
+          "pre_rank": 13,
+          "rerank_score": 0.902926,
+          "score": 0.902926
+        },
+        {
+          "rank": 3,
+          "id": "c0445",
+          "section": "6.2.2",
+          "pre_rank": 3,
+          "rerank_score": 0.864977,
+          "score": 0.864977
+        },
+        {
+          "rank": 4,
+          "id": "c0451",
+          "section": "6.2.3",
+          "pre_rank": 12,
+          "rerank_score": 0.562874,
+          "score": 0.562874
+        },
+        {
+          "rank": 5,
+          "id": "c0455",
+          "section": "6.3",
+          "pre_rank": 7,
+          "rerank_score": 0.460384,
+          "score": 0.460384
+        }
+      ]
+    },
+    {
+      "qid": "d48",
+      "type": "conditional",
+      "question": "如果网络很深、参数量很大，会出现什么问题？",
+      "search_text": null,
+      "gold_sections": [
+        "6.4.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0582",
+          "section": "7.8",
+          "pre_rank": 16,
+          "rerank_score": 0.190606,
+          "score": 0.190606
+        },
+        {
+          "rank": 2,
+          "id": "c0594",
+          "section": "8.1.3",
+          "pre_rank": 3,
+          "rerank_score": 0.144032,
+          "score": 0.144032
+        },
+        {
+          "rank": 3,
+          "id": "c0589",
+          "section": "8.1.1",
+          "pre_rank": 12,
+          "rerank_score": 0.120764,
+          "score": 0.120764
+        },
+        {
+          "rank": 4,
+          "id": "c0513",
+          "section": "7.2.3",
+          "pre_rank": 18,
+          "rerank_score": 0.063878,
+          "score": 0.063878
+        },
+        {
+          "rank": 5,
+          "id": "c0144",
+          "section": "3.5.2",
+          "pre_rank": 7,
+          "rerank_score": 0.033623,
+          "score": 0.033623
+        }
+      ]
+    },
+    {
+      "qid": "d49",
+      "type": "conditional",
+      "question": "如果卷积核比输入图像还大，还能做卷积吗？",
+      "search_text": null,
+      "gold_sections": [
+        "7.2.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 4,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0575",
+          "section": "7.6.1",
+          "pre_rank": 6,
+          "rerank_score": 0.621054,
+          "score": 0.621054
+        },
+        {
+          "rank": 2,
+          "id": "c0630",
+          "section": "8.4.2",
+          "pre_rank": 3,
+          "rerank_score": 0.412428,
+          "score": 0.412428
+        },
+        {
+          "rank": 3,
+          "id": "c0506",
+          "section": "7.2.1",
+          "pre_rank": 2,
+          "rerank_score": 0.394276,
+          "score": 0.394276
+        },
+        {
+          "rank": 4,
+          "id": "c0508",
+          "section": "7.2.2",
+          "pre_rank": 4,
+          "rerank_score": 0.381777,
+          "score": 0.381777
+        },
+        {
+          "rank": 5,
+          "id": "c0513",
+          "section": "7.2.3",
+          "pre_rank": 9,
+          "rerank_score": 0.310861,
+          "score": 0.310861
+        }
+      ]
+    },
+    {
+      "qid": "d50",
+      "type": "conditional",
+      "question": "把运算精度的位数缩减，会带来什么好处和什么风险？",
+      "search_text": null,
+      "gold_sections": [
+        "8.3.4"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0620",
+          "section": "8.3.4",
+          "pre_rank": 1,
+          "rerank_score": 0.9937,
+          "score": 0.9937
+        },
+        {
+          "rank": 2,
+          "id": "c0648",
+          "section": "8.6",
+          "pre_rank": 9,
+          "rerank_score": 0.166763,
+          "score": 0.166763
+        },
+        {
+          "rank": 3,
+          "id": "c0623",
+          "section": "8.4",
+          "pre_rank": 4,
+          "rerank_score": 0.02384,
+          "score": 0.02384
+        },
+        {
+          "rank": 4,
+          "id": "c0594",
+          "section": "8.1.3",
+          "pre_rank": 16,
+          "rerank_score": 0.009364,
+          "score": 0.009364
+        },
+        {
+          "rank": 5,
+          "id": "c0170",
+          "section": "3.6.2",
+          "pre_rank": 13,
+          "rerank_score": 0.004292,
+          "score": 0.004292
+        }
+      ]
+    },
+    {
+      "qid": "d51",
+      "type": "number",
+      "question": "一个 N 维 NumPy 数组，怎么知道它每一维有多少个元素？",
+      "search_text": null,
+      "gold_sections": [
+        "1.5.4"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0033",
+          "section": "1.5.4",
+          "pre_rank": 1,
+          "rerank_score": 0.636443,
+          "score": 0.636443
+        },
+        {
+          "rank": 2,
+          "id": "c0115",
+          "section": "3.3.1",
+          "pre_rank": 3,
+          "rerank_score": 0.484308,
+          "score": 0.484308
+        },
+        {
+          "rank": 3,
+          "id": "c0038",
+          "section": "1.5.6",
+          "pre_rank": 8,
+          "rerank_score": 0.474513,
+          "score": 0.474513
+        },
+        {
+          "rank": 4,
+          "id": "c0031",
+          "section": "1.5.3",
+          "pre_rank": 7,
+          "rerank_score": 0.201338,
+          "score": 0.201338
+        },
+        {
+          "rank": 5,
+          "id": "c0174",
+          "section": "3.6.3",
+          "pre_rank": 6,
+          "rerank_score": 0.157084,
+          "score": 0.157084
+        }
+      ]
+    },
+    {
+      "qid": "d52",
+      "type": "number",
+      "question": "与门的权重和偏置一般取什么值？",
+      "search_text": null,
+      "gold_sections": [
+        "2.3.1",
+        "2.3.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0065",
+          "section": "2.3.3",
+          "pre_rank": 1,
+          "rerank_score": 0.83125,
+          "score": 0.83125
+        },
+        {
+          "rank": 2,
+          "id": "c0054",
+          "section": "2.2.1",
+          "pre_rank": 6,
+          "rerank_score": 0.736073,
+          "score": 0.736073
+        },
+        {
+          "rank": 3,
+          "id": "c0485",
+          "section": "6.5",
+          "pre_rank": 10,
+          "rerank_score": 0.631094,
+          "score": 0.631094
+        },
+        {
+          "rank": 4,
+          "id": "c0058",
+          "section": "2.3.2",
+          "pre_rank": 4,
+          "rerank_score": 0.624688,
+          "score": 0.624688
+        },
+        {
+          "rank": 5,
+          "id": "c0245",
+          "section": "4.4.1",
+          "pre_rank": 12,
+          "rerank_score": 0.515513,
+          "score": 0.515513
+        }
+      ]
+    },
+    {
+      "qid": "d53",
+      "type": "number",
+      "question": "softmax 直接算 exp 会溢出，书里是怎么处理的？",
+      "search_text": null,
+      "gold_sections": [
+        "3.5.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0147",
+          "section": "3.5.2",
+          "pre_rank": 1,
+          "rerank_score": 0.945764,
+          "score": 0.945764
+        },
+        {
+          "rank": 2,
+          "id": "c0143",
+          "section": "3.5.1",
+          "pre_rank": 4,
+          "rerank_score": 0.890779,
+          "score": 0.890779
+        },
+        {
+          "rank": 3,
+          "id": "c0656",
+          "section": "8.6",
+          "pre_rank": 10,
+          "rerank_score": 0.856439,
+          "score": 0.856439
+        },
+        {
+          "rank": 4,
+          "id": "c0366",
+          "section": "5.6.3",
+          "pre_rank": 14,
+          "rerank_score": 0.372226,
+          "score": 0.372226
+        }
+      ]
+    },
+    {
+      "qid": "d54",
+      "type": "number",
+      "question": "两个矩阵相乘，形状有什么要求？",
+      "search_text": null,
+      "gold_sections": [
+        "3.3.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0120",
+          "section": "3.3.2",
+          "pre_rank": 1,
+          "rerank_score": 0.713525,
+          "score": 0.713525
+        },
+        {
+          "rank": 2,
+          "id": "c0357",
+          "section": "5.6.1",
+          "pre_rank": 4,
+          "rerank_score": 0.708523,
+          "score": 0.708523
+        },
+        {
+          "rank": 3,
+          "id": "c0035",
+          "section": "1.5.5",
+          "pre_rank": 7,
+          "rerank_score": 0.137033,
+          "score": 0.137033
+        },
+        {
+          "rank": 4,
+          "id": "c0033",
+          "section": "1.5.4",
+          "pre_rank": 13,
+          "rerank_score": 0.015443,
+          "score": 0.015443
+        },
+        {
+          "rank": 5,
+          "id": "c0661",
+          "section": "8.6",
+          "pre_rank": 11,
+          "rerank_score": 0.004014,
+          "score": 0.004014
+        }
+      ]
+    },
+    {
+      "qid": "d55",
+      "type": "number",
+      "question": "4.2.2 里交叉熵误差的公式是什么？",
+      "search_text": null,
+      "gold_sections": [
+        "4.2.2"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0206",
+          "section": "4.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.292389
+        },
+        {
+          "rank": 2,
+          "id": "c0202",
+          "section": "4.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 19.634875
+        },
+        {
+          "rank": 3,
+          "id": "c0203",
+          "section": "4.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 17.937997
+        },
+        {
+          "rank": 4,
+          "id": "c0205",
+          "section": "4.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 15.646947
+        },
+        {
+          "rank": 5,
+          "id": "c0204",
+          "section": "4.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 15.005858
+        }
+      ]
+    },
+    {
+      "qid": "d56",
+      "type": "number",
+      "question": "数值微分为什么要用中心差分，而不是直接取前后差？",
+      "search_text": null,
+      "gold_sections": [
+        "4.3.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 3,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0230",
+          "section": "4.3.1",
+          "pre_rank": 1,
+          "rerank_score": 0.990199,
+          "score": 0.990199
+        },
+        {
+          "rank": 2,
+          "id": "c0390",
+          "section": "5.7.3",
+          "pre_rank": 2,
+          "rerank_score": 0.917577,
+          "score": 0.917577
+        },
+        {
+          "rank": 3,
+          "id": "c0234",
+          "section": "4.3.2",
+          "pre_rank": 7,
+          "rerank_score": 0.576952,
+          "score": 0.576952
+        },
+        {
+          "rank": 4,
+          "id": "c0297",
+          "section": "4.6",
+          "pre_rank": 9,
+          "rerank_score": 0.509203,
+          "score": 0.509203
+        },
+        {
+          "rank": 5,
+          "id": "c0299",
+          "section": "",
+          "pre_rank": 12,
+          "rerank_score": 0.396794,
+          "score": 0.396794
+        }
+      ]
+    },
+    {
+      "qid": "d57",
+      "type": "number",
+      "question": "乘法节点 z = x·y 的反向传播，对 x 的梯度是多少？",
+      "search_text": null,
+      "gold_sections": [
+        "5.3.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0323",
+          "section": "5.3.2",
+          "pre_rank": 1,
+          "rerank_score": 0.989896,
+          "score": 0.989896
+        },
+        {
+          "rank": 2,
+          "id": "c0320",
+          "section": "5.3.1",
+          "pre_rank": 2,
+          "rerank_score": 0.877725,
+          "score": 0.877725
+        },
+        {
+          "rank": 3,
+          "id": "c0318",
+          "section": "5.2.3",
+          "pre_rank": 6,
+          "rerank_score": 0.822067,
+          "score": 0.822067
+        },
+        {
+          "rank": 4,
+          "id": "c0315",
+          "section": "5.2.2",
+          "pre_rank": 13,
+          "rerank_score": 0.529828,
+          "score": 0.529828
+        },
+        {
+          "rank": 5,
+          "id": "c0394",
+          "section": "5.7.3",
+          "pre_rank": 10,
+          "rerank_score": 0.443192,
+          "score": 0.443192
+        }
+      ]
+    },
+    {
+      "qid": "d58",
+      "type": "number",
+      "question": "AdaGrad 里那个 h 是怎么更新的？",
+      "search_text": null,
+      "gold_sections": [
+        "6.1.5"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0421",
+          "section": "6.1.5",
+          "pre_rank": 4,
+          "rerank_score": 0.712227,
+          "score": 0.712227
+        },
+        {
+          "rank": 2,
+          "id": "c0428",
+          "section": "6.1.7",
+          "pre_rank": 5,
+          "rerank_score": 0.068542,
+          "score": 0.068542
+        },
+        {
+          "rank": 3,
+          "id": "c0430",
+          "section": "6.1.8",
+          "pre_rank": 8,
+          "rerank_score": 0.044228,
+          "score": 0.044228
+        },
+        {
+          "rank": 4,
+          "id": "c0425",
+          "section": "6.1.6",
+          "pre_rank": 14,
+          "rerank_score": 0.034911,
+          "score": 0.034911
+        },
+        {
+          "rank": 5,
+          "id": "c0419",
+          "section": "6.1.4",
+          "pre_rank": 13,
+          "rerank_score": 0.001654,
+          "score": 0.001654
+        }
+      ]
+    },
+    {
+      "qid": "d59",
+      "type": "number",
+      "question": "7.2.4 里把步幅设成 2 时，输出尺寸怎么算？",
+      "search_text": null,
+      "gold_sections": [
+        "7.2.4"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0517",
+          "section": "7.2.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 16.584554
+        },
+        {
+          "rank": 2,
+          "id": "c0514",
+          "section": "7.2.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 16.338244
+        },
+        {
+          "rank": 3,
+          "id": "c0516",
+          "section": "7.2.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 15.786436
+        },
+        {
+          "rank": 4,
+          "id": "c0532",
+          "section": "7.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 15.47407
+        },
+        {
+          "rank": 5,
+          "id": "c0515",
+          "section": "7.2.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 11.970921
+        }
+      ]
+    },
+    {
+      "qid": "d60",
+      "type": "number",
+      "question": "ResNet 的残差块输出是怎么写的？",
+      "search_text": null,
+      "gold_sections": [
+        "8.2.4"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0607",
+          "section": "8.2.4",
+          "pre_rank": 3,
+          "rerank_score": 0.040751,
+          "score": 0.040751
+        },
+        {
+          "rank": 2,
+          "id": "c0200",
+          "section": "4.2.1",
+          "pre_rank": 16,
+          "rerank_score": 0.005885,
+          "score": 0.005885
+        },
+        {
+          "rank": 3,
+          "id": "c0661",
+          "section": "8.6",
+          "pre_rank": 13,
+          "rerank_score": 0.00525,
+          "score": 0.00525
+        },
+        {
+          "rank": 4,
+          "id": "c0363",
+          "section": "5.6.3",
+          "pre_rank": 2,
+          "rerank_score": 0.002674,
+          "score": 0.002674
+        },
+        {
+          "rank": 5,
+          "id": "c0603",
+          "section": "8.2.1",
+          "pre_rank": 9,
+          "rerank_score": 0.001605,
+          "score": 0.001605
+        }
+      ]
+    },
+    {
+      "qid": "d61",
+      "type": "colloquial",
+      "question": "那个能一次算一堆数、不用写 for 循环的东西叫啥？",
+      "search_text": null,
+      "gold_sections": [
+        "1.5.5"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0124",
+          "section": "3.3.3",
+          "pre_rank": 2,
+          "rerank_score": 0.0467,
+          "score": 0.0467
+        },
+        {
+          "rank": 2,
+          "id": "c0020",
+          "section": "1.3.8",
+          "pre_rank": 1,
+          "rerank_score": 0.014411,
+          "score": 0.014411
+        },
+        {
+          "rank": 3,
+          "id": "c0295",
+          "section": "4.5.3",
+          "pre_rank": 3,
+          "rerank_score": 0.008967,
+          "score": 0.008967
+        },
+        {
+          "rank": 4,
+          "id": "c0306",
+          "section": "5.1.2",
+          "pre_rank": 9,
+          "rerank_score": 0.00869,
+          "score": 0.00869
+        },
+        {
+          "rank": 5,
+          "id": "c0633",
+          "section": "8.4.3",
+          "pre_rank": 13,
+          "rerank_score": 0.006412,
+          "score": 0.006412
+        }
+      ]
+    },
+    {
+      "qid": "d62",
+      "type": "colloquial",
+      "question": "一层层叠起来、最后就能把异或算出来的那个结构叫啥？",
+      "search_text": null,
+      "gold_sections": [
+        "2.5.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0077",
+          "section": "2.5.2",
+          "pre_rank": 1,
+          "rerank_score": 0.907102,
+          "score": 0.907102
+        },
+        {
+          "rank": 2,
+          "id": "c0071",
+          "section": "2.5",
+          "pre_rank": 14,
+          "rerank_score": 0.376418,
+          "score": 0.376418
+        },
+        {
+          "rank": 3,
+          "id": "c0576",
+          "section": "7.6.2",
+          "pre_rank": 4,
+          "rerank_score": 0.282468,
+          "score": 0.282468
+        },
+        {
+          "rank": 4,
+          "id": "c0502",
+          "section": "7.1",
+          "pre_rank": 11,
+          "rerank_score": 0.174409,
+          "score": 0.174409
+        },
+        {
+          "rank": 5,
+          "id": "c0067",
+          "section": "2.4.1",
+          "pre_rank": 18,
+          "rerank_score": 0.061646,
+          "score": 0.061646
+        }
+      ]
+    },
+    {
+      "qid": "d63",
+      "type": "colloquial",
+      "question": "输出那个加起来正好等于 1 的玩意儿叫啥？",
+      "search_text": null,
+      "gold_sections": [
+        "3.5.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0316",
+          "section": "5.2.2",
+          "pre_rank": 3,
+          "rerank_score": 0.108518,
+          "score": 0.108518
+        },
+        {
+          "rank": 2,
+          "id": "c0320",
+          "section": "5.3.1",
+          "pre_rank": 18,
+          "rerank_score": 0.067778,
+          "score": 0.067778
+        },
+        {
+          "rank": 3,
+          "id": "c0107",
+          "section": "3.2.5",
+          "pre_rank": 7,
+          "rerank_score": 0.036868,
+          "score": 0.036868
+        },
+        {
+          "rank": 4,
+          "id": "c0203",
+          "section": "4.2.2",
+          "pre_rank": 6,
+          "rerank_score": 0.031386,
+          "score": 0.031386
+        },
+        {
+          "rank": 5,
+          "id": "c0009",
+          "section": "1.3",
+          "pre_rank": 14,
+          "rerank_score": 0.028236,
+          "score": 0.028236
+        }
+      ]
+    },
+    {
+      "qid": "d64",
+      "type": "colloquial",
+      "question": "那个衡量「答案差多远」的东西叫啥？",
+      "search_text": null,
+      "gold_sections": [
+        "4.2.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0304",
+          "section": "5.1.1",
+          "pre_rank": 19,
+          "rerank_score": 0.000957,
+          "score": 0.000957
+        },
+        {
+          "rank": 2,
+          "id": "c0306",
+          "section": "5.1.2",
+          "pre_rank": 2,
+          "rerank_score": 0.000781,
+          "score": 0.000781
+        },
+        {
+          "rank": 3,
+          "id": "c0353",
+          "section": "5.6.1",
+          "pre_rank": 6,
+          "rerank_score": 0.000682,
+          "score": 0.000682
+        },
+        {
+          "rank": 4,
+          "id": "c0190",
+          "section": "4.1.1",
+          "pre_rank": 7,
+          "rerank_score": 0.000374,
+          "score": 0.000374
+        },
+        {
+          "rank": 5,
+          "id": "c0395",
+          "section": "5.7.3",
+          "pre_rank": 11,
+          "rerank_score": 0.000262,
+          "score": 0.000262
+        }
+      ]
+    },
+    {
+      "qid": "d65",
+      "type": "colloquial",
+      "question": "从后往前一层层推导数的那招叫啥？",
+      "search_text": null,
+      "gold_sections": [
+        "5.2.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0445",
+          "section": "6.2.2",
+          "pre_rank": 2,
+          "rerank_score": 0.491888,
+          "score": 0.491888
+        },
+        {
+          "rank": 2,
+          "id": "c0460",
+          "section": "6.3.1",
+          "pre_rank": 4,
+          "rerank_score": 0.099488,
+          "score": 0.099488
+        },
+        {
+          "rank": 3,
+          "id": "c0183",
+          "section": "3.7",
+          "pre_rank": 18,
+          "rerank_score": 0.049908,
+          "score": 0.049908
+        },
+        {
+          "rank": 4,
+          "id": "c0128",
+          "section": "3.4.2",
+          "pre_rank": 5,
+          "rerank_score": 0.041342,
+          "score": 0.041342
+        },
+        {
+          "rank": 5,
+          "id": "c0567",
+          "section": "7.5",
+          "pre_rank": 12,
+          "rerank_score": 0.035408,
+          "score": 0.035408
+        }
+      ]
+    },
+    {
+      "qid": "d66",
+      "type": "colloquial",
+      "question": "让参数自己往前滚、越滚越快的那个法子叫啥？",
+      "search_text": null,
+      "gold_sections": [
+        "6.1.4"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0405",
+          "section": "6.1",
+          "pre_rank": 17,
+          "rerank_score": 0.098025,
+          "score": 0.098025
+        },
+        {
+          "rank": 2,
+          "id": "c0247",
+          "section": "4.4.1",
+          "pre_rank": 13,
+          "rerank_score": 0.044735,
+          "score": 0.044735
+        },
+        {
+          "rank": 3,
+          "id": "c0567",
+          "section": "7.5",
+          "pre_rank": 2,
+          "rerank_score": 0.030256,
+          "score": 0.030256
+        },
+        {
+          "rank": 4,
+          "id": "c0052",
+          "section": "2.1",
+          "pre_rank": 3,
+          "rerank_score": 0.020257,
+          "score": 0.020257
+        },
+        {
+          "rank": 5,
+          "id": "c0372",
+          "section": "5.6.3",
+          "pre_rank": 5,
+          "rerank_score": 0.017556,
+          "score": 0.017556
+        }
+      ]
+    },
+    {
+      "qid": "d67",
+      "type": "colloquial",
+      "question": "把每层输入硬拉到差不多同一个范围的那个操作叫啥？",
+      "search_text": null,
+      "gold_sections": [
+        "6.3.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0171",
+          "section": "3.6.2",
+          "pre_rank": 5,
+          "rerank_score": 0.048675,
+          "score": 0.048675
+        },
+        {
+          "rank": 2,
+          "id": "c0363",
+          "section": "5.6.3",
+          "pre_rank": 7,
+          "rerank_score": 0.03987,
+          "score": 0.03987
+        },
+        {
+          "rank": 3,
+          "id": "c0103",
+          "section": "3.2.4",
+          "pre_rank": 19,
+          "rerank_score": 0.030053,
+          "score": 0.030053
+        },
+        {
+          "rank": 4,
+          "id": "c0630",
+          "section": "8.4.2",
+          "pre_rank": 2,
+          "rerank_score": 0.024301,
+          "score": 0.024301
+        },
+        {
+          "rank": 5,
+          "id": "c0443",
+          "section": "6.2.2",
+          "pre_rank": 20,
+          "rerank_score": 0.013835,
+          "score": 0.013835
+        }
+      ]
+    },
+    {
+      "qid": "d68",
+      "type": "colloquial",
+      "question": "那玩意儿在图上扫来扫去、每次只看一小块，叫啥来着？",
+      "search_text": null,
+      "gold_sections": [
+        "7.2.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0427",
+          "section": "6.1.7",
+          "pre_rank": 7,
+          "rerank_score": 0.031591,
+          "score": 0.031591
+        },
+        {
+          "rank": 2,
+          "id": "c0664",
+          "section": "8.6",
+          "pre_rank": 17,
+          "rerank_score": 0.003716,
+          "score": 0.003716
+        },
+        {
+          "rank": 3,
+          "id": "c0085",
+          "section": "3.1.1",
+          "pre_rank": 14,
+          "rerank_score": 0.001547,
+          "score": 0.001547
+        },
+        {
+          "rank": 4,
+          "id": "c0175",
+          "section": "3.6.3",
+          "pre_rank": 11,
+          "rerank_score": 0.001525,
+          "score": 0.001525
+        },
+        {
+          "rank": 5,
+          "id": "c0305",
+          "section": "5.1.1",
+          "pre_rank": 3,
+          "rerank_score": 0.001338,
+          "score": 0.001338
+        }
+      ]
+    },
+    {
+      "qid": "d69",
+      "type": "colloquial",
+      "question": "把图片按块摊平、然后用一次矩阵乘法搞定卷积的技巧叫啥？",
+      "search_text": null,
+      "gold_sections": [
+        "7.4.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 2,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0628",
+          "section": "8.4.2",
+          "pre_rank": 12,
+          "rerank_score": 0.631054,
+          "score": 0.631054
+        },
+        {
+          "rank": 2,
+          "id": "c0542",
+          "section": "7.4.2",
+          "pre_rank": 16,
+          "rerank_score": 0.349193,
+          "score": 0.349193
+        },
+        {
+          "rank": 3,
+          "id": "c0548",
+          "section": "7.4.3",
+          "pre_rank": 14,
+          "rerank_score": 0.25872,
+          "score": 0.25872
+        },
+        {
+          "rank": 4,
+          "id": "c0353",
+          "section": "5.6.1",
+          "pre_rank": 17,
+          "rerank_score": 0.149515,
+          "score": 0.149515
+        },
+        {
+          "rank": 5,
+          "id": "c0508",
+          "section": "7.2.2",
+          "pre_rank": 7,
+          "rerank_score": 0.114076,
+          "score": 0.114076
+        }
+      ]
+    },
+    {
+      "qid": "d70",
+      "type": "colloquial",
+      "question": "一层层堆得特别深、还带个跨层直连的网络叫啥？",
+      "search_text": null,
+      "gold_sections": [
+        "8.2.4"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0578",
+          "section": "7.7",
+          "pre_rank": 4,
+          "rerank_score": 0.535316,
+          "score": 0.535316
+        },
+        {
+          "rank": 2,
+          "id": "c0591",
+          "section": "8.1.2",
+          "pre_rank": 3,
+          "rerank_score": 0.480459,
+          "score": 0.480459
+        },
+        {
+          "rank": 3,
+          "id": "c0586",
+          "section": "8.1.1",
+          "pre_rank": 1,
+          "rerank_score": 0.479757,
+          "score": 0.479757
+        },
+        {
+          "rank": 4,
+          "id": "c0576",
+          "section": "7.6.2",
+          "pre_rank": 5,
+          "rerank_score": 0.395859,
+          "score": 0.395859
+        },
+        {
+          "rank": 5,
+          "id": "c0594",
+          "section": "8.1.3",
+          "pre_rank": 2,
+          "rerank_score": 0.059312,
+          "score": 0.059312
+        }
+      ]
+    },
+    {
+      "qid": "d71",
+      "type": "multi_hop",
+      "question": "2.4.2 说感知机只能表示线性空间，那 2.5.2 是怎么用多层绕开这个限制的？",
+      "search_text": null,
+      "gold_sections": [
+        "2.4.2",
+        "2.5.2"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0070",
+          "section": "2.4.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 36.479767
+        },
+        {
+          "rank": 2,
+          "id": "c0082",
+          "section": "2.7",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 27.578287
+        },
+        {
+          "rank": 3,
+          "id": "c0080",
+          "section": "2.6",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 17.291902
+        },
+        {
+          "rank": 4,
+          "id": "c0075",
+          "section": "2.5.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 17.158807
+        },
+        {
+          "rank": 5,
+          "id": "c0077",
+          "section": "2.5.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 13.59211
+        }
+      ]
+    },
+    {
+      "qid": "d72",
+      "type": "multi_hop",
+      "question": "3.1.3 引入了激活函数，3.2.6 又强调必须是非线性函数，这两处说的是同一件事吗？",
+      "search_text": null,
+      "gold_sections": [
+        "3.1.3",
+        "3.2.6"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0109",
+          "section": "3.2.6",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 27.222122
+        },
+        {
+          "rank": 2,
+          "id": "c0110",
+          "section": "3.2.6",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.569437
+        },
+        {
+          "rank": 3,
+          "id": "c0108",
+          "section": "3.2.6",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 19.795285
+        },
+        {
+          "rank": 4,
+          "id": "c0080",
+          "section": "2.6",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 17.530805
+        },
+        {
+          "rank": 5,
+          "id": "c0092",
+          "section": "3.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 14.798761
+        }
+      ]
+    },
+    {
+      "qid": "d73",
+      "type": "multi_hop",
+      "question": "4.2.5 说损失函数是给学习指方向的，这个「方向」具体是怎么从 4.4.2 的梯度里拿到的？",
+      "search_text": null,
+      "gold_sections": [
+        "4.2.5",
+        "4.4.2"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 2,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0245",
+          "section": "4.4.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 23.492936
+        },
+        {
+          "rank": 2,
+          "id": "c0220",
+          "section": "4.2.5",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 22.079924
+        },
+        {
+          "rank": 3,
+          "id": "c0261",
+          "section": "4.4.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 21.261582
+        },
+        {
+          "rank": 4,
+          "id": "c0246",
+          "section": "4.4.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 18.079718
+        },
+        {
+          "rank": 5,
+          "id": "c0264",
+          "section": "4.5",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 17.348097
+        }
+      ]
+    },
+    {
+      "qid": "d74",
+      "type": "multi_hop",
+      "question": "5.1.3 说用计算图解题，5.2.2 又讲链式法则，这两者在反向传播里怎么配合？",
+      "search_text": null,
+      "gold_sections": [
+        "5.1.3",
+        "5.2.2"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0312",
+          "section": "5.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.008398
+        },
+        {
+          "rank": 2,
+          "id": "c0309",
+          "section": "5.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 18.62862
+        },
+        {
+          "rank": 3,
+          "id": "c0316",
+          "section": "5.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 18.428757
+        },
+        {
+          "rank": 4,
+          "id": "c0310",
+          "section": "5.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 18.057746
+        },
+        {
+          "rank": 5,
+          "id": "c0311",
+          "section": "5.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 17.482107
+        }
+      ]
+    },
+    {
+      "qid": "d75",
+      "type": "multi_hop",
+      "question": "5.5.1 的 ReLU 层和 5.5.2 的 Sigmoid 层，反向传播时各自要乘什么？",
+      "search_text": null,
+      "gold_sections": [
+        "5.5.1",
+        "5.5.2"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0347",
+          "section": "5.5.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 21.999943
+        },
+        {
+          "rank": 2,
+          "id": "c0344",
+          "section": "5.5.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 21.253323
+        },
+        {
+          "rank": 3,
+          "id": "c0350",
+          "section": "5.5.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.664388
+        },
+        {
+          "rank": 4,
+          "id": "c0340",
+          "section": "5.5.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.456142
+        },
+        {
+          "rank": 5,
+          "id": "c0341",
+          "section": "5.5.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.250434
+        }
+      ]
+    },
+    {
+      "qid": "d76",
+      "type": "multi_hop",
+      "question": "6.1.3 说 SGD 的缺点是什么？6.1.4 的 Momentum 又是怎么补的？",
+      "search_text": null,
+      "gold_sections": [
+        "6.1.3",
+        "6.1.4"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0414",
+          "section": "6.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 21.16688
+        },
+        {
+          "rank": 2,
+          "id": "c0415",
+          "section": "6.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 19.206977
+        },
+        {
+          "rank": 3,
+          "id": "c0419",
+          "section": "6.1.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 14.428896
+        },
+        {
+          "rank": 4,
+          "id": "c0413",
+          "section": "6.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 14.38859
+        },
+        {
+          "rank": 5,
+          "id": "c0416",
+          "section": "6.1.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 14.063464
+        }
+      ]
+    },
+    {
+      "qid": "d77",
+      "type": "multi_hop",
+      "question": "6.4.1 说过拟合的表现是什么？6.4.3 的 Dropout 是怎么抑制它的？",
+      "search_text": null,
+      "gold_sections": [
+        "6.4.1",
+        "6.4.3"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0478",
+          "section": "6.4.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 22.577312
+        },
+        {
+          "rank": 2,
+          "id": "c0483",
+          "section": "6.4.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.482338
+        },
+        {
+          "rank": 3,
+          "id": "c0467",
+          "section": "6.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 15.454192
+        },
+        {
+          "rank": 4,
+          "id": "c0474",
+          "section": "6.4.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 15.122299
+        },
+        {
+          "rank": 5,
+          "id": "c0471",
+          "section": "6.4.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 14.902641
+        }
+      ]
+    },
+    {
+      "qid": "d78",
+      "type": "multi_hop",
+      "question": "7.2.1 说全连接层有什么问题？7.2.2 的卷积运算又是怎么绕开它的？",
+      "search_text": null,
+      "gold_sections": [
+        "7.2.1",
+        "7.2.2"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0507",
+          "section": "7.2.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 15.517286
+        },
+        {
+          "rank": 2,
+          "id": "c0505",
+          "section": "7.2.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 14.479249
+        },
+        {
+          "rank": 3,
+          "id": "c0509",
+          "section": "7.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 13.566478
+        },
+        {
+          "rank": 4,
+          "id": "c0506",
+          "section": "7.2.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 13.199619
+        },
+        {
+          "rank": 5,
+          "id": "c0508",
+          "section": "7.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 12.204404
+        }
+      ]
+    },
+    {
+      "qid": "d79",
+      "type": "multi_hop",
+      "question": "7.6.1 把第一层权重画出来看到了什么？这跟 7.6.2 说的分层提取信息有什么关系？",
+      "search_text": null,
+      "gold_sections": [
+        "7.6.1",
+        "7.6.2"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0576",
+          "section": "7.6.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.161547
+        },
+        {
+          "rank": 2,
+          "id": "c0577",
+          "section": "7.6.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 17.251487
+        },
+        {
+          "rank": 3,
+          "id": "c0575",
+          "section": "7.6.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 16.955276
+        },
+        {
+          "rank": 4,
+          "id": "c0645",
+          "section": "8.5.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 12.826981
+        },
+        {
+          "rank": 5,
+          "id": "c0243",
+          "section": "4.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 12.207411
+        }
+      ]
+    },
+    {
+      "qid": "d80",
+      "type": "multi_hop",
+      "question": "8.1.2 说要提高识别精度，8.1.3 又说要加深层，这两件事是什么关系？",
+      "search_text": null,
+      "gold_sections": [
+        "8.1.2",
+        "8.1.3"
+      ],
+      "route": "bm25",
+      "reranked": false,
+      "selection": "route",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0591",
+          "section": "8.1.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 34.447828
+        },
+        {
+          "rank": 2,
+          "id": "c0219",
+          "section": "4.2.5",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 22.760744
+        },
+        {
+          "rank": 3,
+          "id": "c0296",
+          "section": "4.5.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.935151
+        },
+        {
+          "rank": 4,
+          "id": "c0594",
+          "section": "8.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 20.858996
+        },
+        {
+          "rank": 5,
+          "id": "c0590",
+          "section": "8.1.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 17.417304
+        }
+      ]
+    },
+    {
+      "qid": "d81",
+      "type": "false_premise",
+      "question": "NumPy 数组和 Python 列表一样，用 + 就是逐元素相加，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "1.5.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 2,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0034",
+          "section": "1.5.4",
+          "pre_rank": 5,
+          "rerank_score": 0.835742,
+          "score": 0.835742
+        },
+        {
+          "rank": 2,
+          "id": "c0031",
+          "section": "1.5.3",
+          "pre_rank": 2,
+          "rerank_score": 0.737847,
+          "score": 0.737847
+        },
+        {
+          "rank": 3,
+          "id": "c0030",
+          "section": "1.5.2",
+          "pre_rank": 1,
+          "rerank_score": 0.476942,
+          "score": 0.476942
+        },
+        {
+          "rank": 4,
+          "id": "c0103",
+          "section": "3.2.4",
+          "pre_rank": 13,
+          "rerank_score": 0.273748,
+          "score": 0.273748
+        },
+        {
+          "rank": 5,
+          "id": "c0059",
+          "section": "2.3.2",
+          "pre_rank": 15,
+          "rerank_score": 0.237131,
+          "score": 0.237131
+        }
+      ]
+    },
+    {
+      "qid": "d82",
+      "type": "false_premise",
+      "question": "单层感知机就能表示异或门，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "2.4.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 5,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0077",
+          "section": "2.5.2",
+          "pre_rank": 1,
+          "rerank_score": 0.99922,
+          "score": 0.99922
+        },
+        {
+          "rank": 2,
+          "id": "c0072",
+          "section": "2.5.1",
+          "pre_rank": 3,
+          "rerank_score": 0.998285,
+          "score": 0.998285
+        },
+        {
+          "rank": 3,
+          "id": "c0082",
+          "section": "2.7",
+          "pre_rank": 5,
+          "rerank_score": 0.996084,
+          "score": 0.996084
+        },
+        {
+          "rank": 4,
+          "id": "c0071",
+          "section": "2.5",
+          "pre_rank": 2,
+          "rerank_score": 0.993917,
+          "score": 0.993917
+        },
+        {
+          "rank": 5,
+          "id": "c0069",
+          "section": "2.4.1",
+          "pre_rank": 10,
+          "rerank_score": 0.990955,
+          "score": 0.990955
+        }
+      ]
+    },
+    {
+      "qid": "d83",
+      "type": "false_premise",
+      "question": "阶跃函数是光滑可导的，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "3.2.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 5,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0223",
+          "section": "4.2.5",
+          "pre_rank": 2,
+          "rerank_score": 0.752289,
+          "score": 0.752289
+        },
+        {
+          "rank": 2,
+          "id": "c0106",
+          "section": "3.2.5",
+          "pre_rank": 4,
+          "rerank_score": 0.692872,
+          "score": 0.692872
+        },
+        {
+          "rank": 3,
+          "id": "c0098",
+          "section": "3.2.2",
+          "pre_rank": 11,
+          "rerank_score": 0.527596,
+          "score": 0.527596
+        },
+        {
+          "rank": 4,
+          "id": "c0108",
+          "section": "3.2.6",
+          "pre_rank": 12,
+          "rerank_score": 0.435407,
+          "score": 0.435407
+        },
+        {
+          "rank": 5,
+          "id": "c0100",
+          "section": "3.2.3",
+          "pre_rank": 3,
+          "rerank_score": 0.3946,
+          "score": 0.3946
+        }
+      ]
+    },
+    {
+      "qid": "d84",
+      "type": "false_premise",
+      "question": "softmax 直接算 exp 会溢出，书里说这个不用管，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "3.5.2"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0147",
+          "section": "3.5.2",
+          "pre_rank": 1,
+          "rerank_score": 0.762275,
+          "score": 0.762275
+        },
+        {
+          "rank": 2,
+          "id": "c0656",
+          "section": "8.6",
+          "pre_rank": 12,
+          "rerank_score": 0.567661,
+          "score": 0.567661
+        },
+        {
+          "rank": 3,
+          "id": "c0143",
+          "section": "3.5.1",
+          "pre_rank": 4,
+          "rerank_score": 0.539744,
+          "score": 0.539744
+        },
+        {
+          "rank": 4,
+          "id": "c0366",
+          "section": "5.6.3",
+          "pre_rank": 6,
+          "rerank_score": 0.33465,
+          "score": 0.33465
+        }
+      ]
+    },
+    {
+      "qid": "d85",
+      "type": "false_premise",
+      "question": "损失函数越小越好，所以训练时应该让它变成 0，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "4.2.5"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 2,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0287",
+          "section": "4.5.3",
+          "pre_rank": 2,
+          "rerank_score": 0.981159,
+          "score": 0.981159
+        },
+        {
+          "rank": 2,
+          "id": "c0221",
+          "section": "4.2.5",
+          "pre_rank": 3,
+          "rerank_score": 0.980329,
+          "score": 0.980329
+        },
+        {
+          "rank": 3,
+          "id": "c0207",
+          "section": "4.2.3",
+          "pre_rank": 1,
+          "rerank_score": 0.854639,
+          "score": 0.854639
+        },
+        {
+          "rank": 4,
+          "id": "c0195",
+          "section": "4.2",
+          "pre_rank": 11,
+          "rerank_score": 0.636743,
+          "score": 0.636743
+        },
+        {
+          "rank": 5,
+          "id": "c0475",
+          "section": "6.4.2",
+          "pre_rank": 6,
+          "rerank_score": 0.566541,
+          "score": 0.566541
+        }
+      ]
+    },
+    {
+      "qid": "d86",
+      "type": "false_premise",
+      "question": "反向传播其实就是数值微分的加速版，本质是同一个算法，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "5.1.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": null,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0654",
+          "section": "8.6",
+          "pre_rank": 10,
+          "rerank_score": 0.887377,
+          "score": 0.887377
+        },
+        {
+          "rank": 2,
+          "id": "c0402",
+          "section": "5.8",
+          "pre_rank": 6,
+          "rerank_score": 0.858815,
+          "score": 0.858815
+        },
+        {
+          "rank": 3,
+          "id": "c0280",
+          "section": "4.5.1",
+          "pre_rank": 13,
+          "rerank_score": 0.804351,
+          "score": 0.804351
+        },
+        {
+          "rank": 4,
+          "id": "c0391",
+          "section": "5.7.3",
+          "pre_rank": 4,
+          "rerank_score": 0.742082,
+          "score": 0.742082
+        },
+        {
+          "rank": 5,
+          "id": "c0297",
+          "section": "4.6",
+          "pre_rank": 19,
+          "rerank_score": 0.701203,
+          "score": 0.701203
+        }
+      ]
+    },
+    {
+      "qid": "d87",
+      "type": "false_premise",
+      "question": "Adam 比其他更新方法都好，所以直接用 Adam 就行，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "6.1.7"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 2,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0426",
+          "section": "6.1.6",
+          "pre_rank": 2,
+          "rerank_score": 0.983049,
+          "score": 0.983049
+        },
+        {
+          "rank": 2,
+          "id": "c0428",
+          "section": "6.1.7",
+          "pre_rank": 1,
+          "rerank_score": 0.966246,
+          "score": 0.966246
+        },
+        {
+          "rank": 3,
+          "id": "c0429",
+          "section": "6.1.8",
+          "pre_rank": 6,
+          "rerank_score": 0.863544,
+          "score": 0.863544
+        },
+        {
+          "rank": 4,
+          "id": "c0587",
+          "section": "8.1.1",
+          "pre_rank": 5,
+          "rerank_score": 0.818617,
+          "score": 0.818617
+        },
+        {
+          "rank": 5,
+          "id": "c0499",
+          "section": "6.6",
+          "pre_rank": 8,
+          "rerank_score": 0.232536,
+          "score": 0.232536
+        }
+      ]
+    },
+    {
+      "qid": "d88",
+      "type": "false_premise",
+      "question": "把权重初始值全设成 0，训练也能正常进行，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "6.2.1"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0432",
+          "section": "6.2.1",
+          "pre_rank": 1,
+          "rerank_score": 0.999257,
+          "score": 0.999257
+        },
+        {
+          "rank": 2,
+          "id": "c0279",
+          "section": "4.5.1",
+          "pre_rank": 16,
+          "rerank_score": 0.886406,
+          "score": 0.886406
+        },
+        {
+          "rank": 3,
+          "id": "c0454",
+          "section": "6.2.4",
+          "pre_rank": 3,
+          "rerank_score": 0.853359,
+          "score": 0.853359
+        },
+        {
+          "rank": 4,
+          "id": "c0441",
+          "section": "6.2.2",
+          "pre_rank": 13,
+          "rerank_score": 0.603334,
+          "score": 0.603334
+        },
+        {
+          "rank": 5,
+          "id": "c0462",
+          "section": "6.3.2",
+          "pre_rank": 6,
+          "rerank_score": 0.595105,
+          "score": 0.595105
+        }
+      ]
+    },
+    {
+      "qid": "d89",
+      "type": "false_premise",
+      "question": "池化层里也有需要学习的参数，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "7.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0533",
+          "section": "7.3",
+          "pre_rank": 1,
+          "rerank_score": 0.995988,
+          "score": 0.995988
+        },
+        {
+          "rank": 2,
+          "id": "c0582",
+          "section": "7.8",
+          "pre_rank": 2,
+          "rerank_score": 0.812142,
+          "score": 0.812142
+        },
+        {
+          "rank": 3,
+          "id": "c0554",
+          "section": "7.4.4",
+          "pre_rank": 17,
+          "rerank_score": 0.579866,
+          "score": 0.579866
+        },
+        {
+          "rank": 4,
+          "id": "c0152",
+          "section": "3.6",
+          "pre_rank": 7,
+          "rerank_score": 0.012715,
+          "score": 0.012715
+        },
+        {
+          "rank": 5,
+          "id": "c0536",
+          "section": "7.4",
+          "pre_rank": 11,
+          "rerank_score": 0.009519,
+          "score": 0.009519
+        }
+      ]
+    },
+    {
+      "qid": "d90",
+      "type": "false_premise",
+      "question": "网络越深效果一定越好，对吧？",
+      "search_text": null,
+      "gold_sections": [
+        "8.1.3"
+      ],
+      "route": "hybrid",
+      "reranked": true,
+      "selection": "dedup",
+      "subs": [],
+      "hit_rank": 1,
+      "top5": [
+        {
+          "rank": 1,
+          "id": "c0594",
+          "section": "8.1.3",
+          "pre_rank": 1,
+          "rerank_score": 0.601955,
+          "score": 0.601955
+        },
+        {
+          "rank": 2,
+          "id": "c0587",
+          "section": "8.1.1",
+          "pre_rank": 13,
+          "rerank_score": 0.313162,
+          "score": 0.313162
+        },
+        {
+          "rank": 3,
+          "id": "c0591",
+          "section": "8.1.2",
+          "pre_rank": 17,
+          "rerank_score": 0.16033,
+          "score": 0.16033
+        },
+        {
+          "rank": 4,
+          "id": "c0603",
+          "section": "8.2.1",
+          "pre_rank": 16,
+          "rerank_score": 0.071492,
+          "score": 0.071492
+        },
+        {
+          "rank": 5,
+          "id": "c0648",
+          "section": "8.6",
+          "pre_rank": 11,
+          "rerank_score": 0.064375,
+          "score": 0.064375
+        }
+      ]
+    }
+  ]
+}

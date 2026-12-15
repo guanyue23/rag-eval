@@ -1,0 +1,221 @@
+# rag-eval：中文技术文档 RAG 的检索与生成评测闭环
+
+把一本 314 页的中文深度学习教材切成 698 块，用 90 道题（9 种题型）对比
+纯向量 / BM25 / 混合 RRF / 查询路由 / 交叉编码精排 / 节去重 / 双路改写，
+再把 top-5 交给 DeepSeek 生成带引用编号、可拒答的答案，并用 RAGAS 做生成侧评测。
+**重点是可复现的评测与失败归因，不回避被数据推翻的假设。**
+
+> 分数均为 0–1，例如 0.656 = 65.6%（90 题里 59 题 top-1 命中）。
+
+## 1. 数据与规模
+
+> **数据不随仓库分发**：仓库只含代码、评测题集与结果 json。`data/raw/*.pdf`、`data/*.txt`、`out/`、`models/` 均被忽略。复现时请自备一份 PDF 放入 `data/raw/`，再按第 8 节重建索引。
+
+| 项 | 量 |
+|---|---|
+| 原始 PDF | 314 页（整本） |
+| 使用范围 | 第 1–8 章正文 p25–p313，289 页 |
+| 清洗后正文 | 180,248 字符 / 2,147 段 / 205 个标题（8 章 + 197 节） |
+| 切块 | 698 块，min 47 / avg 272.6 / max 394 字符；超 420 字 0 块 |
+| 每章块数 | 1:48 / 2:34 / 3:101 / 4:115 / 5:104 / 6:97 / 7:84 / 8:115 |
+| 检索评测集 | 90 题：dev 51 + test 39，9 种题型 × 10，平均 1.23 个 gold 小节，20 题多 gold |
+| 其它题集 | 留出 20 题、生成验收 5 题、拒答 20 题 |
+
+为什么是这本书：内容熟（感知机、反向传播、优化器、初始化、BN、CNN），能人工判断“检索到的段落到底对不对”，这是自动指标替代不了的。
+
+## 2. 管道
+
+**离线（一次）**
+
+| 步 | 脚本 | 输入 → 输出 | 关键数字 |
+|---|---|---|---|
+| ① 裁页 | `tools/crop_pdf.py` | book.pdf → book_body.pdf | p25–p313，289 页 |
+| ② 解析清洗 | `src/clean_merge.py` | pdf → doc_full.txt | 2,147 段，avg 84 字 |
+| ③ 标题修复 | `src/fix_headings.py` | doc_full.txt | 239 → 205 个真标题 |
+| ④ 结构切块 | `src/chunk.py` | doc_full.txt → chunks.jsonl | 698 块，avg 273，max 394 |
+| ⑤ 向量化 | `src/embed.py --build` | chunks.jsonl → embeddings.npy | 698×512，L2 归一化 |
+| ⑥ 稀疏索引 | `src/bm25.py` | chunks.jsonl → 内存索引 | jieba + BM25，k1=1.2，b=0.75 |
+
+切块参数 `MAX_CHARS=360 / NEW_AFTER=280 / OVERLAP=50`：bge-small-zh-v1.5 输入上限 512 token，中文约 1 字 = 1 token，600 字的块会被**静默截断**，所以上限压到 360。
+
+**在线（每问）**
+
+`rewrite(可选) → route → 混合召回(RRF) → 精排(top20→5) → 节去重 → generate → answer`
+
+两个设计决定：
+
+- **解析与切块分开**：先把 PDF 变成带 Markdown 标题的纯文本（可肉眼检查），再切块；合在一起一旦 `elements=0` 不知道错在哪一步。
+- **段落与块分开**：段落是“书里的自然段”（avg 84，不可控、无重叠），块是“检索单元”（360 硬上限、带小节名、50 字重叠）。
+
+## 3. 检索栈与开关
+
+| 模块 | 作用 | 开关 | 备注 |
+|---|---|---|---|
+| 编号路由 | 问“6.1.2 讲了什么”只走 BM25 | `--route` | 编号是字面匹配，向量反而弱 |
+| 混合融合 | 向量 + BM25 用 RRF 融合 | 默认 | `RRF_K=60`，每路候选 10 |
+| 交叉编码精排（cross-encoder） | 精排 top20 → top5 | `--rerank` | `bge-reranker-base`；78 ms/题（cuda） |
+| 节去重（section dedup） | 每个小节最多 1 块进 top5 | `--dedup` | 腾出名次给其它小节，最稳的一招 |
+| 双路改写（dual） | 原句一路；改写句（向量）+ 术语（BM25）一路 | `--dual` | 48–60 字改写 + ≤4 术语，走 `src/rewrite.py` |
+| 子查询分解（decomp） | 对比题拆成两个单概念查询 | `--decomp` | **负结果**，不进默认 |
+| 父子块（parent-child） | 精排后按小节合并，每节最多 2 块 | `--parent-child` | **负结果**，不如节去重 |
+| 子块精排（subchunk） | 块内按句切 120 字子块，取最高分 | `--subchunk` | **负结果**，无净收益 |
+| 网关（gate） | 判是否口语题 | `--rewrite-gate` | 关键词表 / 语义路由都不如无条件双路 |
+
+## 4. 评测体系
+
+**指标**（均已实现在 `src/hybrid.py` 与 `eval/eval.py`）
+
+| 指标 | 含义 |
+|---|---|
+| Hit@1 / Hit@3 / Hit@5 | top-k 中是否含任一 gold 小节 |
+| MRR@5 | 第一个 gold 的倒数排名均值（第 1 名=1，第 2 名=0.5） |
+| Coverage@5 | top5 覆盖的 gold 小节数 / gold 总数（多 gold 题用） |
+| AllGold@5 | top5 是否覆盖全部 gold 小节 |
+| RAGAS 四指标 | 生成侧：faithfulness / answer_relevancy / context_precision / context_recall |
+
+**9 种题型**（各 10 题）：simple、term、comparison、aggregation、conditional、number、colloquial、multi_hop、false_premise。
+
+**评测纪律**：阈值先写在实验前（例如“留出集 Hit@1 ≥ 0.80 才保留精排开关”）；修题（gold 标错）后全部配置重跑并如实写“修订后数字下降”；留出集 20 题在调参期间不看。
+
+## 5. 结果
+
+### 5.1 90 题主结果（698 块，route + 精排在 B/DR 中开启）
+
+| 配置 | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Cov@5 | AllGold@5 |
+|---|---|---|---|---|---|---|
+| A 路由 + 混合 + 精排 | 0.5667 | 0.8000 | 0.8667 | 0.6865 | 0.8556 | 0.8444 |
+| B A + 节去重（默认推荐） | **0.6556** | 0.8111 | 0.8667 | **0.7357** | 0.8556 | 0.8444 |
+| DUAL 双路改写，无精排 | 0.5778 | 0.8111 | 0.8778 | 0.6996 | 0.8667 | 0.8556 |
+| DUAL + 精排 + 去重 | 0.6556 | 0.8111 | 0.8667 | 0.7357 | 0.8556 | 0.8444 |
+
+> `results/90q_*.json` 逐题可查（含 qid、top5、命中位次、类型）。
+
+### 5.2 分题型 Hit@1
+
+| 题型 | A | B | DUAL | DUAL+RD |
+|---|---|---|---|---|
+| simple | 0.70 | 0.80 | 0.70 | 0.80 |
+| term | 0.50 | 0.90 | 0.40 | 0.90 |
+| comparison | 0.80 | 0.90 | 0.80 | 0.90 |
+| aggregation | 0.40 | 0.60 | 0.50 | 0.60 |
+| conditional | 0.30 | 0.40 | 0.30 | 0.40 |
+| number | 0.90 | 0.90 | 0.90 | 0.80 |
+| colloquial | 0.10 | 0.10 | **0.30** | 0.20 |
+| multi_hop | 0.90 | 0.90 | 0.90 | 0.90 |
+| false_premise | 0.50 | 0.40 | 0.40 | 0.40 |
+
+### 5.3 消融与负结果（90 题，均在 route+rerank+dedup 基础上）
+
+| 变体 | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Cov@5 | AllGold@5 | 结论 |
+|---|---|---|---|---|---|---|---|
+| B 基线 | 0.6556 | 0.8111 | 0.8667 | 0.7357 | 0.8556 | 0.8444 | — |
+| dual 去术语（`--dual-no-terms`） | **0.6667** | 0.8111 | 0.8667 | **0.7394** | 0.8556 | 0.8444 | 口语 +2 题；number 掉 1 名 |
+| 只改写句（不要原句） | 0.6444 | 0.7778 | 0.8444 | 0.7200 | 0.8148 | 0.7889 | 最差 |
+| 父子块（`--parent-child`） | 0.6556 | 0.7556 | 0.8111 | 0.7067 | 0.7944 | 0.7778 | 不如节去重 |
+| 子块精排（`--subchunk`） | 0.6333 | 0.7889 | 0.8556 | 0.7176 | 0.8444 | 0.8333 | 无净收益 |
+| 网关：语义路由判定（90 题审计） | — | — | — | — | — | — | TP 3 / FP 15 / FN 7，不如无条件双路 |
+
+## 6. 五条发现
+
+1. **节去重是最稳的一招。** 42 题 696 块上 Hit@3 0.857→0.881、Hit@5 0.929→0.952、Coverage 0.823→0.865（B 对 A）；代价是同小节好块被截成 1 块。父子块想同时保留覆盖，实测反而全面下降。
+2. **精排是最强单点（+0.089 Hit@1），但不是品类通吃。** term 0.50→0.90、aggregation 0.40→0.60；但 number 0.90→0.80、false_premise 0.50→0.40 会掉。原因：交叉编码（cross-encoder）给“两个名字同框的综述段”高分，给“单一定义段”低分（q19 6.1.7=0.71 vs 6.1.4=0.0197）。
+3. **双路改写治“不精排时的病”，与精排不叠加。** DUAL 无精排比 A 高 0.011，口语类 0.10→0.30；再叠精排与 B 逐位相同。两者解决的是同一层问题：精排解决“排序”，改写解决“召回”。
+4. **口语题的根因是召回，不是改写。** 10 道口语题里 8 道 gold 从未进过 top20；去掉术语的改写只救回 d62/d66/d69 三题（Hit@1 0.10→0.30），换来的代价是 number 掉 1 名。天花板在这里，不硬拗。
+5. **一个“合规”的负结果**：查询分解（decomp）、父子块、子块、扩池（10→30）、语义路由网关都被数据否掉——每一项都有对照实验和数字，结论保留在开关后面而不是删掉重来。
+
+**修订背景**：6 道题的 gold 曾标错（多标了一个无关小节），改正后 4 个配置的 Hit@5 都从 0.9524 降到 0.9048（旧数字被错误 gold 撑高），重跑后所有配置在同一口径下比较。
+
+## 7. 生成与拒答
+
+`src/generate.py`：top-5 → 拼成 `[n] （小节）\n正文` → DeepSeek（temperature=0，max_tokens=600）→ 解析 `[n]` → 判定拒答。
+
+system prompt 8 条：只依据资料、每句标 `[n]`、资料不足只输出「资料中未提及」、≤200 字、有依据必须答、前提矛盾先纠正、部分覆盖只答有依据部分、只有完全无关才拒答。
+
+| qid | 问题 | 期望 | 结果 |
+|---|---|---|---|
+| g01 | Momentum 是什么 | 作答 | PASS，引用 [1][3] 均在 6.1.4 |
+| g02 | 6.5.2 讲了什么 | 作答 | PASS，引用均 6.5.2 |
+| g03 | Adam 和 AdaGrad 的区别 | 作答 | PASS，引用落在 6.1.5 / 6.1.6 |
+| g04 | 这本书的作者是谁 | 拒答 | PASS，「资料中未提及」 |
+| g05 | 第 9 章讲了什么 | 拒答 | PASS，「资料中未提及」 |
+
+引用为**人工逐句核对**，不是靠自动指标：`citation_coverage` 只能提示（某个编号只支撑最后一句时覆盖率天然很低）。已知缺陷：PDF 解析会丢公式，模型会忠实概括出“式（6.3）”这种无头无尾的引用。
+
+**拒答集**（`eval/refuse_set.jsonl`）20 题，改后 20/20 仍拒答；20 道未召回/误拒题按“gold 是否在 top5”分三组归因：完全未召回 8 题、部分召回 1 题、完全召回 16 题（其中 4 题是公式解析丢失）。
+
+### 7.1 生成侧自动评测（RAGAS，90 题）
+
+judge = DeepSeek（deepseek-chat），嵌入 = 本地 bge-small-zh-v1.5，ragas 0.4.4 装在项目独立 venv。
+
+| 指标 | 整体 | 最低的类 | 最高的类 |
+|---|---|---|---|
+| faithfulness | 0.8801 | colloquial 0.468 | term 1.000 |
+| answer_relevancy | 0.6689 | colloquial 0.301 | term 0.820 |
+| context_precision | 0.7057 | colloquial 0.203 | term 0.983 |
+| context_recall | 0.6848 | colloquial 0.150 | simple 0.900 |
+
+**修改前（prompt v1）**：faithfulness 0.7367 / answer_relevancy 0.5550 / context_precision 0.6860 / context_recall 0.6885，空答 25 题（27.8%）。修订 prompt 后空答降到 5 题（5.6%，全为 colloquial 且 gold 未召回）。注意 judge 与生成同模型，分数只用于相对比较和找 badcase，不当绝对分。
+
+```powershell
+.venv\Scripts\python.exe eval\run_ragas.py --limit 2    # 冒烟
+.venv\Scripts\python.exe eval\run_ragas.py --workers 4  # 全量 90 题（约 156s）
+```
+
+## 8. 复现
+
+```powershell
+# 0. 环境：pip install -r requirements.txt（需要 torch 2.x + sentence-transformers；RAGAS 用 requirements-ragas.txt 建独立 venv）
+$PY = "python"
+cd "<repo>"
+
+# 1. 语料：裁页 → 清洗 → 修标题 → 切块 → 向量化
+& $PY tools\crop_pdf.py "data\raw\<book>.pdf" 25 313
+& $PY src\clean_merge.py data\raw\book_body.pdf data\doc_full.txt
+& $PY src\fix_headings.py data\doc_full.txt
+& $PY src\chunk.py data\doc_full.txt out\chunks.jsonl
+& $PY src\embed.py --build
+
+# 2. 90 题四个配置
+& $PY src\hybrid.py --questions eval\questions_v6.jsonl --route --rerank --dedup --device cuda --out results\90q_B.json
+& $PY src\hybrid.py --questions eval\questions_v6.jsonl --out results\90q_A.json
+& $PY src\hybrid.py --questions eval\questions_v6.jsonl --rewrite --rewrite-style dual --out results\90q_dual.json
+& $PY src\hybrid.py --questions eval\questions_v6.jsonl --rewrite --rewrite-style dual --rerank --dedup --device cuda --out results\90q_dual_rd.json
+
+# 3. 交互式问答（一次性加载索引与精排模型）
+& $PY src\ask.py --debug
+& $PY src\ask.py --no-llm
+
+# 4. 生成侧 RAGAS（.venv；需要 DEEPSEEK_API_KEY；嵌入子进程用 base python）
+.venv\Scripts\python.exe eval\run_ragas.py --workers 4
+```
+
+## 9. 目录
+
+```
+rag-eval/
+├─ src/        clean_merge.py  fix_headings.py  chunk.py  embed.py
+│              bm25.py  hybrid.py  rewrite.py  decompose.py  generate.py  ask.py
+├─ eval/       eval.py  questions_v6.jsonl  questions_holdout.jsonl  questions_gen.jsonl
+│              refuse_set.jsonl  ragas_dataset.jsonl  references_v6.jsonl
+│              run_ragas.py  embed_server.py  build_ragas_dataset.py
+│              archive/（v1–v5 旧题集，供追溯）
+├─ results/    90q_A_route_hybrid.json  90q_B_rerank_dedup.json
+│              90q_dual_norerank.json   90q_dual_rerank_dedup.json
+├─ tools/      crop_pdf.py  probe_pdf.py  peek.py  smoke_api.py
+├─ docs/       架构总览.md  pipeline-v1.md
+├─ notes/      002–016 实验笔记（每篇=现象→假设→实验→数字→边界）
+├─ data/       raw/（PDF，不入库）  doc.txt
+├─ out/        chunks.jsonl  embeddings.npy  ragas_*.json（均不入库，可重建）
+└─ models/     bge-reranker-base/（不入库）
+```
+
+## 10. 已知局限与没做什么
+
+- **公式与表格解析会丢**：PDF 是纯文本抽取，公式变“式（6.3）”孤立标签、表格错行；误拒归因里有 4 题因此。
+- **compare 类精排有系统偏差**：交叉编码给“双名字同框的综述段”高分，单定义段低分。
+- **口语类召回天花板**：8/10 gold 不在 top20；改写只救回 3/10。
+- **题集没有真正 refuse 类**：false_premise 期望“纠正前提”而非拒答；拒答另有 20 题集。
+- **样本量小**：90 题一题 1.1%，dev/test 有波动，只有 ≥10pt 的差异值得当结论。
+- **非默认**：dual、精排、去重都是开关；默认配置是 B（route + rerank + dedup）。
+- **无语料外验证、无异构数据、无服务化（无 API/UI/Docker）、无量化部署**。
+- **仅用 numpy 暴力检索**：698 块的规模下 numpy 点积就够，换向量库是负收益；规模到万级才需要。

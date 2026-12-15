@@ -1,0 +1,20 @@
+{"qid": "q01", "type": "term", "question": "Momentum 是什么？", "gold_sections": ["6.1.4"]}
+{"qid": "q02", "type": "term", "question": "什么是 SGD？", "gold_sections": ["6.1.2"]}
+{"qid": "q03", "type": "term", "question": "AdaGrad 是什么？", "gold_sections": ["6.1.5"]}
+{"qid": "q04", "type": "term", "question": "Adam 是什么？", "gold_sections": ["6.1.6"]}
+{"qid": "q05", "type": "term", "question": "权值衰减是什么？", "gold_sections": ["6.4.2"]}
+{"qid": "q06", "type": "semantic", "question": "模型为什么会发生过拟合？", "gold_sections": ["6.4.1"]}
+{"qid": "q07", "type": "semantic", "question": "怎么自动找出学习率、权值衰减系数这些超参数的最优值？", "gold_sections": ["6.5.2"]}
+{"qid": "q08", "type": "semantic", "question": "什么方法可以让模型不那么依赖初始值？", "gold_sections": ["6.3.1"]}
+{"qid": "q09", "type": "semantic", "question": "为什么不能把权重初始值全设成一样的数？", "gold_sections": ["6.2.1"]}
+{"qid": "q10", "type": "semantic", "question": "用 sigmoid 当激活函数时，权重该用哪种初始化方式？", "gold_sections": ["6.2.3"]}
+{"qid": "q11", "type": "number", "question": "6.2.3 讲了什么？", "gold_sections": ["6.2.3"]}
+{"qid": "q12", "type": "number", "question": "6.3.1 讲了什么？", "gold_sections": ["6.3.1"]}
+{"qid": "q13", "type": "number", "question": "6.3.2 讲了什么？", "gold_sections": ["6.3.2"]}
+{"qid": "q14", "type": "number", "question": "6.5.1 讲了什么？", "gold_sections": ["6.5.1"]}
+{"qid": "q15", "type": "number", "question": "6.5.3 讲了什么？", "gold_sections": ["6.5.3"]}
+{"qid": "q16", "type": "compare", "question": "Adam 和 AdaGrad 有什么区别？", "gold_sections": ["6.1.5", "6.1.6"]}
+{"qid": "q17", "type": "compare", "question": "Adam 和 Momentum 有什么区别？", "gold_sections": ["6.1.4", "6.1.6"]}
+{"qid": "q18", "type": "compare", "question": "SGD 和 Momentum 有什么区别？", "gold_sections": ["6.1.2", "6.1.4"]}
+{"qid": "q19", "type": "compare", "question": "AdaGrad 和 Momentum 有什么区别？", "gold_sections": ["6.1.4", "6.1.5"]}
+{"qid": "q20", "type": "compare", "question": "BatchNorm 和 Dropout 有什么区别？", "gold_sections": ["6.3.1", "6.4.3"]}

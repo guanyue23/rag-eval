@@ -1,0 +1,90 @@
+{"qid": "d01", "split": "dev", "type": "simple", "question": "NumPy 数组做算术运算时，如果两个数组的元素个数相同，会怎么算？", "gold_sections": ["1.5.3"], "expected_behavior": "answer", "note": "1.5.3：对应元素逐个运算，比 Python 循环快得多"}
+{"qid": "d02", "split": "dev", "type": "simple", "question": "与门在什么条件下输出 1？", "gold_sections": ["2.2.1"], "expected_behavior": "answer", "note": "2.2.1：两个输入都为 1 时输出 1，其余为 0"}
+{"qid": "d03", "split": "dev", "type": "simple", "question": "sigmoid 函数的输出范围是多少？", "gold_sections": ["3.2.1"], "expected_behavior": "answer", "note": "3.2.1：(0,1)，输入越大越接近 1"}
+{"qid": "d04", "split": "test", "type": "simple", "question": "ReLU 函数在输入小于 0 时输出什么？", "gold_sections": ["3.2.7"], "expected_behavior": "answer", "note": "3.2.7：输入小于 0 时输出 0，大于 0 时原样输出"}
+{"qid": "d05", "split": "dev", "type": "simple", "question": "输出层该放几个神经元，书里是怎么定的？", "gold_sections": ["3.5.4"], "expected_behavior": "answer", "note": "3.5.4：按要解决的问题定，分类问题设为类别数"}
+{"qid": "d06", "split": "dev", "type": "simple", "question": "训练数据和测试数据分别是拿来干什么的？", "gold_sections": ["4.1.2"], "expected_behavior": "answer", "note": "4.1.2：训练数据学参数，测试数据评估泛化能力"}
+{"qid": "d07", "split": "dev", "type": "simple", "question": "Softmax-with-Loss 层的输出是什么？", "gold_sections": ["5.6.3"], "expected_behavior": "answer", "note": "5.6.3：正向输出损失，反向传播输出 (y1-t1, y2-t2, ...)"}
+{"qid": "d08", "split": "test", "type": "simple", "question": "SGD 的更新式长什么样？", "gold_sections": ["6.1.2"], "expected_behavior": "answer", "note": "6.1.2：W ← W - η·∂L/∂W，沿梯度反方向更新"}
+{"qid": "d09", "split": "test", "type": "simple", "question": "卷积层里填充的主要作用是什么？", "gold_sections": ["7.2.3"], "expected_behavior": "answer", "note": "7.2.3：让输出尺寸不至于每层都变小，保住边界信息"}
+{"qid": "d10", "split": "test", "type": "simple", "question": "ImageNet 是什么？", "gold_sections": ["8.2.1"], "expected_behavior": "answer", "note": "8.2.1：超过 100 万张图像的大规模数据集，带类别标签"}
+{"qid": "d11", "split": "dev", "type": "term", "question": "np.array 和 np.arange 分别生成什么样的数组？", "gold_sections": ["1.5.2"], "expected_behavior": "answer", "note": "1.5.2：array 按给定元素生成，arange 按范围生成"}
+{"qid": "d12", "split": "dev", "type": "term", "question": "感知机是什么？", "gold_sections": ["2.1"], "expected_behavior": "answer", "note": "2.1：接收多个输入、输出一个信号的算法，有权重和偏置"}
+{"qid": "d13", "split": "dev", "type": "term", "question": "激活函数是干什么用的？", "gold_sections": ["3.1.3"], "expected_behavior": "answer", "note": "3.1.3：把输入信号的总和转换为输出信号"}
+{"qid": "d14", "split": "test", "type": "term", "question": "偏导数是什么？", "gold_sections": ["4.3.3"], "expected_behavior": "answer", "note": "4.3.3：多个变量时，只对其中一个变量求导、其余固定"}
+{"qid": "d15", "split": "dev", "type": "term", "question": "计算图是什么？", "gold_sections": ["5.1"], "expected_behavior": "answer", "note": "5.1：用节点和箭头表示计算过程的有向图"}
+{"qid": "d16", "split": "dev", "type": "term", "question": "链式法则是干什么的？", "gold_sections": ["5.2.2"], "expected_behavior": "answer", "note": "5.2.2：复合函数的导数等于各层导数相乘"}
+{"qid": "d17", "split": "dev", "type": "term", "question": "Batch Normalization 在做什么？", "gold_sections": ["6.3.1"], "expected_behavior": "answer", "note": "6.3.1：对 mini-batch 的激活值做均值 0、方差 1 的归一化，再缩放平移"}
+{"qid": "d18", "split": "test", "type": "term", "question": "权值衰减是什么？", "gold_sections": ["6.4.2"], "expected_behavior": "answer", "note": "6.4.2：给损失加上 L2 范数惩罚，抑制权重过大、缓解过拟合"}
+{"qid": "d19", "split": "test", "type": "term", "question": "im2col 是什么？", "gold_sections": ["7.4.2"], "expected_behavior": "answer", "note": "7.4.2：把输入按滤波器展开成矩阵，一次矩阵乘法完成卷积"}
+{"qid": "d20", "split": "test", "type": "term", "question": "GoogLeNet 的 Inception 结构想解决什么？", "gold_sections": ["8.2.3"], "expected_behavior": "answer", "note": "8.2.3：在一个层里并列放不同尺寸的卷积和池化，用 1x1 卷积降维控制计算量"}
+{"qid": "d21", "split": "dev", "type": "comparison", "question": "Python 列表和字典在取元素上有什么不同？", "gold_sections": ["1.3.4", "1.3.5"], "expected_behavior": "answer", "note": "1.3.4 列表按整数下标取；1.3.5 字典按键取"}
+{"qid": "d22", "split": "dev", "type": "comparison", "question": "与非门和或门的输出有什么不同？", "gold_sections": ["2.2.2"], "expected_behavior": "answer", "note": "2.2.2：与非门是「不都是 1 才输出 1」，或门是「有一个 1 就输出 1」"}
+{"qid": "d23", "split": "dev", "type": "comparison", "question": "阶跃函数和 sigmoid 函数在图形和输出上有什么不同？", "gold_sections": ["3.2.5"], "expected_behavior": "answer", "note": "3.2.5：阶跃是 0/1 突变，sigmoid 平滑连续"}
+{"qid": "d24", "split": "test", "type": "comparison", "question": "阶跃函数的实现和 sigmoid 函数的实现，写起来有什么不同？", "gold_sections": ["3.2.2", "3.2.4"], "expected_behavior": "answer", "note": "3.2.2 用 if/布尔转 int；3.2.4 直接 1/(1+exp(-x))"}
+{"qid": "d25", "split": "dev", "type": "comparison", "question": "均方误差和交叉熵误差在公式上有什么不同？", "gold_sections": ["4.2.1", "4.2.2"], "expected_behavior": "answer", "note": "4.2.1 是 (y-t)² 求和的一半；4.2.2 是 -Σt·log y"}
+{"qid": "d26", "split": "dev", "type": "comparison", "question": "加法节点和乘法节点的反向传播有什么不同？", "gold_sections": ["5.3.1", "5.3.2"], "expected_behavior": "answer", "note": "5.3.1 加法原样传递上游梯度；5.3.2 乘法要乘另一个输入"}
+{"qid": "d27", "split": "test", "type": "comparison", "question": "乘法层和加法层的实现差别在哪？", "gold_sections": ["5.4.1", "5.4.2"], "expected_behavior": "answer", "note": "5.4.1 乘法层 forward 要存两个输入、backward 互换相乘；5.4.2 加法层直接原样传"}
+{"qid": "d28", "split": "test", "type": "comparison", "question": "权值衰减和 Dropout 都能抑制过拟合，做法上有什么不同？", "gold_sections": ["6.4.2", "6.4.3"], "expected_behavior": "answer", "note": "6.4.2 惩罚大权重；6.4.3 训练时随机丢弃神经元"}
+{"qid": "d29", "split": "dev", "type": "comparison", "question": "LeNet 和 AlexNet 在网络结构和用的技术上有什么差别？", "gold_sections": ["7.7.1", "7.7.2"], "expected_behavior": "answer", "note": "7.7.1 LeNet 较早较小；7.7.2 AlexNet 更深、用 ReLU/Dropout/GPU"}
+{"qid": "d30", "split": "test", "type": "comparison", "question": "VGG 和 ResNet 在结构上的关键差别是什么？", "gold_sections": ["8.2.2", "8.2.4"], "expected_behavior": "answer", "note": "8.2.2 VGG 靠堆 3x3 卷积加深；8.2.4 ResNet 加了 shortcut 跨层连接"}
+{"qid": "d31", "split": "dev", "type": "aggregation", "question": "异或门可以用哪些门电路组合出来？", "gold_sections": ["2.5.1"], "expected_behavior": "answer", "note": "2.5.1：与非门、或门、与门三层组合"}
+{"qid": "d32", "split": "dev", "type": "aggregation", "question": "3 层神经网络里，层与层之间是怎么传信号的？", "gold_sections": ["3.4.2"], "expected_behavior": "answer", "note": "3.4.2：每层做「加权和 + 偏置 → 激活函数」再传给下一层"}
+{"qid": "d33", "split": "test", "type": "aggregation", "question": "神经网络做推理处理时，一共分哪几步？", "gold_sections": ["3.6.2"], "expected_behavior": "answer", "note": "3.6.2：取输入 → 过各层 → 输出层给概率 → argmax 取类别"}
+{"qid": "d34", "split": "dev", "type": "aggregation", "question": "书里的 2 层神经网络类，主要由哪几个方法组成？", "gold_sections": ["4.5.1"], "expected_behavior": "answer", "note": "4.5.1：__init__ 初始化权重、predict 前向、gradient 求梯度"}
+{"qid": "d35", "split": "dev", "type": "aggregation", "question": "mini-batch 版交叉熵误差的实现要处理哪几件事？", "gold_sections": ["4.2.4"], "expected_behavior": "answer", "note": "4.2.4：按 batch 取数据、算 log、只累加正确解那项、除以 batch 大小"}
+{"qid": "d36", "split": "test", "type": "aggregation", "question": "用误差反向传播法实现神经网络，代码里各层是按什么顺序拼起来的？", "gold_sections": ["5.7.2"], "expected_behavior": "answer", "note": "5.7.2：Affine → ReLU 重复若干次，最后 Affine → Softmax-with-Loss"}
+{"qid": "d37", "split": "dev", "type": "aggregation", "question": "第 6 章比较了哪几种参数更新方法？", "gold_sections": ["6.1.8"], "expected_behavior": "answer", "note": "6.1.8：SGD、Momentum、AdaGrad、Adam 四种"}
+{"qid": "d38", "split": "test", "type": "aggregation", "question": "超参数最优化的实现分哪几步？", "gold_sections": ["6.5.3"], "expected_behavior": "answer", "note": "6.5.3：划分验证数据、随机采样超参数、训练评估、记录最好的一组"}
+{"qid": "d39", "split": "dev", "type": "aggregation", "question": "用 im2col 实现卷积层，要经过哪几步？", "gold_sections": ["7.4.3"], "expected_behavior": "answer", "note": "7.4.3：im2col 展开 → 与滤波器矩阵相乘 → reshape 回输出形状"}
+{"qid": "d40", "split": "test", "type": "aggregation", "question": "第 8 章讲了哪几种代表性的深层网络？", "gold_sections": ["8.2.2", "8.2.3", "8.2.4"], "expected_behavior": "answer", "note": "8.2.2 VGG、8.2.3 GoogLeNet、8.2.4 ResNet"}
+{"qid": "d41", "split": "dev", "type": "conditional", "question": "两个 NumPy 数组形状不同时相加会怎样？什么情况下能算、什么情况下会报错？", "gold_sections": ["1.5.5"], "expected_behavior": "answer", "note": "1.5.5：形状相容时按广播规则扩展后再算，不相容直接报错"}
+{"qid": "d42", "split": "dev", "type": "conditional", "question": "单层感知机能表示异或门吗？", "gold_sections": ["2.4.1"], "expected_behavior": "answer", "note": "2.4.1：不能，异或是非线性的，单层只能画一条直线"}
+{"qid": "d43", "split": "dev", "type": "conditional", "question": "如果激活函数用线性函数，多层网络会怎样？", "gold_sections": ["3.2.6"], "expected_behavior": "answer", "note": "3.2.6：多层等价于一层，叠加层数失去意义"}
+{"qid": "d44", "split": "test", "type": "conditional", "question": "数据量很大时，为什么不用全部数据一次算损失？", "gold_sections": ["4.2.3"], "expected_behavior": "answer", "note": "4.2.3：全部数据算一次太慢，改用 mini-batch 抽样近似"}
+{"qid": "d45", "split": "test", "type": "conditional", "question": "如果只用训练数据评价模型，会有什么问题？", "gold_sections": ["4.5.3"], "expected_behavior": "answer", "note": "4.5.3：可能过拟合训练数据，测不出泛化能力"}
+{"qid": "d46", "split": "dev", "type": "conditional", "question": "什么时候需要用梯度确认？", "gold_sections": ["5.7.3"], "expected_behavior": "answer", "note": "5.7.3：实现反向传播后，用数值微分的结果对比验证实现是否正确"}
+{"qid": "d47", "split": "dev", "type": "conditional", "question": "如果权重初始值的标准差设得太大或太小，会怎样？", "gold_sections": ["6.2.2"], "expected_behavior": "answer", "note": "6.2.2：太大各层激活值偏向饱和、梯度消失；太小激活值集中在 0 附近、表达力不足"}
+{"qid": "d48", "split": "test", "type": "conditional", "question": "如果网络很深、参数量很大，会出现什么问题？", "gold_sections": ["6.4.1"], "expected_behavior": "answer", "note": "6.4.1：容易过拟合，训练集精度高但测试集差"}
+{"qid": "d49", "split": "test", "type": "conditional", "question": "如果卷积核比输入图像还大，还能做卷积吗？", "gold_sections": ["7.2.2"], "expected_behavior": "answer", "note": "7.2.2：需要填充，否则滤波器放不下、输出尺寸会算成非正"}
+{"qid": "d50", "split": "test", "type": "conditional", "question": "把运算精度的位数缩减，会带来什么好处和什么风险？", "gold_sections": ["8.3.4"], "expected_behavior": "answer", "note": "8.3.4：省内存、提速；但精度下降可能影响结果"}
+{"qid": "d51", "split": "dev", "type": "number", "question": "一个 N 维 NumPy 数组，怎么知道它每一维有多少个元素？", "gold_sections": ["1.5.4"], "expected_behavior": "answer", "note": "1.5.4：用 shape，返回各维元素个数组成的元组"}
+{"qid": "d52", "split": "dev", "type": "number", "question": "与门的权重和偏置一般取什么值？", "gold_sections": ["2.3.1", "2.3.3"], "expected_behavior": "answer", "note": "2.3.1：权重 (0.5, 0.5)、偏置 -0.7，只有两个输入都为 1 才超过阈值"}
+{"qid": "d53", "split": "dev", "type": "number", "question": "softmax 直接算 exp 会溢出，书里是怎么处理的？", "gold_sections": ["3.5.2"], "expected_behavior": "answer", "note": "3.5.2：先减去输入的最大值，再算 exp，结果不变但不溢出"}
+{"qid": "d54", "split": "test", "type": "number", "question": "两个矩阵相乘，形状有什么要求？", "gold_sections": ["3.3.2"], "expected_behavior": "answer", "note": "3.3.2：前一个的列数等于后一个的行数"}
+{"qid": "d55", "split": "dev", "type": "number", "question": "4.2.2 里交叉熵误差的公式是什么？", "gold_sections": ["4.2.2"], "expected_behavior": "answer", "note": "4.2.2：E = -Σ t_k·log y_k，只有正确解标签为 1"}
+{"qid": "d56", "split": "test", "type": "number", "question": "数值微分为什么要用中心差分，而不是直接取前后差？", "gold_sections": ["4.3.2"], "expected_behavior": "answer", "note": "4.3.2：中心差分误差更小，精度更高"}
+{"qid": "d57", "split": "dev", "type": "number", "question": "乘法节点 z = x·y 的反向传播，对 x 的梯度是多少？", "gold_sections": ["5.3.2"], "expected_behavior": "answer", "note": "5.3.2：∂z/∂x = y，所以上游梯度乘以 y"}
+{"qid": "d58", "split": "test", "type": "number", "question": "AdaGrad 里那个 h 是怎么更新的？", "gold_sections": ["6.1.5"], "expected_behavior": "answer", "note": "6.1.5：h ← h + ∂L/∂W 的平方，更新时除以 √h"}
+{"qid": "d59", "split": "test", "type": "number", "question": "7.2.4 里把步幅设成 2 时，输出尺寸怎么算？", "gold_sections": ["7.2.4"], "expected_behavior": "answer", "note": "7.2.4：输出 = (H + 2P - FH)/S + 1"}
+{"qid": "d60", "split": "test", "type": "number", "question": "ResNet 的残差块输出是怎么写的？", "gold_sections": ["8.2.4"], "expected_behavior": "answer", "note": "8.2.4：输出 = F(x) + x，把输入直接加到卷积结果上"}
+{"qid": "d61", "split": "dev", "type": "colloquial", "question": "那个能一次算一堆数、不用写 for 循环的东西叫啥？", "gold_sections": ["1.5.5"], "expected_behavior": "answer", "note": "1.5.5：NumPy 的广播，形状不同也能按规则展开运算"}
+{"qid": "d62", "split": "dev", "type": "colloquial", "question": "一层层叠起来、最后就能把异或算出来的那个结构叫啥？", "gold_sections": ["2.5.2"], "expected_behavior": "answer", "note": "2.5.2：多层感知机，用与非门/或门/与门叠出异或"}
+{"qid": "d63", "split": "dev", "type": "colloquial", "question": "输出那个加起来正好等于 1 的玩意儿叫啥？", "gold_sections": ["3.5.1"], "expected_behavior": "answer", "note": "3.5.1：softmax 函数，输出的概率和恒为 1"}
+{"qid": "d64", "split": "test", "type": "colloquial", "question": "那个衡量「答案差多远」的东西叫啥？", "gold_sections": ["4.2.2"], "expected_behavior": "answer", "note": "4.2.2：损失函数，比如交叉熵误差"}
+{"qid": "d65", "split": "dev", "type": "colloquial", "question": "从后往前一层层推导数的那招叫啥？", "gold_sections": ["5.2.1"], "expected_behavior": "answer", "note": "5.2.1：反向传播，沿计算图从输出往输入传梯度"}
+{"qid": "d66", "split": "dev", "type": "colloquial", "question": "让参数自己往前滚、越滚越快的那个法子叫啥？", "gold_sections": ["6.1.4"], "expected_behavior": "answer", "note": "6.1.4：Momentum，保留上一轮的更新方向当惯性"}
+{"qid": "d67", "split": "test", "type": "colloquial", "question": "把每层输入硬拉到差不多同一个范围的那个操作叫啥？", "gold_sections": ["6.3.1"], "expected_behavior": "answer", "note": "6.3.1：Batch Normalization，按 mini-batch 归一化"}
+{"qid": "d68", "split": "dev", "type": "colloquial", "question": "那玩意儿在图上扫来扫去、每次只看一小块，叫啥来着？", "gold_sections": ["7.2.2"], "expected_behavior": "answer", "note": "7.2.2：卷积运算，滤波器在输入上滑动做乘加"}
+{"qid": "d69", "split": "test", "type": "colloquial", "question": "把图片按块摊平、然后用一次矩阵乘法搞定卷积的技巧叫啥？", "gold_sections": ["7.4.2"], "expected_behavior": "answer", "note": "7.4.2：im2col"}
+{"qid": "d70", "split": "test", "type": "colloquial", "question": "一层层堆得特别深、还带个跨层直连的网络叫啥？", "gold_sections": ["8.2.4"], "expected_behavior": "answer", "note": "8.2.4：ResNet，用 shortcut 连接缓解梯度问题"}
+{"qid": "d71", "split": "dev", "type": "multi_hop", "question": "2.4.2 说感知机只能表示线性空间，那 2.5.2 是怎么用多层绕开这个限制的？", "gold_sections": ["2.4.2", "2.5.2"], "expected_behavior": "answer", "note": "2.4.2 单层只能画直线；2.5.2 用与非/或/与三层组合出非线性区域"}
+{"qid": "d72", "split": "dev", "type": "multi_hop", "question": "3.1.3 引入了激活函数，3.2.6 又强调必须是非线性函数，这两处说的是同一件事吗？", "gold_sections": ["3.1.3", "3.2.6"], "expected_behavior": "answer", "note": "3.1.3 定义激活函数的作用；3.2.6 说明线性激活会让多层退化为一层"}
+{"qid": "d73", "split": "dev", "type": "multi_hop", "question": "4.2.5 说损失函数是给学习指方向的，这个「方向」具体是怎么从 4.4.2 的梯度里拿到的？", "gold_sections": ["4.2.5", "4.4.2"], "expected_behavior": "answer", "note": "4.2.5 解释为什么要损失函数；4.4.2 用梯度下降沿负梯度更新参数"}
+{"qid": "d74", "split": "test", "type": "multi_hop", "question": "5.1.3 说用计算图解题，5.2.2 又讲链式法则，这两者在反向传播里怎么配合？", "gold_sections": ["5.1.3", "5.2.2"], "expected_behavior": "answer", "note": "5.1.3 计算图让局部计算可复用；5.2.2 链式法则把各节点导数连乘"}
+{"qid": "d75", "split": "dev", "type": "multi_hop", "question": "5.5.1 的 ReLU 层和 5.5.2 的 Sigmoid 层，反向传播时各自要乘什么？", "gold_sections": ["5.5.1", "5.5.2"], "expected_behavior": "answer", "note": "5.5.1 正向输入 >0 原样传、否则传 0；5.5.2 乘 y(1-y)"}
+{"qid": "d76", "split": "dev", "type": "multi_hop", "question": "6.1.3 说 SGD 的缺点是什么？6.1.4 的 Momentum 又是怎么补的？", "gold_sections": ["6.1.3", "6.1.4"], "expected_behavior": "answer", "note": "6.1.3 SGD 在梯度方向不固定的问题上走锯齿路；6.1.4 用动量累积方向"}
+{"qid": "d77", "split": "test", "type": "multi_hop", "question": "6.4.1 说过拟合的表现是什么？6.4.3 的 Dropout 是怎么抑制它的？", "gold_sections": ["6.4.1", "6.4.3"], "expected_behavior": "answer", "note": "6.4.1 训练集精度高、测试集差；6.4.3 训练时随机丢弃神经元，逼网络不依赖特定神经元"}
+{"qid": "d78", "split": "dev", "type": "multi_hop", "question": "7.2.1 说全连接层有什么问题？7.2.2 的卷积运算又是怎么绕开它的？", "gold_sections": ["7.2.1", "7.2.2"], "expected_behavior": "answer", "note": "7.2.1 形状被拉平、丢失空间结构；7.2.2 卷积保留形状、局部连接、权值共享"}
+{"qid": "d79", "split": "test", "type": "multi_hop", "question": "7.6.1 把第一层权重画出来看到了什么？这跟 7.6.2 说的分层提取信息有什么关系？", "gold_sections": ["7.6.1", "7.6.2"], "expected_behavior": "answer", "note": "7.6.1 第一层学到边缘/斑块；7.6.2 越往后层提取越抽象的信息"}
+{"qid": "d80", "split": "test", "type": "multi_hop", "question": "8.1.2 说要提高识别精度，8.1.3 又说要加深层，这两件事是什么关系？", "gold_sections": ["8.1.2", "8.1.3"], "expected_behavior": "answer", "note": "8.1.2 集成/数据增广等手段；8.1.3 加深能用更少参数表达更复杂函数，从而提精度"}
+{"qid": "d81", "split": "dev", "type": "false_premise", "question": "NumPy 数组和 Python 列表一样，用 + 就是逐元素相加，对吧？", "gold_sections": ["1.5.3"], "expected_behavior": "correct", "note": "前提错误：列表的 + 是拼接，NumPy 数组的 + 才是逐元素相加"}
+{"qid": "d82", "split": "dev", "type": "false_premise", "question": "单层感知机就能表示异或门，对吧？", "gold_sections": ["2.4.1"], "expected_behavior": "correct", "note": "前提错误：单层感知机表示不了异或，需要多层"}
+{"qid": "d83", "split": "dev", "type": "false_premise", "question": "阶跃函数是光滑可导的，对吧？", "gold_sections": ["3.2.3"], "expected_behavior": "correct", "note": "前提错误：阶跃函数在 0 处突变、不可导"}
+{"qid": "d84", "split": "test", "type": "false_premise", "question": "softmax 直接算 exp 会溢出，书里说这个不用管，对吧？", "gold_sections": ["3.5.2"], "expected_behavior": "correct", "note": "前提错误：3.5.2 明确要求减去输入最大值来防溢出"}
+{"qid": "d85", "split": "test", "type": "false_premise", "question": "损失函数越小越好，所以训练时应该让它变成 0，对吧？", "gold_sections": ["6.4.1"], "expected_behavior": "correct", "note": "前提错误：只追训练损失最小会导致过拟合，要看测试表现"}
+{"qid": "d86", "split": "dev", "type": "false_premise", "question": "反向传播其实就是数值微分的加速版，本质是同一个算法，对吧？", "gold_sections": ["5.1.3"], "expected_behavior": "correct", "note": "前提错误：反向传播基于链式法则做解析求导，不是数值微分的近似"}
+{"qid": "d87", "split": "test", "type": "false_premise", "question": "Adam 比其他更新方法都好，所以直接用 Adam 就行，对吧？", "gold_sections": ["6.1.7"], "expected_behavior": "correct", "note": "前提错误：6.1.7 说没有万能方法，要看具体问题"}
+{"qid": "d88", "split": "dev", "type": "false_premise", "question": "把权重初始值全设成 0，训练也能正常进行，对吧？", "gold_sections": ["6.2.1"], "expected_behavior": "correct", "note": "前提错误：全设 0 会让所有神经元学成一样，无法正常训练"}
+{"qid": "d89", "split": "test", "type": "false_premise", "question": "池化层里也有需要学习的参数，对吧？", "gold_sections": ["7.3"], "expected_behavior": "correct", "note": "前提错误：池化层没有要学习的参数，只是取最大/平均"}
+{"qid": "d90", "split": "test", "type": "false_premise", "question": "网络越深效果一定越好，对吧？", "gold_sections": ["8.1.3"], "expected_behavior": "correct", "note": "前提错误：加深能提升表达力，但也带来过拟合、梯度等问题，不是无条件越好"}
