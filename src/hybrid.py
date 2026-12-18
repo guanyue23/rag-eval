@@ -37,6 +37,7 @@ if str(SRC_DIR) not in sys.path:
 import bm25  # noqa: E402  （必须在 sys.path 调整之后导入）
 import decompose  # noqa: E402
 import rewrite  # noqa: E402
+import router  # noqa: E402
 import embed  # noqa: E402
 
 OUT_DIR = ROOT / "out"
@@ -543,6 +544,7 @@ def evaluate(
     dual_texts: list[str] | None = None,
     dual_terms: list[str] | None = None,
     subchunk: bool = False,
+    actions: list[str] | None = None,
 ) -> tuple[dict, dict[str, list[dict]]]:
     """对全部问题检索并计算指标，返回 payload 和每题候选。"""
     n = len(questions)
@@ -561,19 +563,24 @@ def evaluate(
         qid = question["qid"]
         gold_set = {bm25.normalize_section(g) for g in question["gold_sections"]}
         q_text = search_texts[i] if search_texts else question["question"]
-        candidates, route_used = route_candidates(
-            q_text,
-            query_vectors[i],
-            embeddings,
-            chunk_ids,
-            chunk_sections,
-            bm25_index,
-            fusion,
-            route,
-        )
+        action = actions[i] if actions else None
+        if action == "single_bm25":
+            candidates = build_bm25_candidates(q_text, chunk_sections, bm25_index)
+            route_used = "bm25"
+        else:
+            candidates, route_used = route_candidates(
+                q_text,
+                query_vectors[i],
+                embeddings,
+                chunk_ids,
+                chunk_sections,
+                bm25_index,
+                fusion,
+                route,
+            )
         reranked = False
         selection = "route"
-        if dual_texts is not None and route_used == "hybrid":
+        if dual_texts is not None and route_used == "hybrid" and (action is None or action == "dual"):
             # 第二路：改写句走向量、关键词走 BM25；两路各自 RRF 后再融合
             d_text = dual_texts[i] or q_text
             d_terms = dual_terms[i] if dual_terms else ""
@@ -687,6 +694,7 @@ def evaluate(
                 "search_text": q_text if search_texts else None,
                 "gold_sections": question["gold_sections"],
                 "route": route_used,
+                "router_action": action,
                 "reranked": reranked,
                 "selection": selection,
                 "subs": subs_used,
@@ -949,6 +957,22 @@ def parse_args() -> argparse.Namespace:
         help="输出路径，默认 out/eval_hybrid_<fusion>.json（--route 时为 eval_hybrid_route.json）",
     )
     parser.add_argument(
+        "--router",
+        action="store_true",
+        help="LLM 三动作动态路由：single_bm25 / dual / original（需 DEEPSEEK_API_KEY，有缓存）",
+    )
+    parser.add_argument(
+        "--router-model",
+        default=None,
+        help="路由器用的模型（默认 router.DEFAULT_MODEL，即 deepseek-chat）",
+    )
+    parser.add_argument(
+        "--router-cache",
+        type=Path,
+        default=None,
+        help="路由缓存路径，默认 out/router_cache.json",
+    )
+    parser.add_argument(
         "--rerank",
         action="store_true",
         help=f"对 hybrid 路由的前 {RERANK_TOP_IN} 条候选做精排，只留前 {RERANK_TOP_OUT} 条",
@@ -1060,19 +1084,29 @@ def main() -> None:
     TOP_K_CANDIDATES = args.top_k
     chunks, chunk_ids, embeddings, chunk_sections = load_index_data()
     questions = bm25.load_questions(args.questions)
-    if args.rewrite or args.dual:  # 改写只影响检索文本，不动 question 本身，旧 json 仍可比
+    if args.router and args.dual:
+        raise SystemExit("--router 与 --dual 互斥：dual 由路由器按题决定，不能所有题强制双路")
+    actions: list[str] | None = None
+    if args.router:
+        questions = router.apply_router(
+            questions,
+            model=args.router_model or router.DEFAULT_MODEL,
+            cache_path=args.router_cache or router.CACHE_PATH,
+        )
+        actions = [q["router_action"] for q in questions]
+    if args.rewrite or args.dual or args.router:  # 改写只影响检索文本，不动 question 本身，旧 json 仍可比
         questions = rewrite.apply_rewrite(
             questions,
             model=args.rewrite_model or rewrite.DEFAULT_MODEL,
             cache_path=args.rewrite_cache
             or (
                 rewrite.CACHE_PATH.with_name("rewrite_cache_dual.json")
-                if args.dual
+                if (args.dual or args.router)
                 else rewrite.CACHE_PATH.with_name("rewrite_cache_append.json")
                 if args.rewrite_style == "append"
                 else rewrite.CACHE_PATH
             ),
-            style="dual" if args.dual else args.rewrite_style,
+            style="dual" if (args.dual or args.router) else args.rewrite_style,
             gate=(args.rewrite_gate_mode if args.rewrite_gate else False),
         )
     bm25_payload = load_bm25_payload()
@@ -1085,6 +1119,8 @@ def main() -> None:
             suffix += "_rewrite"
         if args.dual:
             suffix += "_dual"
+        if args.router:
+            suffix += "_router"
         if args.dual_no_terms:
             suffix += "_noterms"
         if args.dedup:
@@ -1133,9 +1169,9 @@ def main() -> None:
         if (args.rewrite and not args.dual)
         else None
     )
-    dual_texts = [q.get("search_text") or q["question"] for q in questions] if args.dual else None
-    dual_terms = [q.get("dual_terms", "") for q in questions] if args.dual else None
-    if args.dual and args.dual_no_terms:
+    dual_texts = [q.get("search_text") or q["question"] for q in questions] if (args.dual or args.router) else None
+    dual_terms = [q.get("dual_terms", "") for q in questions] if (args.dual or args.router) else None
+    if (args.dual or args.router) and args.dual_no_terms:
         dual_terms = [""] * len(questions)  # 空串 -> 该路 BM25 回落到改写句文本
     query_vectors = embed.encode_texts(
         search_texts or [q["question"] for q in questions],
@@ -1161,6 +1197,7 @@ def main() -> None:
         dual_texts=dual_texts,
         dual_terms=dual_terms,
         subchunk=args.subchunk,
+        actions=actions,
     )
 
     elapsed = time.perf_counter() - t_start
@@ -1170,6 +1207,10 @@ def main() -> None:
     )
 
     print_summary(payload["summary"])
+    if args.router:
+        from collections import Counter
+        dist = Counter(row.get("router_action") for row in payload["results"])
+        print(f"\nLLM 路由动作分布：{dict(dist)}")
     if args.route:
         routed = [row["qid"] for row in payload["results"] if row.get("route") == "bm25"]
         print(

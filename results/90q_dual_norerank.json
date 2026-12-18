@@ -1,12 +1,12 @@
 {
   "summary": {
     "n": 90,
-    "hit@1": 0.5777777777777777,
-    "hit@3": 0.8111111111111111,
-    "hit@5": 0.8777777777777778,
-    "mrr@5": 0.6996296296296297,
-    "coverage@5": 0.8666666666666667,
-    "all_gold@5": 0.8555555555555555,
+    "hit@1": 0.5666666666666667,
+    "hit@3": 0.7777777777777778,
+    "hit@5": 0.8666666666666667,
+    "mrr@5": 0.6866666666666668,
+    "coverage@5": 0.8444444444444444,
+    "all_gold@5": 0.8222222222222222,
     "by_type": {
       "simple": {
         "n": 10,
@@ -40,16 +40,16 @@
         "hit@1": 0.5,
         "hit@3": 0.9,
         "hit@5": 0.9,
-        "mrr@5": 0.6833333333333333,
+        "mrr@5": 0.7,
         "coverage@5": 0.9,
         "all_gold@5": 0.9
       },
       "conditional": {
         "n": 10,
         "hit@1": 0.3,
-        "hit@3": 0.8,
+        "hit@3": 0.7,
         "hit@5": 0.8,
-        "mrr@5": 0.5333333333333333,
+        "mrr@5": 0.5083333333333333,
         "coverage@5": 0.8,
         "all_gold@5": 0.8
       },
@@ -73,21 +73,21 @@
       },
       "multi_hop": {
         "n": 10,
-        "hit@1": 0.9,
-        "hit@3": 1.0,
+        "hit@1": 0.8,
+        "hit@3": 0.9,
         "hit@5": 1.0,
-        "mrr@5": 0.95,
-        "coverage@5": 1.0,
-        "all_gold@5": 1.0
+        "mrr@5": 0.875,
+        "coverage@5": 0.9,
+        "all_gold@5": 0.8
       },
       "false_premise": {
         "n": 10,
         "hit@1": 0.4,
-        "hit@3": 0.7,
-        "hit@5": 0.9,
-        "mrr@5": 0.5733333333333334,
-        "coverage@5": 0.9,
-        "all_gold@5": 0.9
+        "hit@3": 0.6,
+        "hit@5": 0.8,
+        "mrr@5": 0.54,
+        "coverage@5": 0.8,
+        "all_gold@5": 0.8
       }
     }
   },
@@ -101,6 +101,7 @@
         "1.5.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -157,6 +158,7 @@
         "2.2.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -213,6 +215,7 @@
         "3.2.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -269,6 +272,7 @@
         "3.2.7"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -325,6 +329,7 @@
         "3.5.4"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -381,6 +386,7 @@
         "4.1.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -437,6 +443,7 @@
         "5.6.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -493,6 +500,7 @@
         "6.1.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -549,6 +557,7 @@
         "7.2.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -605,6 +614,7 @@
         "8.2.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -661,6 +671,7 @@
         "1.5.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -717,6 +728,7 @@
         "2.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -773,6 +785,7 @@
         "3.1.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -829,6 +842,7 @@
         "4.3.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -885,6 +899,7 @@
         "5.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -941,6 +956,7 @@
         "5.2.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -997,6 +1013,7 @@
         "6.3.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1053,6 +1070,7 @@
         "6.4.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1109,6 +1127,7 @@
         "7.4.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1165,6 +1184,7 @@
         "8.2.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1222,6 +1242,7 @@
         "1.3.5"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1278,6 +1299,7 @@
         "2.2.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1334,6 +1356,7 @@
         "3.2.5"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1391,6 +1414,7 @@
         "3.2.4"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1448,6 +1472,7 @@
         "4.2.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1505,6 +1530,7 @@
         "5.3.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1562,6 +1588,7 @@
         "5.4.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1619,6 +1646,7 @@
         "6.4.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1676,6 +1704,7 @@
         "7.7.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1733,6 +1762,7 @@
         "8.2.4"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1789,6 +1819,7 @@
         "2.5.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1845,6 +1876,7 @@
         "3.4.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1901,6 +1933,7 @@
         "3.6.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -1957,6 +1990,7 @@
         "4.5.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2013,6 +2047,7 @@
         "4.2.4"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2069,6 +2104,7 @@
         "5.7.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2124,11 +2160,12 @@
       "gold_sections": [
         "6.1.8"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
-      "hit_rank": 3,
+      "hit_rank": 2,
       "top5": [
         {
           "rank": 1,
@@ -2136,23 +2173,23 @@
           "section": "6.1.7",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 16.333385
+          "score": 0.032787
         },
         {
           "rank": 2,
-          "id": "c0499",
-          "section": "6.6",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 13.227914
-        },
-        {
-          "rank": 3,
           "id": "c0429",
           "section": "6.1.8",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 12.832204
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "id": "c0405",
+          "section": "6.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.031746
         },
         {
           "rank": 4,
@@ -2160,15 +2197,15 @@
           "section": "6.1.8",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 12.221401
+          "score": 0.03125
         },
         {
           "rank": 5,
-          "id": "c0405",
+          "id": "c0404",
           "section": "6.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 11.728285
+          "score": 0.030769
         }
       ]
     },
@@ -2181,6 +2218,7 @@
         "6.5.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2237,6 +2275,7 @@
         "7.4.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2294,107 +2333,109 @@
         "8.2.3",
         "8.2.4"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": null,
       "top5": [
         {
           "rank": 1,
-          "id": "c0632",
-          "section": "8.4.3",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 12.800454
-        },
-        {
-          "rank": 2,
           "id": "c0583",
           "section": "7.8",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 10.194353
+          "score": 0.032522
+        },
+        {
+          "rank": 2,
+          "id": "c0584",
+          "section": "",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.032018
         },
         {
           "rank": 3,
-          "id": "c0591",
-          "section": "8.1.2",
+          "id": "c0632",
+          "section": "8.4.3",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 9.346124
+          "score": 0.030769
         },
         {
           "rank": 4,
-          "id": "c0647",
-          "section": "8.6",
+          "id": "c0585",
+          "section": "8.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 7.813924
+          "score": 0.030303
         },
         {
           "rank": 5,
-          "id": "c0678",
-          "section": "8.6",
+          "id": "c0587",
+          "section": "8.1.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 7.573316
+          "score": 0.029514
         }
       ]
     },
     {
       "qid": "d41",
       "type": "conditional",
-      "question": "如果两个 NumPy 数组形状不一样，直接相加会怎样？",
+      "question": "两个 NumPy 数组形状不同时相加会怎样？什么情况下能算、什么情况下会报错？",
       "search_text": null,
       "gold_sections": [
         "1.5.5"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
-      "hit_rank": 2,
+      "hit_rank": 4,
       "top5": [
         {
           "rank": 1,
-          "id": "c0103",
-          "section": "3.2.4",
+          "id": "c0031",
+          "section": "1.5.3",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 0.032018
+          "score": 0.032266
         },
         {
           "rank": 2,
-          "id": "c0036",
-          "section": "1.5.5",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 0.032002
-        },
-        {
-          "rank": 3,
-          "id": "c0102",
-          "section": "3.2.4",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 0.030835
-        },
-        {
-          "rank": 4,
-          "id": "c0030",
-          "section": "1.5.2",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 0.030579
-        },
-        {
-          "rank": 5,
           "id": "c0098",
           "section": "3.2.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 0.030536
+          "score": 0.031054
+        },
+        {
+          "rank": 3,
+          "id": "c0103",
+          "section": "3.2.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.03101
+        },
+        {
+          "rank": 4,
+          "id": "c0036",
+          "section": "1.5.5",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.030282
+        },
+        {
+          "rank": 5,
+          "id": "c0204",
+          "section": "4.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.029644
         }
       ]
     },
@@ -2407,6 +2448,7 @@
         "2.4.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2463,6 +2505,7 @@
         "3.2.6"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2519,6 +2562,7 @@
         "4.2.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2575,6 +2619,7 @@
         "4.5.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2631,6 +2676,7 @@
         "5.7.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2687,6 +2733,7 @@
         "6.2.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2743,6 +2790,7 @@
         "6.4.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2799,6 +2847,7 @@
         "7.2.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2855,6 +2904,7 @@
         "8.3.4"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2911,6 +2961,7 @@
         "1.5.4"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -2968,6 +3019,7 @@
         "2.3.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3024,6 +3076,7 @@
         "3.5.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3080,6 +3133,7 @@
         "3.3.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3135,9 +3189,10 @@
       "gold_sections": [
         "4.2.2"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
@@ -3147,23 +3202,23 @@
           "section": "4.2.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 20.292389
+          "score": 0.032787
         },
         {
           "rank": 2,
-          "id": "c0202",
-          "section": "4.2.2",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 19.634875
-        },
-        {
-          "rank": 3,
           "id": "c0203",
           "section": "4.2.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 17.937997
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "id": "c0202",
+          "section": "4.2.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.031498
         },
         {
           "rank": 4,
@@ -3171,15 +3226,15 @@
           "section": "4.2.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 15.646947
+          "score": 0.031498
         },
         {
           "rank": 5,
-          "id": "c0204",
-          "section": "4.2.2",
+          "id": "c0217",
+          "section": "4.2.4",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 15.005858
+          "score": 0.030769
         }
       ]
     },
@@ -3192,6 +3247,7 @@
         "4.3.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3248,6 +3304,7 @@
         "5.3.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3304,6 +3361,7 @@
         "6.1.5"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3359,35 +3417,36 @@
       "gold_sections": [
         "7.2.4"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
         {
           "rank": 1,
-          "id": "c0517",
-          "section": "7.2.4",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 16.584554
-        },
-        {
-          "rank": 2,
-          "id": "c0514",
-          "section": "7.2.4",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 16.338244
-        },
-        {
-          "rank": 3,
           "id": "c0516",
           "section": "7.2.4",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 15.786436
+          "score": 0.032522
+        },
+        {
+          "rank": 2,
+          "id": "c0517",
+          "section": "7.2.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.032522
+        },
+        {
+          "rank": 3,
+          "id": "c0514",
+          "section": "7.2.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.031746
         },
         {
           "rank": 4,
@@ -3395,7 +3454,7 @@
           "section": "7.3",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 15.47407
+          "score": 0.03125
         },
         {
           "rank": 5,
@@ -3403,7 +3462,7 @@
           "section": "7.2.4",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 11.970921
+          "score": 0.030769
         }
       ]
     },
@@ -3416,6 +3475,7 @@
         "8.2.4"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3472,6 +3532,7 @@
         "1.5.5"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3528,6 +3589,7 @@
         "2.5.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3584,6 +3646,7 @@
         "3.5.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3640,6 +3703,7 @@
         "4.2.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3696,6 +3760,7 @@
         "5.2.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3752,6 +3817,7 @@
         "6.1.4"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3808,6 +3874,7 @@
         "6.3.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3864,6 +3931,7 @@
         "7.2.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3920,6 +3988,7 @@
         "7.4.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -3976,6 +4045,7 @@
         "8.2.4"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -4032,9 +4102,10 @@
         "2.4.2",
         "2.5.2"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
@@ -4044,7 +4115,7 @@
           "section": "2.4.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 36.479767
+          "score": 0.032522
         },
         {
           "rank": 2,
@@ -4052,31 +4123,31 @@
           "section": "2.7",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 27.578287
+          "score": 0.032522
         },
         {
           "rank": 3,
-          "id": "c0080",
-          "section": "2.6",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 17.291902
-        },
-        {
-          "rank": 4,
-          "id": "c0075",
-          "section": "2.5.2",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 17.158807
-        },
-        {
-          "rank": 5,
           "id": "c0077",
           "section": "2.5.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 13.59211
+          "score": 0.031258
+        },
+        {
+          "rank": 4,
+          "id": "c0071",
+          "section": "2.5",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.03055
+        },
+        {
+          "rank": 5,
+          "id": "c0075",
+          "section": "2.5.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.028898
         }
       ]
     },
@@ -4089,19 +4160,20 @@
         "3.1.3",
         "3.2.6"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
         {
           "rank": 1,
-          "id": "c0109",
+          "id": "c0108",
           "section": "3.2.6",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 27.222122
+          "score": 0.032522
         },
         {
           "rank": 2,
@@ -4109,31 +4181,31 @@
           "section": "3.2.6",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 20.569437
+          "score": 0.032522
         },
         {
           "rank": 3,
-          "id": "c0108",
+          "id": "c0109",
           "section": "3.2.6",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 19.795285
+          "score": 0.031746
         },
         {
           "rank": 4,
-          "id": "c0080",
-          "section": "2.6",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 17.530805
-        },
-        {
-          "rank": 5,
           "id": "c0092",
           "section": "3.1.3",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 14.798761
+          "score": 0.03125
+        },
+        {
+          "rank": 5,
+          "id": "c0090",
+          "section": "3.1.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.030769
         }
       ]
     },
@@ -4146,9 +4218,10 @@
         "4.2.5",
         "4.4.2"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 2,
       "top5": [
@@ -4158,39 +4231,39 @@
           "section": "4.4.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 23.492936
+          "score": 0.032787
         },
         {
           "rank": 2,
+          "id": "c0219",
+          "section": "4.2.5",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.032002
+        },
+        {
+          "rank": 3,
+          "id": "c0244",
+          "section": "4.4",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.032002
+        },
+        {
+          "rank": 4,
           "id": "c0220",
           "section": "4.2.5",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 22.079924
-        },
-        {
-          "rank": 3,
-          "id": "c0261",
-          "section": "4.4.2",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 21.261582
-        },
-        {
-          "rank": 4,
-          "id": "c0246",
-          "section": "4.4.1",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 18.079718
+          "score": 0.030777
         },
         {
           "rank": 5,
-          "id": "c0264",
-          "section": "4.5",
+          "id": "c0224",
+          "section": "4.2.5",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 17.348097
+          "score": 0.030769
         }
       ]
     },
@@ -4203,51 +4276,52 @@
         "5.1.3",
         "5.2.2"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
-      "hit_rank": 1,
+      "hit_rank": 4,
       "top5": [
         {
           "rank": 1,
-          "id": "c0312",
-          "section": "5.1.3",
+          "id": "c0313",
+          "section": "5.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 20.008398
+          "score": 0.032787
         },
         {
           "rank": 2,
-          "id": "c0309",
-          "section": "5.1.3",
+          "id": "c0318",
+          "section": "5.2.3",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 18.62862
+          "score": 0.032002
         },
         {
           "rank": 3,
+          "id": "c0319",
+          "section": "5.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.031498
+        },
+        {
+          "rank": 4,
           "id": "c0316",
           "section": "5.2.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 18.428757
-        },
-        {
-          "rank": 4,
-          "id": "c0310",
-          "section": "5.1.3",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 18.057746
+          "score": 0.031281
         },
         {
           "rank": 5,
-          "id": "c0311",
-          "section": "5.1.3",
+          "id": "c0314",
+          "section": "5.2.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 17.482107
+          "score": 0.030777
         }
       ]
     },
@@ -4260,19 +4334,20 @@
         "5.5.1",
         "5.5.2"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
         {
           "rank": 1,
-          "id": "c0347",
+          "id": "c0350",
           "section": "5.5.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 21.999943
+          "score": 0.032522
         },
         {
           "rank": 2,
@@ -4280,15 +4355,15 @@
           "section": "5.5.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 21.253323
+          "score": 0.032266
         },
         {
           "rank": 3,
-          "id": "c0350",
+          "id": "c0347",
           "section": "5.5.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 20.664388
+          "score": 0.031281
         },
         {
           "rank": 4,
@@ -4296,15 +4371,15 @@
           "section": "5.5.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 20.456142
+          "score": 0.031258
         },
         {
           "rank": 5,
-          "id": "c0341",
-          "section": "5.5.1",
+          "id": "c0348",
+          "section": "5.5.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 20.250434
+          "score": 0.03101
         }
       ]
     },
@@ -4317,9 +4392,10 @@
         "6.1.3",
         "6.1.4"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
@@ -4329,39 +4405,39 @@
           "section": "6.1.3",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 21.16688
+          "score": 0.032018
         },
         {
           "rank": 2,
-          "id": "c0415",
-          "section": "6.1.3",
+          "id": "c0405",
+          "section": "6.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 19.206977
+          "score": 0.031545
         },
         {
           "rank": 3,
-          "id": "c0419",
-          "section": "6.1.4",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 14.428896
-        },
-        {
-          "rank": 4,
-          "id": "c0413",
-          "section": "6.1.3",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 14.38859
-        },
-        {
-          "rank": 5,
           "id": "c0416",
           "section": "6.1.4",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 14.063464
+          "score": 0.029857
+        },
+        {
+          "rank": 4,
+          "id": "c0428",
+          "section": "6.1.7",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.028898
+        },
+        {
+          "rank": 5,
+          "id": "c0412",
+          "section": "6.1.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.028814
         }
       ]
     },
@@ -4374,9 +4450,10 @@
         "6.4.1",
         "6.4.3"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
@@ -4386,39 +4463,39 @@
           "section": "6.4.3",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 22.577312
+          "score": 0.032787
         },
         {
           "rank": 2,
-          "id": "c0483",
-          "section": "6.4.3",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 20.482338
-        },
-        {
-          "rank": 3,
           "id": "c0467",
           "section": "6.4",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 15.454192
+          "score": 0.032002
+        },
+        {
+          "rank": 3,
+          "id": "c0483",
+          "section": "6.4.3",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.032002
         },
         {
           "rank": 4,
+          "id": "c0468",
+          "section": "6.4.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.030777
+        },
+        {
+          "rank": 5,
           "id": "c0474",
           "section": "6.4.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 15.122299
-        },
-        {
-          "rank": 5,
-          "id": "c0471",
-          "section": "6.4.1",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 14.902641
+          "score": 0.03031
         }
       ]
     },
@@ -4431,43 +4508,44 @@
         "7.2.1",
         "7.2.2"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
         {
           "rank": 1,
-          "id": "c0507",
-          "section": "7.2.1",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 15.517286
-        },
-        {
-          "rank": 2,
           "id": "c0505",
           "section": "7.2.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 14.479249
+          "score": 0.032787
         },
         {
-          "rank": 3,
-          "id": "c0509",
-          "section": "7.2.2",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 13.566478
-        },
-        {
-          "rank": 4,
+          "rank": 2,
           "id": "c0506",
           "section": "7.2.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 13.199619
+          "score": 0.032258
+        },
+        {
+          "rank": 3,
+          "id": "c0507",
+          "section": "7.2.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.03055
+        },
+        {
+          "rank": 4,
+          "id": "c0564",
+          "section": "7.5",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.030366
         },
         {
           "rank": 5,
@@ -4475,7 +4553,7 @@
           "section": "7.2.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 12.204404
+          "score": 0.030159
         }
       ]
     },
@@ -4488,9 +4566,10 @@
         "7.6.1",
         "7.6.2"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
@@ -4500,39 +4579,39 @@
           "section": "7.6.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 20.161547
+          "score": 0.032522
         },
         {
           "rank": 2,
-          "id": "c0577",
-          "section": "7.6.2",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 17.251487
-        },
-        {
-          "rank": 3,
           "id": "c0575",
           "section": "7.6.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 16.955276
+          "score": 0.032266
+        },
+        {
+          "rank": 3,
+          "id": "c0577",
+          "section": "7.6.2",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.031754
         },
         {
           "rank": 4,
-          "id": "c0645",
-          "section": "8.5.4",
+          "id": "c0574",
+          "section": "7.6.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 12.826981
+          "score": 0.030777
         },
         {
           "rank": 5,
-          "id": "c0243",
-          "section": "4.4",
+          "id": "c0573",
+          "section": "7.6.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 12.207411
+          "score": 0.029572
         }
       ]
     },
@@ -4545,9 +4624,10 @@
         "8.1.2",
         "8.1.3"
       ],
-      "route": "bm25",
+      "route": "hybrid",
+      "router_action": null,
       "reranked": false,
-      "selection": "route",
+      "selection": "dual",
       "subs": [],
       "hit_rank": 1,
       "top5": [
@@ -4557,39 +4637,39 @@
           "section": "8.1.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 34.447828
+          "score": 0.032787
         },
         {
           "rank": 2,
-          "id": "c0219",
-          "section": "4.2.5",
+          "id": "c0588",
+          "section": "8.1.1",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 22.760744
+          "score": 0.031054
         },
         {
           "rank": 3,
-          "id": "c0296",
-          "section": "4.5.3",
-          "pre_rank": null,
-          "rerank_score": null,
-          "score": 20.935151
-        },
-        {
-          "rank": 4,
           "id": "c0594",
           "section": "8.1.3",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 20.858996
+          "score": 0.030835
         },
         {
-          "rank": 5,
-          "id": "c0590",
+          "rank": 4,
+          "id": "c0592",
           "section": "8.1.2",
           "pre_rank": null,
           "rerank_score": null,
-          "score": 17.417304
+          "score": 0.030536
+        },
+        {
+          "rank": 5,
+          "id": "c0589",
+          "section": "8.1.1",
+          "pre_rank": null,
+          "rerank_score": null,
+          "score": 0.029911
         }
       ]
     },
@@ -4602,6 +4682,7 @@
         "1.5.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -4658,6 +4739,7 @@
         "2.4.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -4714,6 +4796,7 @@
         "3.2.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -4770,6 +4853,7 @@
         "3.5.2"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -4823,13 +4907,14 @@
       "question": "损失函数越小越好，所以训练时应该让它变成 0，对吧？",
       "search_text": null,
       "gold_sections": [
-        "4.2.5"
+        "6.4.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
-      "hit_rank": 3,
+      "hit_rank": null,
       "top5": [
         {
           "rank": 1,
@@ -4882,6 +4967,7 @@
         "5.1.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -4938,6 +5024,7 @@
         "6.1.7"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -4994,6 +5081,7 @@
         "6.2.1"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -5050,6 +5138,7 @@
         "7.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],
@@ -5106,6 +5195,7 @@
         "8.1.3"
       ],
       "route": "hybrid",
+      "router_action": null,
       "reranked": false,
       "selection": "dual",
       "subs": [],

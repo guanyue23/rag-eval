@@ -83,28 +83,34 @@
 
 | 配置 | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Cov@5 | AllGold@5 |
 |---|---|---|---|---|---|---|
-| A 路由 + 混合 + 精排 | 0.5667 | 0.8000 | 0.8667 | 0.6865 | 0.8556 | 0.8444 |
-| B A + 节去重（默认推荐） | **0.6556** | 0.8111 | 0.8667 | **0.7357** | 0.8556 | 0.8444 |
-| DUAL 双路改写，无精排 | 0.5778 | 0.8111 | 0.8778 | 0.6996 | 0.8667 | 0.8556 |
-| DUAL + 精排 + 去重 | 0.6556 | 0.8111 | 0.8667 | 0.7357 | 0.8556 | 0.8444 |
+| A 路由 + 混合（无精排） | 0.5667 | 0.7778 | 0.8444 | 0.6772 | 0.8333 | 0.8222 |
+| B A + 精排 + 节去重（默认推荐） | 0.6556 | 0.8000 | 0.8556 | 0.7283 | 0.8444 | 0.8333 |
+| DUAL 双路改写，无精排 | 0.5667 | 0.7778 | 0.8667 | 0.6867 | 0.8444 | 0.8222 |
+| DUAL + 精排 + 去重 | 0.6667 | 0.8000 | 0.8556 | 0.7339 | 0.8444 | 0.8333 |
+| 路由 LLM 三动作，无精排 | 0.5778 | 0.8000 | 0.8667 | 0.6915 | 0.8444 | 0.8222 |
+| 路由 + 精排 + 去重（当前最优） | **0.6778** | 0.8000 | 0.8556 | **0.7394** | 0.8444 | 0.8333 |
+
+> 题集于 12/14 修订（d41 问法、d85 gold 段），以上九个数字均为修订后重跑；12/12 的旧数字（如 MRR 0.6865→0.7357）作废。
 
 > `results/90q_*.json` 逐题可查（含 qid、top5、命中位次、类型）。
 
 ### 5.2 分题型 Hit@1
 
-| 题型 | A | B | DUAL | DUAL+RD |
-|---|---|---|---|---|
-| simple | 0.70 | 0.80 | 0.70 | 0.80 |
-| term | 0.50 | 0.90 | 0.40 | 0.90 |
-| comparison | 0.80 | 0.90 | 0.80 | 0.90 |
-| aggregation | 0.40 | 0.60 | 0.50 | 0.60 |
-| conditional | 0.30 | 0.40 | 0.30 | 0.40 |
-| number | 0.90 | 0.90 | 0.90 | 0.80 |
-| colloquial | 0.10 | 0.10 | **0.30** | 0.20 |
-| multi_hop | 0.90 | 0.90 | 0.90 | 0.90 |
-| false_premise | 0.50 | 0.40 | 0.40 | 0.40 |
+| 题型 | A | B | DUAL | DUAL+RD | 路由 | 路由+RD |
+|---|---|---|---|---|---|---|
+| simple | 0.70 | 0.80 | 0.70 | 0.80 | 0.70 | 0.80 |
+| term | 0.50 | 0.90 | 0.40 | 0.90 | 0.50 | 0.90 |
+| comparison | 0.80 | 0.90 | 0.80 | 0.90 | 0.80 | 0.90 |
+| aggregation | 0.40 | 0.60 | 0.50 | 0.60 | 0.40 | 0.60 |
+| conditional | 0.30 | 0.40 | 0.30 | 0.40 | 0.30 | 0.40 |
+| number | 0.90 | 0.90 | 0.90 | 0.80 | 0.90 | 0.90 |
+| colloquial | 0.10 | 0.10 | **0.30** | 0.20 | **0.30** | 0.20 |
+| multi_hop | 0.90 | 0.90 | 0.80 | 1.00 | 0.80 | 1.00 |
+| false_premise | 0.50 | 0.40 | 0.40 | 0.40 | 0.50 | 0.40 |
 
 ### 5.3 消融与负结果（90 题，均在 route+rerank+dedup 基础上）
+
+> 下表为 12/12 旧题集上的变体对照（B 基线 MRR 0.7357）；题集修订后基线为 0.7283，变体未重跑，作相对比较用。
 
 | 变体 | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Cov@5 | AllGold@5 | 结论 |
 |---|---|---|---|---|---|---|---|
@@ -176,10 +182,14 @@ cd "<repo>"
 & $PY src\embed.py --build
 
 # 2. 90 题四个配置
-& $PY src\hybrid.py --questions eval\questions_v6.jsonl --route --rerank --dedup --device cuda --out results\90q_B.json
+& $PY src\hybrid.py --questions eval\questions_v6.jsonl --route --rerank --dedup --rerank-device cuda --out results\90q_B.json
 & $PY src\hybrid.py --questions eval\questions_v6.jsonl --out results\90q_A.json
 & $PY src\hybrid.py --questions eval\questions_v6.jsonl --rewrite --rewrite-style dual --out results\90q_dual.json
-& $PY src\hybrid.py --questions eval\questions_v6.jsonl --rewrite --rewrite-style dual --rerank --dedup --device cuda --out results\90q_dual_rd.json
+& $PY src\hybrid.py --questions eval\questions_v6.jsonl --rewrite --rewrite-style dual --rerank --dedup --rerank-device cuda --out results\90q_dual_rd.json
+
+# 路由（LLM 三动作）
+& $PY src\router.py --questions eval\questions_v6.jsonl        # 写 out/router_cache.json
+& $PY src\hybrid.py --questions eval\questions_v6.jsonl --router --rerank --dedup --rerank-device cuda --out results\90q_router_rd.json
 
 # 3. 交互式问答（一次性加载索引与精排模型）
 & $PY src\ask.py --debug
@@ -217,5 +227,45 @@ rag-eval/
 - **题集没有真正 refuse 类**：false_premise 期望“纠正前提”而非拒答；拒答另有 20 题集。
 - **样本量小**：90 题一题 1.1%，dev/test 有波动，只有 ≥10pt 的差异值得当结论。
 - **非默认**：dual、精排、去重都是开关；默认配置是 B（route + rerank + dedup）。
-- **无语料外验证、无异构数据、无服务化（无 API/UI/Docker）、无量化部署**。
+- **异构语料 135 题已跑（见 §11）；无服务化（无 API/UI/Docker）、无量化部署**。
 - **仅用 numpy 暴力检索**：698 块的规模下 numpy 点积就够，换向量库是负收益；规模到万级才需要。
+
+
+## 11. 异构语料检索评测（135 题：9 题型 × 3 文档类型）
+
+在教材 698 块之外新增清洗后的 6719 块异构语料（api 1426 / faq 1943 / report 3350，178 个文档：PEFT+vLLM 文档、PyTorch 相关 FAQ、7 篇 LoRA/FlashAttention/LLaMA/Llama 2/QLoRA/PagedAttention/Mistral 论文）。
+
+题集 `eval/questions_hetero_135.jsonl`：135 题 = 9 题型 × 3 文档类型 × 5 题（每格 3 dev + 2 test → dev 81 / test 54，27 格全覆盖；gold = chunk id，48 题有多 gold）。题型：term（术语）、semantic（语义）、number（数字）、comparison（对比）、aggregation（聚合）、conditional（条件）、multi_hop（多跳）、colloquial（口语）、false_premise（错误前提）。
+
+| 配置 | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Coverage@5 | AllGold@5 |
+|---|---|---|---|---|---|---|
+| 纯向量 | 0.2815 | 0.4222 | 0.4815 | 0.3578 | 0.4099 | 0.3481 |
+| 纯 BM25 | 0.3037 | 0.5037 | 0.5852 | 0.4119 | 0.5123 | 0.4519 |
+| 混合 RRF | 0.3185 | 0.5333 | 0.6222 | 0.4344 | 0.5519 | 0.4963 |
+| 混合 RRF + 精排 | **0.4963** | **0.6741** | **0.7037** | **0.5860** | **0.6432** | **0.5926** |
+
+按 doc_type（Hit@1 / Hit@5，四列依次 向量 / BM25 / 混合 / 混合+精排）：
+
+| 文档类型 | n | 纯向量 | 纯 BM25 | 混合 RRF | 混合+精排 |
+|---|---|---|---|---|---|
+| api | 45 | .3111/.4889 | .2667/.7111 | .3778/.6667 | .4889/.7333 |
+| faq | 45 | .2667/.5111 | .2444/.5333 | .2889/.5556 | .5333/.7111 |
+| report | 45 | .2667/.4444 | .4000/.5111 | .2889/.6444 | .4667/.6667 |
+
+按题型（Hit@1 / Hit@5，混合 RRF → 混合+精排）：
+
+| 题型 | n | 混合 RRF | 混合+精排 |
+|---|---|---|---|
+| term 术语 | 15 | .2000/.4667 | .4667/.6667 |
+| semantic 语义 | 15 | .1333/.4000 | .3333/.6000 |
+| number 数字 | 15 | .6000/.8000 | .6667/.9333 |
+| comparison 对比 | 15 | .5333/.8000 | .5333/.8667 |
+| aggregation 聚合 | 15 | .2667/.5333 | .4667/.5333 |
+| conditional 条件 | 15 | .2000/.7333 | .5333/.6667 |
+| multi_hop 多跳 | 15 | .5333/.8000 | .6667/.8667 |
+| colloquial 口语 | 15 | .2000/.5333 | .4000/.6000 |
+| false_premise 错误前提 | 15 | .2000/.5333 | .4000/.6000 |
+
+读数：精排是最强单点（Hit@1 +17.8pp、Hit@5 +8.1pp、MRR 0.4344→0.5860）；纯 BM25 的 Hit@1 已略优于纯向量；向量与 BM25 都不是通吃（api 混合最好、report BM25 Hit@1 最高）。dev/test 基本持平（精排 Hit@5 都是 .7037，Hit@1 .5062 vs .4815）。n=135，1 题 = 0.74pp；每题型 15 题 → 题型级只当方向。
+
+产物：`out/eval_hetero_135.json`（vector/bm25/hybrid）、`out/eval_hetero_135_rerank.json`（+精排）、`notes/021-hetero-eval-135.md`。旧的 30 题 pilot 结果（notes/020）已被本轮取代；30 题版文件仍留作历史。
