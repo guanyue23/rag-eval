@@ -269,3 +269,16 @@ rag-eval/
 读数：精排是最强单点（Hit@1 +17.8pp、Hit@5 +8.1pp、MRR 0.4344→0.5860）；纯 BM25 的 Hit@1 已略优于纯向量；向量与 BM25 都不是通吃（api 混合最好、report BM25 Hit@1 最高）。dev/test 基本持平（精排 Hit@5 都是 .7037，Hit@1 .5062 vs .4815）。n=135，1 题 = 0.74pp；每题型 15 题 → 题型级只当方向。
 
 产物：`out/eval_hetero_135.json`（vector/bm25/hybrid）、`out/eval_hetero_135_rerank.json`（+精排）、`notes/021-hetero-eval-135.md`。旧的 30 题 pilot 结果（notes/020）已被本轮取代；30 题版文件仍留作历史。
+
+## 12. number 类改写为定位题（2026-12-19）
+
+异构 135 题里 15 道 number 原为数值计算题；按用户决定（m08080）改写为**定位题**（题干指定文档/小节，gold = 该节全部 chunk，含子节）。`type` 仍为 number（保持 9×15），新增 `rewrite:"location"`；旧版备份 `eval/questions_hetero_135.numeric_v1.jsonl`。
+
+| 配置 | 改写前 Hit@1/Hit@5/MRR | 改写后 Hit@1/Hit@5/MRR |
+|---|---|---|
+| m3 + 精排（全 135 题） | .5704/.8444/.6785 | **.5926/.8370/.6878** |
+| m3 + 精排（number 15 题） | .6667/1.0000/.8167 | **.8667/.9333/.9000** |
+| bge-small + 精排（全 135 题） | .4963/.7037/.5860 | **.5259/.7111/.6064** |
+| bge-small + 精排（number 15 题） | .6667/.9333/.7833 | **.9333/1.0000/.9667** |
+
+gold 总数 195 → 332（number 15 题 19→156 块）；**Coverage@5 / AllGold@5 新旧不可比**，只报 Hit@1/Hit@5/MRR。唯一 miss 是 ha41（m3+精排）；bge-small+精排 15/15 Hit@5。详见 `notes/025-number-to-location-rewrite.md`。

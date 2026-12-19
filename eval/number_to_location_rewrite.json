@@ -1,0 +1,138 @@
+[
+  {
+    "qid": "ha04",
+    "doc_id": "api_vllm_features_lora",
+    "section": "LoRA Adapters > Using Tips > Configuring `max_lora_rank`",
+    "n_gold": 3,
+    "old_n_gold": 1,
+    "old_question": "按 vLLM 的 Using Tips，LoRA adapter 的秩分别为 16、32、64 时，max_lora_rank 应设成多少？",
+    "new_question": "vLLM 的 LoRA Adapters 文档里，Using Tips 下的「Configuring max_lora_rank」小节讲了什么？"
+  },
+  {
+    "qid": "ha06",
+    "doc_id": "api_vllm_design_paged_attention",
+    "section": "Paged Attention > Concepts",
+    "n_gold": 14,
+    "old_n_gold": 1,
+    "old_question": "按 vLLM 文档的 PagedAttention 例子，block size 为 16、head size 为 128 时，一个 block 在一个 head 上能存多少个元素？",
+    "new_question": "vLLM 的 Paged Attention 文档里 Concepts 小节讲了什么？"
+  },
+  {
+    "qid": "ha41",
+    "doc_id": "api_peft_developer_guides_quantization",
+    "section": "Quantization > LoraConfig",
+    "n_gold": 29,
+    "old_n_gold": 1,
+    "old_question": "PEFT 量化示例里 LoraConfig 的 r、lora_alpha、lora_dropout 分别是多少？",
+    "new_question": "PEFT 的 Quantization 文档里 LoraConfig 小节讲了什么？",
+    "note": "gold 取该节及其子节（含子标题）全部 chunk"
+  },
+  {
+    "qid": "ha42",
+    "doc_id": "api_peft_package_reference_lora",
+    "section": "LoRA > Usage",
+    "n_gold": 3,
+    "old_n_gold": 1,
+    "old_question": "PEFT 的 LoRA Usage 示例里 r=16、lora_alpha=16 时，lora_dropout 是多少？",
+    "new_question": "PEFT 的 LoRA 文档里 Usage 小节讲了什么？"
+  },
+  {
+    "qid": "ha43",
+    "doc_id": "api_peft_package_reference_lora",
+    "section": "LoRA > Training > Memory efficient Layer Replication with LoRA",
+    "n_gold": 8,
+    "old_n_gold": 1,
+    "old_question": "layer_replication=[[0,4],[2,5]] 会把原来的 5 层模型变成几层？层号排列成什么？",
+    "new_question": "PEFT 的 LoRA 文档里「Memory efficient Layer Replication with LoRA」小节讲了什么？"
+  },
+  {
+    "qid": "hf21",
+    "doc_id": "faq_f0033",
+    "section": "Calculate the output size in convolution layer",
+    "n_gold": 3,
+    "old_n_gold": 3,
+    "old_question": "128×128 输入、5×5 卷积核、无 padding、stride=1、40 个滤波器：输出边长是多少？输出形状是什么？",
+    "new_question": "StackOverflow 问题「Calculate the output size in convolution layer」讲了什么？"
+  },
+  {
+    "qid": "hf22",
+    "doc_id": "faq_f0025",
+    "section": "`stack()` vs `cat()` in PyTorch",
+    "n_gold": 3,
+    "old_n_gold": 1,
+    "old_question": "两个形状为 (3,4) 的张量，torch.cat(dim=0) 和 torch.stack(dim=0) 的结果形状分别是什么？",
+    "new_question": "StackOverflow 问题「stack() vs cat() in PyTorch」讲了什么？"
+  },
+  {
+    "qid": "hf23",
+    "doc_id": "faq_f0029",
+    "section": "What&#39;s the difference between &quot;hidden&quot; and &quot;output&quot; in PyTorch LSTM?",
+    "n_gold": 6,
+    "old_n_gold": 1,
+    "old_question": "PyTorch LSTM 的 output 张量最后一维长度是多少？",
+    "new_question": "StackOverflow 问题「What's the difference between \"hidden\" and \"output\" in PyTorch LSTM?」讲了什么？"
+  },
+  {
+    "qid": "hf24",
+    "doc_id": "faq_f0098",
+    "section": "What is Adaptive Average Pooling and how does it work?",
+    "n_gold": 4,
+    "old_n_gold": 2,
+    "old_question": "Adaptive Average Pooling：输入长 8、输出大小 7 时，按源码公式 stride 和 kernel 各是多少？",
+    "new_question": "StackOverflow 问题「What is Adaptive Average Pooling and how does it work?」讲了什么？"
+  },
+  {
+    "qid": "hf25",
+    "doc_id": "faq_f0016",
+    "section": "Why do we &quot;pack&quot; the sequences in PyTorch?",
+    "n_gold": 8,
+    "old_n_gold": 2,
+    "old_question": "FAQ 的例子：8 条长度 [4,6,8,5,4,3,7,8] 的序列全部 pad 到 8 后要做多少次计算？实际只需多少次？",
+    "new_question": "StackOverflow 问题「Why do we \"pack\" the sequences in PyTorch?」讲了什么？"
+  },
+  {
+    "qid": "hr01",
+    "doc_id": "report_2106_09685",
+    "section": "LoRA: Low-Rank Adaptation of Large Language Models > 4 Our Method > 4.2 Applying LoRA to Transformer",
+    "n_gold": 13,
+    "old_n_gold": 1,
+    "old_question": "LoRA 论文在 GPT-3 175B 上把训练显存从 1.2TB 降到了多少？",
+    "new_question": "LoRA 论文的 4.2 节讲了什么？"
+  },
+  {
+    "qid": "hr02",
+    "doc_id": "report_2305_14314",
+    "section": "QLoRA : Efficient Finetuning of Quantized LLMs > 1 Introduction",
+    "n_gold": 28,
+    "old_n_gold": 1,
+    "old_question": "QLoRA 的 Double Quantization 平均每参数节省约多少 bit？",
+    "new_question": "QLoRA 论文的第 1 节 Introduction 讲了什么？"
+  },
+  {
+    "qid": "hr05",
+    "doc_id": "report_2309_06180",
+    "section": "Efficient Memory Management for Large Language Model Serving with PagedAttention > Abstract.",
+    "n_gold": 6,
+    "old_n_gold": 1,
+    "old_question": "按 PagedAttention 论文，vLLM 在相同延迟下把 LLM 吞吐提升了多少倍？",
+    "new_question": "PagedAttention 论文的 Abstract 讲了什么？"
+  },
+  {
+    "qid": "hr06",
+    "doc_id": "report_2307_09288",
+    "section": "Llama 2 : Open Foundation and Fine-Tuned Chat Models > Appendix A Appendix > A.2 Additional Details for Pretraining > A.2.1 Architecture Changes Compared to Llama 1 > Context Length.",
+    "n_gold": 13,
+    "old_n_gold": 1,
+    "old_question": "Llama 2 把 context window 从多少 token 扩到多少 token？",
+    "new_question": "Llama 2 论文的 A.2.1 节 Context Length 讲了什么？"
+  },
+  {
+    "qid": "hr08",
+    "doc_id": "report_2310_06825",
+    "section": "Mistral 7B > 2 Architectural details",
+    "n_gold": 15,
+    "old_n_gold": 1,
+    "old_question": "Mistral 7B 架构表里 window_size 和 context_len 各是多少？",
+    "new_question": "Mistral 7B 论文的 2 节 Architectural details 讲了什么？"
+  }
+]
