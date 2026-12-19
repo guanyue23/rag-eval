@@ -29,5 +29,5 @@
 ## 结论
 1. 换 bge-m3 是迄今最大单点提升：vector-only Hit@1 +22.2pp，hybrid+rerank Hit@1 +7.4pp、Hit@5 +14.1pp、MRR +9.3pp。
 2. 换 encoder 后，chunk 级 Hit@5 已达 .8444，整节父块天花板 .9778（+13.3pp，但平均上下文 11,791 字）；±1 邻块 .9185（3,512 字）、±3 .9630（6,631 字）。是否做父子块要先定返回预算。
-3. **一个反直觉现象**：换成 bge-m3 后，hybrid（.4222/.7481）反而低于 vector-only（.5037/.7778）——旧的等权 RRF + BM25 在强向量模型下拖后腿（加了精排才回到 .5704/.8444）。下一步值得试：vector-only→rerank、降 BM25 权重/只把它当编号类路由。
+3. **一个反直觉现象**：换成 bge-m3 后（不加精排时）hybrid（.4222/.7481）反而低于 vector-only（.5037/.7778）——等权 RRF 把 BM25 的排名混进来了。补测 vector-only top20→rerank：.5556/.7704/.8296/.6680（Hit@1/Hit@3/Hit@5/MRR），仍略低于 hybrid→rerank（.5704/.7630/.8444/.6785）——BM25 在「候选池多样性」层还有用，只是不该直接和强向量等权混排名。下一步可试加权 RRF；不要直接砍 BM25。`out/eval_hetero_135_bge-m3_vector_rerank.json`。
 4. 复现命令：`python _hetero_embedding_swap.py --model-dir .../models/bge-m3 --name bge-m3 --max-seq 512 --batch 8`。
