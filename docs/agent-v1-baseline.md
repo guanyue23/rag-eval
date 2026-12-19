@@ -1,5 +1,7 @@
 # Agent v1 Baseline 冻结（2026-12-19）
 
+> **2026-12-19 表头修复后注**：本文件是 6719 块时的冻结快照。表头修复后语料 6288 块、baseline 数字已变（m3+精排 Hit@1 .5926 / Hit@5 .8296 / MRR .6841），见 notes/029 与 README §15。
+
 本轮目标：在现有 rag-eval 检索链路上加最小 Agent Loop（search_kb / read_section，最多 4 步），用同一套 135 题做「单轮 vs Agent」A/B。本文件记录开工前的冻结基线；A/B 期间不改数据、不改评测题、不调 test。
 
 ## 版本与数据

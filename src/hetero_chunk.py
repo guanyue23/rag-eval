@@ -29,6 +29,7 @@ STATS_PATH = ROOT / "out" / "hetero_stats.json"
 
 MAX_CHARS = 360
 NEW_AFTER = 280
+TABLE_MAX_CHARS = 600  # 表格块：表头必须随每块重复，360 装不下宽表 → 允许到 600 字（仍需 <512 token）
 OVERLAP = 50
 FENCE = chr(96) * 3
 
@@ -123,6 +124,58 @@ def parse_md_sections(text: str) -> tuple[str, list[tuple[str, str]]]:
     return doc_title, sections
 
 
+def _is_table_row(line: str) -> bool:
+    s = line.strip()
+    return s.startswith("|") and s.endswith("|")
+
+
+def _is_sep_row(line: str) -> bool:
+    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    return bool(cells) and all(c and set(c) <= set(":-") and "-" in c for c in cells)
+
+
+def _looks_numeric(cell: str) -> bool:
+    s = re.sub(r"\s+", "", cell)
+    return bool(s) and any(ch.isdigit() for ch in s) and not re.search(r"[A-Za-z\u4e00-\u9fff]", s)
+
+
+def _table_header_len(rows: list[str]) -> int:
+    """表头行数：标准 md 用分隔行；arXiv HTML 表（无分隔行）用“第一行数值行之前”的启发式。"""
+    if len(rows) >= 2 and _is_sep_row(rows[1]):
+        return 2
+    for i in range(0, min(4, len(rows))):
+        cells = [c.strip() for c in rows[i].strip().strip("|").split("|")]
+        if sum(1 for c in cells if _looks_numeric(c)) >= max(1, (len(cells) + 1) // 2):
+            return max(1, i)
+    return 1
+
+
+def _split_table_block(block: str, budget: int, overlap: int) -> list[str]:
+    """超长表格块：按行切，每块重复表头（+ 分隔行），保证不丢列名。"""
+    rows = [r.rstrip() for r in block.splitlines() if r.strip()]
+    h = _table_header_len(rows)
+    head = "\n".join(rows[:h])
+    data = rows[h:]
+    if not head or not data or len(head) + 40 > budget:
+        return _hard_split(block, budget, overlap)  # 表头自己都装不下：退回原来的硬切
+    out: list[str] = []
+    cur: list[str] = []
+    cur_len = len(head)
+    for r in data:
+        if cur and cur_len + 1 + len(r) > budget:
+            out.append(head + "\n" + "\n".join(cur))
+            cur = []
+            cur_len = len(head)
+        if cur_len + 1 + len(r) > budget:
+            out.extend(_hard_split(head + "\n" + r, budget, overlap))
+            continue
+        cur.append(r)
+        cur_len += 1 + len(r)
+    if cur:
+        out.append(head + "\n" + "\n".join(cur))
+    return out
+
+
 def _hard_split(text: str, limit: int, overlap: int) -> list[str]:
     """把一个超长 block 按字符硬切，尽量在换行处断，带 overlap。"""
     out: list[str] = []
@@ -168,7 +221,10 @@ def pack_section(section_path: str, blocks: list[str], limit: int = MAX_CHARS,
             continue
         if len(b) > budget:
             flush()
-            for piece in _hard_split(b, budget, overlap):
+            lines = [x for x in b.splitlines() if x.strip()]
+            is_table = len(lines) >= 2 and all(_is_table_row(x) for x in lines)
+            pieces = _split_table_block(b, max(budget, TABLE_MAX_CHARS - len(prefix)), overlap) if is_table else _hard_split(b, budget, overlap)
+            for piece in pieces:
                 out.append(prefix + piece)
             continue
         if cur_len and cur_len + 1 + len(b) > budget:

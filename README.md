@@ -233,44 +233,48 @@ rag-eval/
 
 ## 11. 异构语料检索评测（135 题：9 题型 × 3 文档类型）
 
-在教材 698 块之外新增清洗后的 6719 块异构语料（api 1426 / faq 1943 / report 3350，178 个文档：PEFT+vLLM 文档、PyTorch 相关 FAQ、7 篇 LoRA/FlashAttention/LLaMA/Llama 2/QLoRA/PagedAttention/Mistral 论文）。
+在教材 698 块之外新增清洗后的 **6288** 块异构语料（api 1396 / faq 1943 / report 2949，178 个文档：PEFT+vLLM 文档、PyTorch 相关 FAQ、7 篇 LoRA/FlashAttention/LLaMA/Llama 2/QLoRA/PagedAttention/Mistral 论文）。
+
+> 2026-12-19 表头修复后（原 6719 块）。修复细节见 §15 与 notes/029。本节数字为修复后最终值。
 
 题集 `eval/questions_hetero_135.jsonl`：135 题 = 9 题型 × 3 文档类型 × 5 题（每格 3 dev + 2 test → dev 81 / test 54，27 格全覆盖；gold = chunk id，48 题有多 gold）。题型：term（术语）、semantic（语义）、number（数字）、comparison（对比）、aggregation（聚合）、conditional（条件）、multi_hop（多跳）、colloquial（口语）、false_premise（错误前提）。
 
 | 配置 | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Coverage@5 | AllGold@5 |
 |---|---|---|---|---|---|---|
-| 纯向量 | 0.2815 | 0.4222 | 0.4815 | 0.3578 | 0.4099 | 0.3481 |
-| 纯 BM25 | 0.3037 | 0.5037 | 0.5852 | 0.4119 | 0.5123 | 0.4519 |
-| 混合 RRF | 0.3185 | 0.5333 | 0.6222 | 0.4344 | 0.5519 | 0.4963 |
-| 混合 RRF + 精排 | **0.4963** | **0.6741** | **0.7037** | **0.5860** | **0.6432** | **0.5926** |
+| 纯向量 | 0.2815 | 0.4444 | 0.5259 | 0.3725 | 0.4103 | 0.3259 |
+| 纯 BM25 | 0.3481 | 0.5259 | 0.5926 | 0.4456 | 0.4934 | 0.4074 |
+| 混合 RRF | 0.3481 | 0.5778 | 0.6444 | 0.4651 | 0.5264 | 0.4370 |
+| 混合 RRF + 精排 | **0.5407** | **0.6963** | **0.7259** | **0.6190** | **0.6251** | **0.5407** |
 
 按 doc_type（Hit@1 / Hit@5，四列依次 向量 / BM25 / 混合 / 混合+精排）：
 
 | 文档类型 | n | 纯向量 | 纯 BM25 | 混合 RRF | 混合+精排 |
 |---|---|---|---|---|---|
-| api | 45 | .3111/.4889 | .2667/.7111 | .3778/.6667 | .4889/.7333 |
-| faq | 45 | .2667/.5111 | .2444/.5333 | .2889/.5556 | .5333/.7111 |
-| report | 45 | .2667/.4444 | .4000/.5111 | .2889/.6444 | .4667/.6667 |
+| api | 45 | .2889/.5556 | .2889/.7111 | .3778/.6889 | .5556/.7556 |
+| faq | 45 | .2889/.5333 | .3111/.5333 | .3111/.5778 | .5556/.7111 |
+| report | 45 | .2667/.4889 | .4444/.5333 | .3556/.6667 | .5111/.7111 |
 
 按题型（Hit@1 / Hit@5，混合 RRF → 混合+精排）：
 
 | 题型 | n | 混合 RRF | 混合+精排 |
 |---|---|---|---|
 | term 术语 | 15 | .2000/.4667 | .4667/.6667 |
-| semantic 语义 | 15 | .1333/.4000 | .3333/.6000 |
-| number 数字 | 15 | .6000/.8000 | .6667/.9333 |
+| semantic 语义 | 15 | .1333/.4000 | .4000/.6667 |
+| number 数字 | 15 | .8667/1.0000 | .9333/1.0000 |
 | comparison 对比 | 15 | .5333/.8000 | .5333/.8667 |
-| aggregation 聚合 | 15 | .2667/.5333 | .4667/.5333 |
+| aggregation 聚合 | 15 | .2667/.5333 | .5333/.6000 |
 | conditional 条件 | 15 | .2000/.7333 | .5333/.6667 |
 | multi_hop 多跳 | 15 | .5333/.8000 | .6667/.8667 |
 | colloquial 口语 | 15 | .2000/.5333 | .4000/.6000 |
 | false_premise 错误前提 | 15 | .2000/.5333 | .4000/.6000 |
 
-读数：精排是最强单点（Hit@1 +17.8pp、Hit@5 +8.1pp、MRR 0.4344→0.5860）；纯 BM25 的 Hit@1 已略优于纯向量；向量与 BM25 都不是通吃（api 混合最好、report BM25 Hit@1 最高）。dev/test 基本持平（精排 Hit@5 都是 .7037，Hit@1 .5062 vs .4815）。n=135，1 题 = 0.74pp；每题型 15 题 → 题型级只当方向。
+读数：精排是最强单点（Hit@1 +19.3pp、Hit@5 +8.2pp、MRR 0.4651→0.6190）；纯 BM25 的 Hit@1 已略优于纯向量；向量与 BM25 都不是通吃（api 混合最好、report BM25 Hit@1 最高）。dev/test 基本持平（精排 Hit@5 .7160 vs .7407，Hit@1 .5432 vs .5370）。n=135，1 题 = 0.74pp；每题型 15 题 → 题型级只当方向。
 
 产物：`out/eval_hetero_135.json`（vector/bm25/hybrid）、`out/eval_hetero_135_rerank.json`（+精排）、`notes/021-hetero-eval-135.md`。旧的 30 题 pilot 结果（notes/020）已被本轮取代；30 题版文件仍留作历史。
 
 ## 12. number 类改写为定位题（2026-12-19）
+
+> 本节及 §13 的表格为**表头修复前**（6719 块）的数字；修复后最终数字见 §15。
 
 异构 135 题里 15 道 number 原为数值计算题；按用户决定（m08080）改写为**定位题**（题干指定文档/小节，gold = 该节全部 chunk，含子节）。`type` 仍为 number（保持 9×15），新增 `rewrite:"location"`；旧版备份 `eval/questions_hetero_135.numeric_v1.jsonl`。
 
@@ -285,20 +289,22 @@ gold 总数 195 → 332（number 15 题 19→156 块）；**Coverage@5 / AllGold
 
 ## 13. 父子块（small-to-big）落地（2026-12-19）
 
-检索不变，仍是 top5 子块（chunk 级 Hit@1 .5926 / Hit@5 .8370 / MRR@5 .6878）。命中后把 top5 子块按 (doc_id, section) 归并成父节：取该节全部 chunk（按 chunk_index 排序），同节只出现一次，用整节 text 作为上下文。
+检索不变，仍是 top5 子块（chunk 级 Hit@1 .5926 / Hit@5 .8296 / MRR@5 .6841，表头修复后）。命中后把 top5 子块按 (doc_id, section) 归并成父节：取该节全部 chunk（按 chunk_index 排序），同节只出现一次，用整节 text 作为上下文。
 
 实现：`src/parent_child.py`（parent_key / index_parents / expand_to_parents / expanded_ids）＋ `src/eval_hetero_parent_child.py`（读 `out/eval_hetero_135_bge-m3.json` 的 `results.hybrid_rerank`，写 `out/eval_hetero_135_parent_child.json`）。复现：`python src/eval_hetero_parent_child.py`。
 
 | 口径 | @1 | @3 | @5 |
 |---|---:|---:|---:|
-| chunk 级 Hit（原检索结果） | .5926 | .7630 | .8370 |
+| chunk 级 Hit（原检索结果） | .5926 | .7556 | .8296 |
 | 父节级 Hit（top-k 子块所在父节含 gold） | .7852 | .9185 | .9704 |
 
-expanded_coverage@5 .9457，all_gold_expanded@5 .9259；平均 2.59 个父节 / 35.7 块 / 10,377 字（中位 8,524，最大 57,238）。按 doc_type 的父节级 Hit@5：api .9556 / faq 1.0000 / report .9556。父节级仍 miss：ha11、ha41、hr17、hr22。
+expanded_coverage@5 .942，all_gold_expanded@5 .9185；平均 2.59 个父节 / 34.4 块 / 10,051 字（中位 8,417，最大 30,183）。按 doc_type 的父节级 Hit@5：api .9556 / faq 1.0000 / report .9556。父节级仍 miss：ha11、ha41、hr17、hr22。
 
 **边界**：父节级 Hit@5 不是检索 Hit@5（它是返回单位放大后的证据覆盖率，两列要分开报）；整节上下文平均 1 万字，进生成前还需定预算（截断 / 只取 top-k 父节）。
 
 ## 14. 异构 135 题：top5 父节上下文 → 生成 → RAGAS（2026-12-19）
+
+> **表头修复前**（6719 块）的结果，之后未重跑生成侧/RAGAS。
 
 检索沿用 top5 子块（chunk 级 Hit@5 .8370），按 (doc_id, section) 展开为父节整节文本（平均 2.59 节 / 10,444 字，max 57,574）作上下文；DeepSeek 带 [n] 引用作答。生成 135/135 成功，1 题拒答（ha11，4 个父节级 miss 之一）。
 
@@ -312,3 +318,22 @@ expanded_coverage@5 .9457，all_gold_expanded@5 .9259；平均 2.59 个父节 / 
 按 doc_type（Hit 的 f/ar/cp/cr）：api .9346/.7308/.8481/.9389，faq .9759/.7930/.9630/.9444，report .9702/.8053/.9236/.9667。1 题拒答（ha11）四指标记 0；hr08 的 faithfulness 因 judge max_tokens 截断重试后记 1.0。参考答案是由 gold chunk 自动生成的 silver reference，不是人工标注。不能与教材 90 题 RAGAS 直接比。详见 `notes/027-hetero-parent-ragas.md`。
 
 新增脚本：`eval/build_hetero_parent_dataset.py`、`eval/gen_hetero_parent_answers.py`、`eval/gen_hetero_references.py`、`eval/build_hetero_parent_ragas_dataset.py`、`eval/run_ragas_hetero_parent.py`；数据 `eval/ragas_dataset_hetero_parent.jsonl`。
+
+## 15. 表头修复（2026-12-19 晚）与修复后最终数字
+
+**问题**：旧 chunker 对超长表格用 `_hard_split` 硬切，续块没有表头（487/6719 块是续块，99 个 section 受影响，gold 只涉及 hr06 的 3 块）。
+
+**改法**：`src/hetero_chunk.py` 新增 `TABLE_MAX_CHARS=600`、`_split_table_block`（按行切、每块重复表头；无 md 分隔行的 arXiv 表用首行数值行之前当表头）等，见 notes/029。
+
+**结果**：6446 raw → 6288 clean（api 1396 / faq 1943 / report 2949；178 docs）；gold 332 → 329（hr06 13→10 块；hr30 改挂 report_2302_13971_0040）。
+
+| 配置（全 135 题） | Hit@1 | Hit@5 | MRR@5 |
+|---|---:|---:|---:|
+| bge-small 混合+精排 | .5407 | .7259 | .6190 |
+| bge-m3 混合+精排 | .5926 | .8296 | .6841 |
+| bge-m3 纯向量 | .5037 | .7778 | .5940 |
+| bge-m3 混合 | .4444 | .7333 | .5557 |
+
+父节级 Hit@1/3/5 .7852/.9185/.9704（不变）；expanded_coverage .942、all_gold_expanded .9185；平均 2.59 父节 / 34.4 块 / 10,051 字（中位 8,417，max 30,183）。剩 4 miss：ha11、ha41、hr17、hr22。chunk 级 miss 23 = recall_miss 11 + rerank_demoted 12。
+
+**未重跑**：§14 的生成 + RAGAS、weighted RRF、英文题对照仍是修前 6719 块版本。完整对照与复跑见 `notes/029-table-header-fix.md`。
