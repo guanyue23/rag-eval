@@ -337,3 +337,16 @@ expanded_coverage@5 .942，all_gold_expanded@5 .9185；平均 2.59 个父节 / 3
 父节级 Hit@1/3/5 .7852/.9185/.9704（不变）；expanded_coverage .942、all_gold_expanded .9185；平均 2.59 父节 / 34.4 块 / 10,051 字（中位 8,417，max 30,183）。剩 4 miss：ha11、ha41、hr17、hr22。chunk 级 miss 23 = recall_miss 11 + rerank_demoted 12。
 
 **未重跑**：weighted RRF、英文题对照仍是修前 6719 块版本。§14 的生成 + RAGAS 已用 6288 块重跑（notes/030）。完整对照与复跑见 `notes/029-table-header-fix.md`。
+
+## 16. 懒展开 Agent 实验（2026-12-19 晚，未采用）
+
+跑法：先给 5 个子块（约 1,543 字），让模型自己判断要不要 `expand_section` 拿父节全文（最多两轮）。dev 81 题对比（基线 = 单轮直接给 top5 父节：input 3,136 / coverage .9321 / all_gold 74/81 / RAGAS .9428/.7695/.9054/.9383）：
+
+| 配置 | 展开题数 | 平均 input | coverage | all_gold |
+|---|---:|---:|---:|---:|
+| 基线 单轮 top5 父节 | — | 3,136 | .9321 | 74/81 |
+| v1 宽松 gate | 11/81 | 1,505 (−52%) | .7548 | 55/81 |
+| v2 严格 gate | 74/81 | 3,815 (+22%) | .8951 | 71/81 |
+| v3 中等 gate | 63/81 | 3,354 (+7%) | .8951 | 71/81 |
+
+v1 的 RAGAS：faithfulness .9072 / answer_relevancy .7403 / context_precision .7547 / context_recall .8728（四项全低于基线）。收紧 gate 反而把成本推到基线以上、覆盖仍不足。**结论：不用；默认链路不变。** 瓶颈是『模型自己判断证据够不够』这个 gate（若 oracle 只展开 24 道需要展开的题，可到 input 2,029、−35%）。详见 `notes/031-agent-lazy-expansion.md`。
