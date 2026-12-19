@@ -350,3 +350,19 @@ expanded_coverage@5 .942，all_gold_expanded@5 .9185；平均 2.59 个父节 / 3
 | v3 中等 gate | 63/81 | 3,354 (+7%) | .8951 | 71/81 |
 
 v1 的 RAGAS：.9072/.7403/.7547/.8728（四项全低于基线）。补跑 v2/v3 的 RAGAS：v2 .9499/.7759/.6539/.9383，v3 .9377/.7703/.6922/.9403（faithfulness/answer_relevancy/context_precision/context_recall）；前三项（除 context_precision——上下文粒度不同，不可直接横比）与基线 .9428/.7695/.9383 基本持平，但成本 +22%/+7% → 仍不省。**结论：不用；默认链路不变。** 瓶颈是『模型自己判断证据够不够』这个 gate（若 oracle 只展开 24 道需要展开的题，可到 input 2,029、−35%）。详见 `notes/031-agent-lazy-expansion.md`。
+
+
+## 17. 缺口驱动多轮检索（2026-12-19 夜，实验分支）
+
+换了 gap 的定义：不问「这几块够不够」，而是把问题拆成要点，逐条检查**当前证据的原文有没有 [n] 支持**；缺的要点合成检索 query，用同一套 search_kb 再检索、父节去重追加、再检查（最多 2 轮）。
+
+| 指标 | 基线（单轮 top5 父节） | gap 驱动（max_rounds=2） |
+|---|---:|---:|
+| expanded_coverage | .9321 | **.9706** |
+| all_gold_expanded | 74/81 = .9136 | **77/81 = .9506** |
+| 平均 input / output tokens | 3,136 / 75 | 7,663 / 170（2.44× / 2.27×） |
+| 平均延迟 | 675ms | 1,440ms |
+
+- 11/81 题拿到新证据（13 条 query），其中 **3 题 all_gold 从 false→true**：ha11、hf32、hr25；ha41（0→.6207）、hr22（0→.5）部分提升；失败 hr17、hr32 是缺口检查器第 0 轮自己判 done（漏报）。6/11 的额外检索没有提升 coverage。
+- 脚本 `src/agent_gap_loop.py`；输出 `out/agent_gap_dev.jsonl` / `out/agent_gap_dev_summary.json`；复现 `python src/agent_gap_loop.py`（`--qid ha11 --debug` 看 trace）。
+- 见 `notes/032-agent-gap-loop.md`。**尚末重跑 RAGAS；不设为默认链路。**
