@@ -282,3 +282,18 @@ rag-eval/
 | bge-small + 精排（number 15 题） | .6667/.9333/.7833 | **.9333/1.0000/.9667** |
 
 gold 总数 195 → 332（number 15 题 19→156 块）；**Coverage@5 / AllGold@5 新旧不可比**，只报 Hit@1/Hit@5/MRR。唯一 miss 是 ha41（m3+精排）；bge-small+精排 15/15 Hit@5。详见 `notes/025-number-to-location-rewrite.md`。
+
+## 13. 父子块（small-to-big）落地（2026-12-19）
+
+检索不变，仍是 top5 子块（chunk 级 Hit@1 .5926 / Hit@5 .8370 / MRR@5 .6878）。命中后把 top5 子块按 (doc_id, section) 归并成父节：取该节全部 chunk（按 chunk_index 排序），同节只出现一次，用整节 text 作为上下文。
+
+实现：`src/parent_child.py`（parent_key / index_parents / expand_to_parents / expanded_ids）＋ `src/eval_hetero_parent_child.py`（读 `out/eval_hetero_135_bge-m3.json` 的 `results.hybrid_rerank`，写 `out/eval_hetero_135_parent_child.json`）。复现：`python src/eval_hetero_parent_child.py`。
+
+| 口径 | @1 | @3 | @5 |
+|---|---:|---:|---:|
+| chunk 级 Hit（原检索结果） | .5926 | .7630 | .8370 |
+| 父节级 Hit（top-k 子块所在父节含 gold） | .7852 | .9185 | .9704 |
+
+expanded_coverage@5 .9457，all_gold_expanded@5 .9259；平均 2.59 个父节 / 35.7 块 / 10,377 字（中位 8,524，最大 57,238）。按 doc_type 的父节级 Hit@5：api .9556 / faq 1.0000 / report .9556。父节级仍 miss：ha11、ha41、hr17、hr22。
+
+**边界**：父节级 Hit@5 不是检索 Hit@5（它是返回单位放大后的证据覆盖率，两列要分开报）；整节上下文平均 1 万字，进生成前还需定预算（截断 / 只取 top-k 父节）。
