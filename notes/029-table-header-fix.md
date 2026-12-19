@@ -39,7 +39,7 @@
 - 未命中 23 道 = recall_miss 11 + rerank_demoted 12 + other 0（修前 22 = 10 + 12）。
 
 ## 未重跑
-- §14 的生成 + RAGAS、weighted RRF、英文题对照仍是修前 6719 块版本，不能与本节数字混比。
+- ~~§14 的生成 + RAGAS~~ 已用 6288 块重跑，见 notes/030；weighted RRF、英文题对照仍是修前 6719 块版本。
 
 ## 复跑命令
 ```
