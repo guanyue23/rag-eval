@@ -366,3 +366,20 @@ v1 的 RAGAS：.9072/.7403/.7547/.8728（四项全低于基线）。补跑 v2/v3
 - 11/81 题拿到新证据（13 条 query），其中 **3 题 all_gold 从 false→true**：ha11、hf32、hr25；ha41（0→.6207）、hr22（0→.5）部分提升；失败 hr17、hr32 是缺口检查器第 0 轮自己判 done（漏报）。6/11 的额外检索没有提升 coverage。
 - 脚本 `src/agent_gap_loop.py`；输出 `out/agent_gap_dev.jsonl` / `out/agent_gap_dev_summary.json`；复现 `python src/agent_gap_loop.py`（`--qid ha11 --debug` 看 trace）。
 - 见 `notes/032-agent-gap-loop.md`。**尚末重跑 RAGAS；不设为默认链路。**
+
+## 18. 直接喂 top5 子块（child-only）对照（2026-12-19 夜）
+
+同一份 top5 子块排序，不展开父节：5 条 360 字块直接喂 LLM。
+
+| 指标 | 父节单轮基线 | child-only | 差 |
+|---|---:|---:|---:|
+| gold_coverage | .9420 | .7323 | −21.0pp |
+| all_gold | .9185 | .6444 | −27.4pp |
+| 平均 input tokens | 2,909 | 808 | −72.2% |
+| 平均 output tokens | 77.1 | 73.9 | −4.1% |
+| 平均延迟 | 673ms | 728ms | 没变快 |
+| RAGAS f / ar / cp / cr | .9467/.7694/.9208/.9568 | .9155/.7039/.7713/.8311 | 四项全降 |
+
+- number 类掉最多（all_gold .933→.267）：编号题 gold 是整节，5 个 360 字子块覆盖不了。
+- 省 72% input 但 coverage −21pp → **不采用**，保留父子块（small-to-big）。
+- 脚本 `eval/gen_hetero_child_answers.py`；输出 `out/hetero_135_child_answers.jsonl`；见 `notes/033-child-only.md`。
