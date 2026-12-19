@@ -349,4 +349,4 @@ expanded_coverage@5 .942，all_gold_expanded@5 .9185；平均 2.59 个父节 / 3
 | v2 严格 gate | 74/81 | 3,815 (+22%) | .8951 | 71/81 |
 | v3 中等 gate | 63/81 | 3,354 (+7%) | .8951 | 71/81 |
 
-v1 的 RAGAS：faithfulness .9072 / answer_relevancy .7403 / context_precision .7547 / context_recall .8728（四项全低于基线）。收紧 gate 反而把成本推到基线以上、覆盖仍不足。**结论：不用；默认链路不变。** 瓶颈是『模型自己判断证据够不够』这个 gate（若 oracle 只展开 24 道需要展开的题，可到 input 2,029、−35%）。详见 `notes/031-agent-lazy-expansion.md`。
+v1 的 RAGAS：.9072/.7403/.7547/.8728（四项全低于基线）。补跑 v2/v3 的 RAGAS：v2 .9499/.7759/.6539/.9383，v3 .9377/.7703/.6922/.9403（faithfulness/answer_relevancy/context_precision/context_recall）；前三项（除 context_precision——上下文粒度不同，不可直接横比）与基线 .9428/.7695/.9383 基本持平，但成本 +22%/+7% → 仍不省。**结论：不用；默认链路不变。** 瓶颈是『模型自己判断证据够不够』这个 gate（若 oracle 只展开 24 道需要展开的题，可到 input 2,029、−35%）。详见 `notes/031-agent-lazy-expansion.md`。
