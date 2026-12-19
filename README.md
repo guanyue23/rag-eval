@@ -297,3 +297,18 @@ gold 总数 195 → 332（number 15 题 19→156 块）；**Coverage@5 / AllGold
 expanded_coverage@5 .9457，all_gold_expanded@5 .9259；平均 2.59 个父节 / 35.7 块 / 10,377 字（中位 8,524，最大 57,238）。按 doc_type 的父节级 Hit@5：api .9556 / faq 1.0000 / report .9556。父节级仍 miss：ha11、ha41、hr17、hr22。
 
 **边界**：父节级 Hit@5 不是检索 Hit@5（它是返回单位放大后的证据覆盖率，两列要分开报）；整节上下文平均 1 万字，进生成前还需定预算（截断 / 只取 top-k 父节）。
+
+## 14. 异构 135 题：top5 父节上下文 → 生成 → RAGAS（2026-12-19）
+
+检索沿用 top5 子块（chunk 级 Hit@5 .8370），按 (doc_id, section) 展开为父节整节文本（平均 2.59 节 / 10,444 字，max 57,574）作上下文；DeepSeek 带 [n] 引用作答。生成 135/135 成功，1 题拒答（ha11，4 个父节级 miss 之一）。
+
+| 指标（n=135） | 值 |
+|---|---:|
+| faithfulness | .9602 |
+| answer_relevancy | .7764 |
+| context_precision | .9116 |
+| context_recall | .9500 |
+
+按 doc_type（Hit 的 f/ar/cp/cr）：api .9346/.7308/.8481/.9389，faq .9759/.7930/.9630/.9444，report .9702/.8053/.9236/.9667。1 题拒答（ha11）四指标记 0；hr08 的 faithfulness 因 judge max_tokens 截断重试后记 1.0。参考答案是由 gold chunk 自动生成的 silver reference，不是人工标注。不能与教材 90 题 RAGAS 直接比。详见 `notes/027-hetero-parent-ragas.md`。
+
+新增脚本：`eval/build_hetero_parent_dataset.py`、`eval/gen_hetero_parent_answers.py`、`eval/gen_hetero_references.py`、`eval/build_hetero_parent_ragas_dataset.py`、`eval/run_ragas_hetero_parent.py`；数据 `eval/ragas_dataset_hetero_parent.jsonl`。
