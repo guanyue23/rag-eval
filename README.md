@@ -392,3 +392,36 @@ n=8 指标（Hit@1 / Hit@5 / MRR@5）：纯向量 .125/.25/.1562；BM25 .125/.75
 
 产物：`eval/questions_issues_peft_trial.jsonl`、`out/eval_issues_peft_trial.json`、`out/eval_issues_peft_trial_rerank.json`、`src/eval_issues_peft_rerank.py`、`notes/034-peft-issue-qa.md`。
 另修：`src/eval_hetero.py` 的 meta.corpus 写死 6719 → 改为 len(chunk_ids)（6288）。
+
+
+## 20. MultiHop-RAG：B0 单轮 → B1 父子块 → B2 缺口驱动多轮（2026-12-20）
+
+新增数据：MultiHop-RAG（609 篇新闻 / 2,556 题，**可答 2,255**（=816 inference + 856 comparison + 583 temporal）+ 301 null_query 未计入）。
+切块 MAX_CHARS=1000 / overlap 100（句子边界，前缀 title|source|date）→ **8,198 chunks**（avg 899.7）；父块 ≥2000 切 → **4,048 parents**（avg 1823）。
+6,084/6,084 evidence facts 都能在一个 chunk 内原样找到；bge-m3 写入 `mh_embeddings.npy`（8198×1024）；英文 BM25 在 `src/mh_bm25.py`。
+
+**B0 单轮（child 级，n=2255）** Hit@1 / Hit@5 / MRR@5 / Coverage@5 / AllGold@5：
+向量 .3206/.6683/.4433/.3495/.0936；BM25 .4851/.7982/.6045/.4593/.1721；混合 RRF .4479/.7663/.5643/.4356/.1570；
+混合+精排 **.5459/.8058/.6448/.4919/.2239**。官方口径精排：Hits@4 .7734、Hits@10 .9082、MAP@10 .3418、MRR@10 .6585。
+问题：向量弱于 BM25（.3206<.4851）→ 等权 RRF 反而比 BM25 差；temporal_query 最弱（精排 Hit@1 .3568）。
+
+**B1 父子块（top5 child → 去重 parent union）**：平均 4.43 父节 / 8,165 字符（B0 4,519 字符，1.8×）；精排 Hit@1 .5951、Hit@5 .8647、MRR@5 .6982、
+Coverage@5 .5343、AllGold@5 .2475。covered 提升 4.9pp 但 55% 的题仍不全 → 缺的是“没搜到的那一跳”，不是“放大命中的块”。
+
+**B2 缺口驱动多轮（src/mh_agent_loop.py，deepseek-chat，max_rounds=2）**：gap-check 拆要点 → 判 covered → 缺失合成 query → 同一套 hybrid+精排 → parent 去重追加。
+| 指标 | B1 基线 | B2 | 差 |
+|---|---:|---:|---:|
+| Coverage | .5343 | **.7272** | +19.3pp |
+| AllGold | .2475 | **.4590** | +21.2pp |
+| 平均 evidence 父节 | 4.43 | 7.15 | — |
+| input tokens / 题 | 2,087 | 9,014 | 4.32× |
+| output tokens / 题 | 29.9 | 272.3 | 9.10× |
+| 平均延迟 (gap + 作答) | — | 1,753.5 ms | — |
+| 官方 QA 词重叠 accuracy | .5663 | **.7055** | +13.9pp |
+| 标点归一后 accuracy | .6780 | **.8563** | +17.8pp |
+| 输出 INSUFFICIENT | 554 | 124 | — |
+
+1003 题变好 / 0 题变差；平均 gap-check 1.83 次、query 0.89 条；停止：done 1788 / max_rounds 289 / no_new_evidence 127 / repeat_query 49 / parse_error 2。
+分类型 Coverage（B1→B2）：inference .4531→.6817；comparison .6398→.8055；temporal .4928→.6761。
+**结论**：gap loop 在“多跳 + 基线证据不全”的数据上有效，但成本 4.3× input、9.1× output；1220/2255 仍未覆盖全；null_query 未测；不设默认。
+详见 `notes/035-multihop-b0-b1-b2.md`。
