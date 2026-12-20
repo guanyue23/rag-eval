@@ -139,6 +139,8 @@ def main() -> None:
     ap.add_argument("--summary", default=str(OUT / "mh_b2_summary.json"))
     ap.add_argument("--debug", action="store_true")
     ap.add_argument("--with-baseline-answers", action="store_true")
+    ap.add_argument("--init", choices=["parent", "child"], default="parent",
+                    help="parent = B1-style initial evidence (default, original run); child = B0 top5 child chunks (B2 = B0 + agent)")
     args = ap.parse_args()
 
     chunks = load_jsonl(OUT / "mh_chunks.jsonl")
@@ -190,8 +192,12 @@ def main() -> None:
     def works(q):
         facts = [e["fact"] for e in q.get("evidence_list") or []]
         qid = q["qid"]
-        init_pids = list(dict.fromkeys(parent_of[str(c)] for c in top[qid][:5]))
-        ev = [make_ev(p, 0) for p in init_pids]
+        if args.init == "child":
+            init_ids = [str(c) for c in top[qid][:5]]
+            ev = [{"cid": c, "text": text_by_id[c], "title": sections.get(c, ""), "round": 0} for c in init_ids]
+        else:
+            init_ids = list(dict.fromkeys(parent_of[str(c)] for c in top[qid][:5]))
+            ev = [make_ev(p, 0) for p in init_ids]
         init_cov = coverage(ev, facts)
         usage = {"gap_in": 0, "gap_out": 0, "ans_in": 0, "ans_out": 0}
         n_gap = 0; n_ans = 1; queries = []; trace = []
@@ -217,9 +223,15 @@ def main() -> None:
                 stop = "max_rounds"; break
             queries.append(payload["query"])
             hit_ids = search(payload["query"], 5)
-            newp = list(dict.fromkeys(parent_of[c] for c in hit_ids))
-            added = [p for p in newp if p not in {e["pid"] for e in ev}]
-            ev.extend(make_ev(p, rnd + 1) for p in added)
+            if args.init == "child":
+                newp = [c for c in dict.fromkeys(hit_ids)]
+                seen = {e.get("cid") for e in ev}
+                added = [c for c in newp if c not in seen]
+                ev.extend({"cid": c, "text": text_by_id[c], "title": sections.get(c, ""), "round": rnd + 1} for c in added)
+            else:
+                newp = list(dict.fromkeys(parent_of[c] for c in hit_ids))
+                added = [p for p in newp if p not in {e["pid"] for e in ev}]
+                ev.extend(make_ev(p, rnd + 1) for p in added)
             trace[-1]["added"] = len(added)
             if not added:
                 stop = "no_new_evidence"; break
@@ -236,14 +248,14 @@ def main() -> None:
             "qid": qid, "question_type": q["question_type"], "question": q["query"], "gold_answer": q["answer"],
             "initial_coverage": round(init_cov, 4), "final_coverage": round(final_cov, 4),
             "initial_all_gold": int(init_cov == 1.0), "final_all_gold": int(final_cov == 1.0),
-            "n_evidence_initial": len(init_pids), "n_evidence_final": len(ev),
+            "init_mode": args.init, "n_evidence_initial": len(init_ids), "n_evidence_final": len(ev),
             "n_gap_calls": n_gap, "n_queries": len(queries), "queries": queries, "trace": trace,
             "stop_reason": stop, "usage": usage, "latency_ms": int((time.perf_counter()-t0)*1000),
             "answer": ans, "answer_latency_ms": lat_a,
         }
         if args.with_baseline_answers:
             try:
-                b_ans, ub, _ = answer(q["query"], [make_ev(p, 0) for p in init_pids])
+                b_ans, ub, _ = answer(q["query"], ev[:len(init_ids)])
                 rec["baseline_answer"] = b_ans; rec["baseline_usage"] = ub
             except Exception:
                 rec["baseline_answer"] = ""

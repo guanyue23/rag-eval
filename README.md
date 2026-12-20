@@ -425,3 +425,23 @@ Coverage@5 .5343、AllGold@5 .2475。covered 提升 4.9pp 但 55% 的题仍不�
 分类型 Coverage（B1→B2）：inference .4531→.6817；comparison .6398→.8055；temporal .4928→.6761。
 **结论**：gap loop 在“多跳 + 基线证据不全”的数据上有效，但成本 4.3× input、9.1× output；1220/2255 仍未覆盖全；null_query 未测；不设默认。
 详见 `notes/035-multihop-b0-b1-b2.md`。
+
+
+## 21. 更正：B2-child = B0（child top5）+ gap loop（2026-12-20）
+
+> §20 的“B2”实际用了 B1 的父节初始证据（= B1+agent），不是计划中的 B0+agent。加 `src/mh_agent_loop.py --init child` 后重跑 2255 题：初始证据为 B0 精排 top5 child 块（5 块 / 4,519 字符，不展开）。
+
+| 指标 | B0 精排（child top5） | B2-child | 差 |
+|---|---:|---:|---:|
+| Coverage@5 | .4919 | **.6805** | +18.9pp |
+| AllGold@5 | .2239 | **.4106** | +18.7pp |
+| 官方 QA 词重叠 accuracy | .5663 | **.6834** | +11.7pp |
+| 输出含 INSUFFICIENT | 572 | 139 | — |
+| input tokens / 题 | 1,271.4 | 5,805.9 | 4.57× |
+| output tokens / 题 | 29.3 | 282.1 | 9.63× |
+| 平均延迟 | — | 1,970.4 ms | — |
+
+968 题变好 / 0 题变差；avg_gap_calls 1.90、avg_queries 0.93、平均 evidence 5→8.31 块；stop：done 1773 / max_rounds 366 / no_new_evidence 71 / repeat_query 44 / no_query 1。
+分类型 accuracy（baseline→B2-child）：inference .897→.966；comparison .400→.466；temporal .348→.607。
+对照 §20 的 B2-parent：Coverage .7272、AllGold .4590、accuracy .7055、input 9,014/题、1,753.5ms —— 父节初始证据质量更高但更贵。
+详见 `notes/036-multihop-b2-child.md`。
