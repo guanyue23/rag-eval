@@ -383,3 +383,12 @@ v1 的 RAGAS：.9072/.7403/.7547/.8728（四项全低于基线）。补跑 v2/v3
 - number 类掉最多（all_gold .933→.267）：编号题 gold 是整节，5 个 360 字子块覆盖不了。
 - 省 72% input 但 coverage −21pp → **不采用**，保留父子块（small-to-big）。
 - 脚本 `eval/gen_hetero_child_answers.py`；输出 `out/hetero_135_child_answers.jsonl`；见 `notes/033-child-only.md`。
+
+## 19. PEFT GitHub issue 真实问题回流（试水，2026-12-20 早）
+
+从 huggingface/peft closed issue 回流真实问题：63 个 search 候选 → 29 条拉到评论（25 条有真人回复）→ 11 个好候选 → **8 题**有文档 gold（`eval/questions_issues_peft_trial.jsonl`，gi01–gi08）。8 题里 6 题 conditional。
+
+n=8 指标（Hit@1 / Hit@5 / MRR@5）：纯向量 .125/.25/.1562；BM25 .125/.75/.3583；混合 RRF .25/.625/.3625；bge-m3 + 精排 .25/.75/.4062。**n=8，一题 12.5pp；仅验证链路，不可与 135 横比**。
+
+产物：`eval/questions_issues_peft_trial.jsonl`、`out/eval_issues_peft_trial.json`、`out/eval_issues_peft_trial_rerank.json`、`src/eval_issues_peft_rerank.py`、`notes/034-peft-issue-qa.md`。
+另修：`src/eval_hetero.py` 的 meta.corpus 写死 6719 → 改为 len(chunk_ids)（6288）。

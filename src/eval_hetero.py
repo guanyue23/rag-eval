@@ -106,7 +106,7 @@ def main() -> None:
         top5["hybrid"][qid] = [str(c["id"]) for c in cand[:TOP_K]]
 
     all_rows: dict[str, list[dict]] = {}
-    payload: dict = {"meta": {"n": len(questions), "top_k": TOP_K, "corpus": "hetero 6719 chunks"}, "overall": {}, "by_doc_type": {}, "results": {}}
+    payload: dict = {"meta": {"n": len(questions), "top_k": TOP_K, "corpus": f"hetero {len(chunk_ids)} chunks"}, "overall": {}, "by_doc_type": {}, "results": {}}
     for mode in ("vector", "bm25", "hybrid"):
         rows = _rows_from_top5(questions, top5[mode])
         all_rows[mode] = rows
