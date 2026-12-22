@@ -27,7 +27,7 @@ SRC_DIR = ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-import embed  # noqa: E402  （必须在 sys.path 调整之后导入）
+import embed  # noqa: E402
 
 OUT_DIR = ROOT / "out"
 CHUNKS_PATH = OUT_DIR / "chunks.jsonl"

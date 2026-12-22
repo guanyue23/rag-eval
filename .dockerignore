@@ -1,0 +1,16 @@
+.git
+.venv
+.tmp
+__pycache__
+*.pyc
+.env
+models
+data
+notes
+docs
+results
+out/*
+!out/mh_chunks.jsonl
+!out/mh_embeddings.npy
+*.sqlite3
+tools

@@ -7,10 +7,10 @@
 ## 做了什么
 - 三堆异构数据：`data/hetero/api_docs`（23 篇官方 Markdown，PEFT 12 + vLLM 11）、`data/hetero/faq/faq_pairs.jsonl`（150 条 Stack Overflow 问答）、`data/hetero/reports/`（7 篇 arXiv HTML）。
 - 新脚本 `src/hetero_chunk.py`，统一输出 `out/hetero_chunks.jsonl`（6849 块，180 篇文档）与 `out/hetero_stats.json`。旧的 698 块书数据、旧评测集未动。
-- 索引：`out/hetero_embeddings.npy`（6849×512，float32，L2 归一化）、`out/hetero_chunk_ids.json`，用 bge-small-zh-v1.5（与书一致）。
+- 索引：`out/hetero_embeddings.npy`（6849×512，float32，L2 归一化）、`out/hetero_chunk_ids.json`，用 bge-small-zh-v1.5。
 
 ## 为什么另写脚本，不直接用 chunk.py
-- chunk.py 靠 `partition_md` 认 `# / ##` 章节标题，吃的是书那种 `第N章 / N.M` 编号结构；API 文档是 MDX 带 code fence/表格，FAQ 是 JSONL（每条一问一答），报告是 arXiv HTML。三者的切块规则不一样，所以分别写。
+- chunk.py 靠 `partition_md` 认 `# / ##` 章节标题，吃的是书那种 `第N章 / N.M` 编号结构；API 文档是 MDX 带 code fence/表格，FAQ 是 JSONL，报告是 arXiv HTML。三者的切块规则不一样，所以分别写。
 - 共同约束：≤360 字（<512 token）、`MAX_CHARS=360 / NEW_AFTER=280 / OVERLAP=50`；代码块、表格整块不拆；块的 text 前面拼 `section_path` 作为上下文；满足 360 才硬切（在换行处）。
 
 ## 统计（实测）
@@ -35,6 +35,6 @@ id, doc_id, doc_type(api|faq|report), title, section, text, source, char_count, 
 - 空 text 0；重复 text 未统计。
 
 ## 下一步
-1. 写异构评测题（api / faq / report 三类，各 8–10 道）+ gold（优先用 chunk id 或 doc_id+section）
+1. 写异构评测题（api / faq / report 三类，各 8–10 道）+ gold
 2. 用这套 6849 块的索引跑 纯向量 / BM25 / 混合 基线，和书（698 块）的结果分开报告
 3. 再写 notes 与 README，最后 git add/commit

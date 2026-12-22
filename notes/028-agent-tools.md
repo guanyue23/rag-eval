@@ -27,7 +27,7 @@
     python src/agent_tools.py --qid ha01
     python src/agent_tools.py --check-all
 
-- 加载：6719 chunks / 682 个父节；加载 22.6–37.2 s（两次实测）。
+- 加载：6719 chunks / 682 个父节；加载 22.6–37.2 s。
 - ha01：3 个父节（LoRA > Initialization 71 块 17287 字 / FAQ 26 块 7053 字 / PEFT config 12 块 3190 字），
   `equal_baseline=True`；`read_section` 得到 17287 字，与 frozen parent_sections 一致；不存在的 key 返回 None。
 - `--check-all`：**135/135** 与 `out/eval_hetero_135_parent_child.json` 的 `parent_sections` 逐项一致
@@ -37,4 +37,4 @@
 
 - 这一步不改检索、不改题、不改 prompt、不调用 DeepSeek；只是在 baseline 之外包了一层可调用的工具。
 - 上下文代价沿用 026：一次 search 返回的父节平均 10,377 字、最大 57,238（hr32）；多步循环要先看 tokens。
-- 下一步（未做）：Agent Loop —— 第一轮上下文必须与 A（单轮 top5 父节）完全一致，才允许进 search/read 循环，最多 4 步。
+- 下一步（未做）：Agent Loop —— 第一轮上下文必须与 A 完全一致，才允许进 search/read 循环，最多 4 步。

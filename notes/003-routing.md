@@ -33,7 +33,7 @@
 1. 改前：`hybrid.py --questions eval/questions_holdout.jsonl` → Hit@1 0.4000。
 2. 打印并列组：h07 第 1/2 名的 rrf 都是 0.016393443，h08 同理 —— 猜测成立。
 3. 改动：`is_number_query()` 命中 `\d+\.\d+` 或 `第\s*\d+\s*章` 时走 BM25 单路，
-   其余仍走 hybrid（`--route` 开关）。
+   其余仍走 hybrid。
 
 ## 结果
 

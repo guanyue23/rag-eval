@@ -17,7 +17,7 @@
 - `decompose.split_entities` 有四道守卫：题面含小节编号不拆、实体含“什么/怎么/关系/讲”不拆、实体超过 20 字不拆、切不出恰好两段不拆。守卫是为了不把“6.1.1 讲了什么和什么有关系”这类句子误判成实体对比。
 - `--dedup` 时精排先保留 20 条（`top_out=rerank_in`），因为只留 5 条就没有“可腾的名额”了；这一步不改精排分数，只改取几条。
 - `decomp_select` 对“子查询 × 候选池”逐对打分，每条子查询各保 1 条最高分，剩余名额按“该块在所有子查询里的最高分”填满。代价是打分次数从 20 次涨到 40 次（2 条子查询）。
-- `bm25._metrics` 增加 `coverage@5`（top5 覆盖了该题 gold 的比例）与 `all_gold@5`（gold 是否全在 top5）。单 gold 题上两者退化为 Hit@5，因此对旧题集结论无影响；多 gold 题才能看出选择层质量。
+- `bm25._metrics` 增加 `coverage@5` 与 `all_gold@5`。单 gold 题上两者退化为 Hit@5，因此对旧题集结论无影响；多 gold 题才能看出选择层质量。
 
 ## 3. 42 题四配置（项目代码复现，与便携副本逐位一致）
 
@@ -30,7 +30,7 @@
 
 20 题集回归：0.8000 / 0.9000 / 0.9500 / 0.8542，与加开关前完全一致。
 
-## 4. holdout（20 题，问法留出，只跑一次）
+## 4. holdout
 
 | 配置 | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Cov@5 | AllGold@5 |
 |---|---|---|---|---|---|---|
@@ -67,7 +67,7 @@ $SRC="D:\daima\python project\rag-eval\src\hybrid.py"
 & $PY $SRC --route --rerank --decomp --rerank-device cuda --questions eval/questions_v3.jsonl --out out/v3_C.json
 & $PY $SRC --route --rerank --dedup --decomp --rerank-device cuda --questions eval/questions_v3.jsonl --out out/v3_D.json
 
-# holdout（只跑一次，跑完不要改题）
+# holdout
 & $PY $SRC --route --rerank --dedup --decomp --rerank-device cuda --questions eval/questions_holdout.jsonl --out out/holdout_D.json
 ```
 

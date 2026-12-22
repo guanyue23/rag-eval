@@ -13,7 +13,7 @@
   out/hetero_chunks.jsonl                     6719 块
   out/hetero_embeddings_bge-m3.npy            6719×1024
   out/hetero_chunk_ids.json
-  models/bge-reranker-base（项目内）
+  models/bge-reranker-base
   bge-m3 模型目录：默认 D:/DSH-data/workspace_history_chat/models/bge-m3，
                   可用环境变量 RAG_EVAL_BGE_M3_DIR 覆盖。
 

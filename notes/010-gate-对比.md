@@ -12,7 +12,7 @@ Hit@1 从 0.714 提到 0.738（A 配置）/ 同 0.738（D 配置），但**两�
 
 ## 实现
 
-- `src/rewrite.py` 新增 `ROUTE_DESCS`（colloquial 3 句 / factual 4 句）与 `semantic_route(questions, verbose)`
+- `src/rewrite.py` 新增 `ROUTE_DESCS` 与 `semantic_route(questions, verbose)`
   - 描述句与问题都用同一个 bge-small-zh 编码（`is_query=True`），L2 归一化后点积 = 余弦
   - 每类取"组内最大相似度"，`colloquial > factual` 即判为需改写
   - `apply_rewrite(..., gate="semantic")` 先整批判定再逐题改写；`gate="keywords"` 保留旧路径做对照
@@ -39,7 +39,7 @@ Hit@1 从 0.714 提到 0.738（A 配置）/ 同 0.738（D 配置），但**两�
 | D + append + 关键词分流 | 0.714 | 0.881 | 0.952 | 0.806 | 0.877 | 0.810 |
 | D + append + 语义分流 | **0.738** | 0.881 | 0.929 | **0.821** | 0.853 | 0.786 |
 
-分类型 Hit@1（A 配置）：term 0.833→0.500（两种判据都伤）、colloquial 0.250→0.750（语义）/1.000（关键词）、simple 0.857→0.857（语义）/0.714（关键词）。
+分类型 Hit@1：term 0.833→0.500（两种判据都伤）、colloquial 0.250→0.750（语义）/1.000（关键词）、simple 0.857→0.857（语义）/0.714（关键词）。
 
 ## 结论
 

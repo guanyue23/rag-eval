@@ -5,8 +5,8 @@
 ## 1. 设置
 - 语料：6719 块（api 1426 / faq 1943 / report 3350，178 docs）。三类文档 = PEFT+vLLM 文档 / PyTorch 常见 FAQ / 7 篇论文（LoRA、FlashAttention、LLaMA、Llama 2、QLoRA、PagedAttention、Mistral）。
 - 题集：`eval/questions_hetero_135.jsonl`。135 题 = 9 题型 × 3 文档类型 × 5 题；每格 3 dev + 2 test → dev 81 / test 54。gold = chunk id，48 题多 gold，平均 1.44 个。
-- 题型（汇报时必须带中文）：term（术语）、semantic（语义）、number（数字）、comparison（对比）、aggregation（聚合）、conditional（条件）、multi_hop（多跳）、colloquial（口语）、false_premise（错误前提）。
-- 配置：纯向量（bge-small-zh-v1.5）、纯 BM25、混合 RRF（k=60，每路 top10，候选≤20）、混合+精排（bge-reranker-base，top20→top5）。
+- 题型（汇报时必须带中文）：term、semantic、number、comparison、aggregation、conditional、multi_hop、colloquial、false_premise。
+- 配置：纯向量（bge-small-zh-v1.5）、纯 BM25、混合 RRF、混合+精排（bge-reranker-base，top20→top5）。
 - 文件：`out/eval_hetero_135.json`、`out/eval_hetero_135_rerank.json`；打分口径同 90 题（Hit@1/3/5、MRR@5、Coverage@5、AllGold@5）。
 
 ## 2. 总体（n=135）
@@ -45,7 +45,7 @@
 
 ## 6. 读数
 - 精排是最强单点：Hit@1 .3185→.4963（+17.8pp）、Hit@5 .6222→.7037（+8.1pp）、MRR .4344→.5860、Coverage .5519→.6432。
-- 纯 BM25 的 Hit@1（.3037）略高于纯向量（.2815）；混合比 BM25 的 Hit@5 +3.7pp、MRR +2.2pp（不是压倒性）。
+- 纯 BM25 的 Hit@1（.3037）略高于纯向量（.2815）；混合比 BM25 的 Hit@5 +3.7pp、MRR +2.2pp。
 - 三类文档的精排收益不同：faq Hit@1 .2889→.5333、report .2889→.4667、api .3778→.4889。
 - 精排后最强题型：number .6667/.9333、multi_hop .6667/.8667；最弱：semantic .3333/.6000、colloquial .4000/.6000、false_premise .4000/.6000。comparison 的 Hit@1 没涨（.5333），aggregation 的 Hit@5 没涨（.5333）——留作边界。
 - 精排后 40/135 未命中（HIT@5=.7037）；按类型：aggregation 7、semantic 6、colloquial 6、false_premise 6、term 5、conditional 5、multi_hop 2、comparison 2、number 1。

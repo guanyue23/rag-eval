@@ -1,7 +1,7 @@
 # rewrite.py —— 查询改写（Query Rewriting）
 #
 # 为什么单独一个文件：改写是「检索前」的一步，与 hybrid/generate 解耦，
-# 方便单独 A/B（--rewrite 开/关），也方便缓存结果避免重复付费。
+# 方便单独 A/B，也方便缓存结果避免重复付费。
 #
 # 用法：
 #   python src/rewrite.py --questions eval/questions_v6.jsonl --dry-run   # 只看提示词与缓存命中

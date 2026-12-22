@@ -1,0 +1,92 @@
+{
+  "schema_version": "cross_scenarios.dev.v1_v2_corrected_expectations",
+  "created": "2026-12-21",
+  "status": "zero-API post-run correction of confirmed deterministic expectation defects; v1 dataset, raw run results and v1 scoring remain unchanged; this is a re-score, not a new paid run or final acceptance",
+  "based_on": "data/cross_scenarios_v1_dev.jsonl",
+  "based_on_sha256": "1acf4995536635f2bb5c475edbd4b32d2a1de8e7d029d3ab384118b52f0e0fff",
+  "dataset": "data/cross_scenarios_v1_dev_v2.jsonl",
+  "dataset_sha256": "0315794ae50728a8ff4e0620f773ae151fe17d393c110128dabc6e04fdf74137",
+  "rows_results": "out/cross_scenarios_v1_dev_results.jsonl",
+  "rows_results_sha256": "7d9935ea14fb2016e80041b72cc38abc1eb3176a7b1849398ff2f8c1af394c8c",
+  "rescored_summary": "out/cross_scenarios_v1_dev_v2_rescore_summary.json",
+  "rescored_summary_sha256": "771973bcbd0430a14d6a895a6b1a74b023d6fa64a5e1cd84b05a6e3778e24f6b",
+  "model_calls": 0,
+  "changes": [
+    {
+      "id": "dev_parallel_02.t1",
+      "field": "expect.checks[bias_lora_only].any_regex",
+      "action": "append Chinese phrase pattern",
+      "reason": "Saved answer says 仅训练 LoRA 偏置参数; previous patterns only matched lora_only or English wording. This is a regex false negative.",
+      "old_value": [
+        "lora[ _-]?only|only.*LoRA bias|LoRA bias parameters only"
+      ],
+      "new_value": [
+        "lora[ _-]?only|only.*LoRA bias|LoRA bias parameters only",
+        "仅训练\\s*LoRA\\s*偏置(?:参数)?"
+      ]
+    },
+    {
+      "id": "dev_three_02.t2",
+      "field": "expect.gold_cids",
+      "action": "remove news:d054_c002",
+      "reason": "d054_c002 is published 2023-11-21, whereas this turn asks about the 2023-12-05 TechCrunch report; news:d268_c004 is the correct dated evidence. d054_c002 remains correct gold in dev_bridge_02.t1.",
+      "old_value": [
+        "book:c0678",
+        "hetero:report_2302_13971_0248",
+        "hetero:report_2302_13971_0249",
+        "news:d268_c004",
+        "news:d054_c002"
+      ],
+      "new_value": [
+        "book:c0678",
+        "hetero:report_2302_13971_0248",
+        "hetero:report_2302_13971_0249",
+        "news:d268_c004"
+      ]
+    },
+    {
+      "id": "dev_three_03.t2",
+      "field": "expect.checks[b_zero].any_regex",
+      "action": "append Arabic zero pattern with a setting verb",
+      "reason": "Saved answer says 将权重 B 设为 0; previous patterns only matched the words zero or 零. The verb avoids matching an unrelated digit.",
+      "old_value": [
+        "zero|零"
+      ],
+      "new_value": [
+        "zero|零",
+        "(?:设为|设成|设置为|置为)\\s*0"
+      ]
+    },
+    {
+      "id": "dev_abstain_02.t2",
+      "field": "turns[1].message",
+      "action": "remove 并简述",
+      "reason": "The question asked the answer to both abstain and explain, while the deterministic contract requires the exact marker INSUFFICIENT. Make the question match the pre-existing contract; saved response was not otherwise changed.",
+      "old_value": "同一篇报道有没有给出 2023-12-05 当天 AI Alliance 正式成员的精确数量？如果没有，就按资料不足处理并简述。",
+      "new_value": "同一篇报道有没有给出 2023-12-05 当天 AI Alliance 正式成员的精确数量？如果没有，就按资料不足处理。"
+    }
+  ],
+  "rescore_comparison": {
+    "same_saved_rows": true,
+    "new_model_outputs": false,
+    "v1_overall": {
+      "n_turns_base_pass": 45,
+      "n_turns_full_pass": 41,
+      "n_threads_base_pass": 18,
+      "n_threads_full_pass": 16
+    },
+    "v2_overall": {
+      "n_turns_base_pass": 47,
+      "n_turns_full_pass": 44,
+      "n_threads_base_pass": 20,
+      "n_threads_full_pass": 19
+    },
+    "newly_passing_full": [
+      "dev_parallel_02.t1",
+      "dev_three_02.t2",
+      "dev_three_03.t2"
+    ],
+    "dev_abstain_02_t2_still_fails": true,
+    "note": "Only the changed gold set made dev_three_02.t2 stage coverage consistent; dev_abstain_02.t2 failed in the original run and the corrected question was not sent to any model. Remaining failures are not all rule defects."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "chat_pilot_multiturn.v3",
+  "created": "2026-12-21",
+  "author": "v3 = v2 with the two ambiguous lead-ins repaired after the zero-API over-clarification review; v1/v2 frozen",
+  "derived_from": "data/chat_pilot_multiturn_v2.jsonl (v2 frozen; sha256 6eb5ce60ad937624a8d353fdc9bb624828f7ca6e5563be1a40a72d8a2d51869c)",
+  "derived_from_v1_sha256": "a34628d7e221d7f05f60a785c4c756a59cc7164c0f831adc559eb40d2a4e1dc7",
+  "v3_sha256": "1d7b02d864f8df5e362bb5f56ef57736a05e8d26c4ad175fe7009ddff402f144",
+  "note": "11 threads / 27 turns, same groups and counts. v3 changes ONLY mt_c02.t2 and mt_c05.t1 (plus their scenario labels). No prompt or code change: v2 resolver rule 4 asks for truth-preserving clarification when the preceding answer listed alternatives; the failure came from calling those two threads clear reference after ambiguous lead-ins. v3 removes the ambiguity in the user turn rather than relaxing the resolver rule. v1 and v2 results must never be mixed with v3.",
+  "change_log": [
+    {
+      "thread_id": "mt_c02",
+      "turn_id": "t2",
+      "before": "那 r 呢？",
+      "after": "LoRA 文档的 Usage 示例里，那 r 呢？",
+      "reason": "v2 t1 was generic and the answer listed three examples with different values. v2 t2 did not select one, so clarification was correct against strict reference semantics. v3 t2 explicitly selects the Usage example (chunk api_peft_package_reference_lora_0019; r=16, lora_alpha=16, lora_dropout=0.1). t1, checks, and anchors unchanged."
+    },
+    {
+      "thread_id": "mt_c05",
+      "turn_id": "t1",
+      "before": "PEFT 的 LoRA 文档说，哪个函数能把训练好的 adapter 权重合并进 base model？",
+      "after": "PEFT 的 LoRA 文档中，merge_and_unload 与 merge_adapter 两个函数，哪个不会在内存中保留 adapter 权重？",
+      "reason": "v2 t1 asked for one function and its answer named merge_and_unload but also mentioned merge_adapter. v2 t2 它 then had two candidate referents. v3 t1 asks a selection question whose answer is merge_and_unload only (chunk api_peft_package_reference_lora_0204: the merge_and_unload function does not keep adapter weights in memory); t2 stays 它主要用来消除哪种延迟？ and then has one selected antecedent."
+    }
+  ],
+  "unchanged_threads": [
+    "mt_c01",
+    "mt_c03",
+    "mt_c04",
+    "mt_c06",
+    "mt_a01",
+    "mt_a02",
+    "mt_a03",
+    "mt_x01",
+    "mt_x02"
+  ],
+  "frozen_unchanged": [
+    "data/chat_pilot_multiturn.jsonl",
+    "data/chat_pilot_multiturn_v2.jsonl",
+    "out/chat_pilot_multiturn_results.jsonl",
+    "out/chat_pilot_v2_multiturn_results.jsonl"
+  ],
+  "evidence_for_audit": "v1 and v2 t1 answers for mt_c02 and mt_c05 both listed multiple examples/functions (out/chat_pilot_multiturn_results.jsonl, out/chat_pilot_v2_multiturn_results.jsonl). v1 passed only through the weaker regex rubric (any 16 and 0.1, or merge_and_unload present), not because the follow-up referent was unique. v2 applied strict clarification and both t2 became clarify. This is a label repair, not a post-hoc relabel of a successful v2 result."
+}

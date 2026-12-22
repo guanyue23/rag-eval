@@ -1,0 +1,1277 @@
+{
+  "n": 90,
+  "embedding": {
+    "old": "bge-small-zh-v1.5",
+    "new": "BAAI/bge-m3"
+  },
+  "m3_meta": {
+    "model_dir": "D:\\DSH-data\\workspace_history_chat\\models\\bge-m3",
+    "model_name": "BAAI/bge-m3",
+    "device": "cuda",
+    "max_seq_length": 512,
+    "batch_size": 8,
+    "normalize_embeddings": true,
+    "n_chunks": 698,
+    "dim": 1024,
+    "dtype": "float32",
+    "l2_norm_min": 0.9999999403953552,
+    "l2_norm_max": 1.0000001192092896,
+    "l2_norm_mean": 1.0,
+    "elapsed_s": 14.173,
+    "cuda_peak_mem_mb": 2284.4,
+    "chunks_sha256": "427900c1e920b4b64e2de49d9dc45e3e56c43587a4587e56ed3e0ce65648811d",
+    "chunk_ids_sha256": "e2b523af3228123b40e34299043a71063bd5c0a9f480609a3a2d2c5d5ce91537",
+    "old_small_embeddings_sha256": "673324a2c9dcd5cb382c81d4a689a5cd96c5a61e2411eadc14c5656e424d2c8c",
+    "vectors_sha256": "f8239e0986ea1449685cfd6b7d5fcc854338440c1c1cb6c1456f209041094c4f",
+    "note": "document embeddings only, no QUERY_PREFIX; old bge-small index preserved"
+  },
+  "configs": {
+    "A_route_hybrid": {
+      "name": "A_route_hybrid",
+      "old_file": "D:\\daima\\python project\\rag-eval\\results\\90q_A_route_hybrid.json",
+      "new_file": "D:\\daima\\python project\\rag-eval\\results\\90q_m3_A_route_hybrid.json",
+      "old": {
+        "hit@1": 0.5666666666666667,
+        "hit@3": 0.7777777777777778,
+        "hit@5": 0.8444444444444444,
+        "mrr@5": 0.6772222222222223,
+        "coverage@5": 0.8333333333333334,
+        "all_gold@5": 0.8222222222222222
+      },
+      "new": {
+        "hit@1": 0.6444444444444445,
+        "hit@3": 0.8111111111111111,
+        "hit@5": 0.8444444444444444,
+        "mrr@5": 0.7268518518518519,
+        "coverage@5": 0.8277777777777777,
+        "all_gold@5": 0.8111111111111111
+      },
+      "delta": {
+        "hit@1": 0.077777777778,
+        "hit@3": 0.033333333333,
+        "hit@5": 0.0,
+        "mrr@5": 0.04962962963,
+        "coverage@5": -0.005555555556,
+        "all_gold@5": -0.011111111111
+      },
+      "hit_changes": {
+        "hit@1_gain": 8,
+        "hit@1_loss": 1,
+        "hit@5_gain": 3,
+        "hit@5_loss": 3,
+        "top5_exact_same": 18
+      },
+      "old_elapsed_s": 0.65,
+      "new_elapsed_s": 2.39,
+      "by_type_old": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.7,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.8166666666666668,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.7083333333333333,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.875,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.6333333333333333,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.3,
+          "hit@3": 0.6,
+          "hit@5": 0.8,
+          "mrr@5": 0.47833333333333333,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.925,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.1,
+          "hit@3": 0.1,
+          "hit@5": 0.2,
+          "mrr@5": 0.125,
+          "coverage@5": 0.2,
+          "all_gold@5": 0.2
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 0.7,
+          "hit@5": 0.7,
+          "mrr@5": 0.5833333333333333,
+          "coverage@5": 0.7,
+          "all_gold@5": 0.7
+        }
+      },
+      "by_type_new": {
+        "simple": {
+          "n": 10,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 1.0,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.725,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.875,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.8
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.6166666666666666,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.7,
+          "hit@5": 0.8,
+          "mrr@5": 0.5416666666666666,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.85,
+          "all_gold@5": 0.8
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.3,
+          "hit@3": 0.3,
+          "hit@5": 0.3,
+          "mrr@5": 0.3,
+          "coverage@5": 0.3,
+          "all_gold@5": 0.3
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.7,
+          "hit@5": 0.7,
+          "mrr@5": 0.6333333333333333,
+          "coverage@5": 0.7,
+          "all_gold@5": 0.7
+        }
+      }
+    },
+    "B_rerank_dedup": {
+      "name": "B_rerank_dedup",
+      "old_file": "D:\\daima\\python project\\rag-eval\\results\\90q_B_rerank_dedup.json",
+      "new_file": "D:\\daima\\python project\\rag-eval\\results\\90q_m3_B_rerank_dedup.json",
+      "old": {
+        "hit@1": 0.6555555555555556,
+        "hit@3": 0.8,
+        "hit@5": 0.8555555555555555,
+        "mrr@5": 0.7283333333333336,
+        "coverage@5": 0.8444444444444444,
+        "all_gold@5": 0.8333333333333334
+      },
+      "new": {
+        "hit@1": 0.6666666666666666,
+        "hit@3": 0.8,
+        "hit@5": 0.8555555555555555,
+        "mrr@5": 0.7357407407407409,
+        "coverage@5": 0.8444444444444444,
+        "all_gold@5": 0.8333333333333334
+      },
+      "delta": {
+        "hit@1": 0.011111111111,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr@5": 0.007407407407,
+        "coverage@5": 0.0,
+        "all_gold@5": 0.0
+      },
+      "hit_changes": {
+        "hit@1_gain": 1,
+        "hit@1_loss": 0,
+        "hit@5_gain": 1,
+        "hit@5_loss": 1,
+        "top5_exact_same": 45
+      },
+      "old_elapsed_s": 8.54,
+      "new_elapsed_s": 7.87,
+      "by_type_old": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.8666666666666668,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.7333333333333333,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.9,
+          "mrr@5": 0.5316666666666666,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.9333333333333332,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.1,
+          "hit@3": 0.2,
+          "hit@5": 0.2,
+          "mrr@5": 0.15,
+          "coverage@5": 0.2,
+          "all_gold@5": 0.2
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.8,
+          "mrr@5": 0.54,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        }
+      },
+      "by_type_new": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.8583333333333332,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.7333333333333333,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.7,
+          "hit@5": 0.9,
+          "mrr@5": 0.5399999999999999,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.85,
+          "all_gold@5": 0.8
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.2,
+          "hit@3": 0.3,
+          "hit@5": 0.3,
+          "mrr@5": 0.25,
+          "coverage@5": 0.3,
+          "all_gold@5": 0.3
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.8,
+          "mrr@5": 0.54,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        }
+      }
+    },
+    "dual_norerank": {
+      "name": "dual_norerank",
+      "old_file": "D:\\daima\\python project\\rag-eval\\results\\90q_dual_norerank.json",
+      "new_file": "D:\\daima\\python project\\rag-eval\\results\\90q_m3_dual_norerank.json",
+      "old": {
+        "hit@1": 0.5666666666666667,
+        "hit@3": 0.7777777777777778,
+        "hit@5": 0.8666666666666667,
+        "mrr@5": 0.6866666666666668,
+        "coverage@5": 0.8444444444444444,
+        "all_gold@5": 0.8222222222222222
+      },
+      "new": {
+        "hit@1": 0.6444444444444445,
+        "hit@3": 0.8,
+        "hit@5": 0.8555555555555555,
+        "mrr@5": 0.7312962962962962,
+        "coverage@5": 0.8277777777777777,
+        "all_gold@5": 0.8
+      },
+      "delta": {
+        "hit@1": 0.077777777778,
+        "hit@3": 0.022222222222,
+        "hit@5": -0.011111111111,
+        "mrr@5": 0.04462962963,
+        "coverage@5": -0.016666666667,
+        "all_gold@5": -0.022222222222
+      },
+      "hit_changes": {
+        "hit@1_gain": 9,
+        "hit@1_loss": 2,
+        "hit@5_gain": 4,
+        "hit@5_loss": 5,
+        "top5_exact_same": 4
+      },
+      "old_elapsed_s": 0.61,
+      "new_elapsed_s": 1.71,
+      "by_type_old": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.7,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.7833333333333334,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.6583333333333334,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.875,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.7,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.3,
+          "hit@3": 0.7,
+          "hit@5": 0.8,
+          "mrr@5": 0.5083333333333333,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.9199999999999999,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.3,
+          "hit@3": 0.3,
+          "hit@5": 0.4,
+          "mrr@5": 0.32,
+          "coverage@5": 0.4,
+          "all_gold@5": 0.4
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.875,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.8
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.8,
+          "mrr@5": 0.54,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        }
+      },
+      "by_type_new": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.925,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.7333333333333333,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.8699999999999999,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.8
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 0.8,
+          "hit@5": 0.9,
+          "mrr@5": 0.675,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.7,
+          "hit@5": 0.8,
+          "mrr@5": 0.67,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.85,
+          "all_gold@5": 0.8
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.3,
+          "hit@3": 0.4,
+          "hit@5": 0.5,
+          "mrr@5": 0.35833333333333334,
+          "coverage@5": 0.5,
+          "all_gold@5": 0.5
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.85,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.7
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 0.7,
+          "hit@5": 0.7,
+          "mrr@5": 0.6,
+          "coverage@5": 0.7,
+          "all_gold@5": 0.7
+        }
+      }
+    },
+    "dual_rerank_dedup": {
+      "name": "dual_rerank_dedup",
+      "old_file": "D:\\daima\\python project\\rag-eval\\results\\90q_dual_rerank_dedup.json",
+      "new_file": "D:\\daima\\python project\\rag-eval\\results\\90q_m3_dual_rerank_dedup.json",
+      "old": {
+        "hit@1": 0.6666666666666666,
+        "hit@3": 0.8,
+        "hit@5": 0.8555555555555555,
+        "mrr@5": 0.7338888888888891,
+        "coverage@5": 0.8444444444444444,
+        "all_gold@5": 0.8333333333333334
+      },
+      "new": {
+        "hit@1": 0.6777777777777778,
+        "hit@3": 0.8,
+        "hit@5": 0.8555555555555555,
+        "mrr@5": 0.7412962962962965,
+        "coverage@5": 0.8444444444444444,
+        "all_gold@5": 0.8333333333333334
+      },
+      "delta": {
+        "hit@1": 0.011111111111,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr@5": 0.007407407407,
+        "coverage@5": 0.0,
+        "all_gold@5": 0.0
+      },
+      "hit_changes": {
+        "hit@1_gain": 1,
+        "hit@1_loss": 0,
+        "hit@5_gain": 1,
+        "hit@5_loss": 1,
+        "top5_exact_same": 46
+      },
+      "old_elapsed_s": 11.67,
+      "new_elapsed_s": 11.31,
+      "by_type_old": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.8666666666666668,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.7333333333333333,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.9,
+          "mrr@5": 0.5316666666666666,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.8833333333333332,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.2,
+          "hit@3": 0.2,
+          "hit@5": 0.2,
+          "mrr@5": 0.2,
+          "coverage@5": 0.2,
+          "all_gold@5": 0.2
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 1.0,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.8,
+          "mrr@5": 0.54,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        }
+      },
+      "by_type_new": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.8583333333333332,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.7333333333333333,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.7,
+          "hit@5": 0.9,
+          "mrr@5": 0.5399999999999999,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.85,
+          "all_gold@5": 0.8
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.2,
+          "hit@3": 0.3,
+          "hit@5": 0.3,
+          "mrr@5": 0.25,
+          "coverage@5": 0.3,
+          "all_gold@5": 0.3
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 1.0,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.8,
+          "mrr@5": 0.54,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        }
+      }
+    },
+    "router_norerank": {
+      "name": "router_norerank",
+      "old_file": "D:\\daima\\python project\\rag-eval\\out\\eval_v6_router.json",
+      "new_file": "D:\\daima\\python project\\rag-eval\\out\\eval_v6_m3_router.json",
+      "old": {
+        "hit@1": 0.5777777777777777,
+        "hit@3": 0.8,
+        "hit@5": 0.8666666666666667,
+        "mrr@5": 0.6933333333333335,
+        "coverage@5": 0.8444444444444444,
+        "all_gold@5": 0.8222222222222222
+      },
+      "new": {
+        "hit@1": 0.6333333333333333,
+        "hit@3": 0.8111111111111111,
+        "hit@5": 0.8666666666666667,
+        "mrr@5": 0.7250000000000002,
+        "coverage@5": 0.8388888888888889,
+        "all_gold@5": 0.8111111111111111
+      },
+      "delta": {
+        "hit@1": 0.055555555556,
+        "hit@3": 0.011111111111,
+        "hit@5": 0.0,
+        "mrr@5": 0.031666666667,
+        "coverage@5": -0.005555555556,
+        "all_gold@5": -0.011111111111
+      },
+      "hit_changes": {
+        "hit@1_gain": 7,
+        "hit@1_loss": 2,
+        "hit@5_gain": 3,
+        "hit@5_loss": 3,
+        "top5_exact_same": 6
+      },
+      "old_elapsed_s": 0.19,
+      "new_elapsed_s": 0.14,
+      "by_type_old": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.7,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.8166666666666668,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.7083333333333333,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.875,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.65,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.3,
+          "hit@3": 0.6,
+          "hit@5": 0.8,
+          "mrr@5": 0.47833333333333333,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.925,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.3,
+          "hit@3": 0.3,
+          "hit@5": 0.4,
+          "mrr@5": 0.32,
+          "coverage@5": 0.4,
+          "all_gold@5": 0.4
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.8833333333333334,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.8
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 0.7,
+          "hit@5": 0.7,
+          "mrr@5": 0.5833333333333333,
+          "coverage@5": 0.7,
+          "all_gold@5": 0.7
+        }
+      },
+      "by_type_new": {
+        "simple": {
+          "n": 10,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 1.0,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.5,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.725,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.875,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.8
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.8,
+          "hit@5": 0.9,
+          "mrr@5": 0.6083333333333333,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.7,
+          "hit@5": 0.8,
+          "mrr@5": 0.5416666666666666,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.85,
+          "all_gold@5": 0.8
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.3,
+          "hit@3": 0.4,
+          "hit@5": 0.5,
+          "mrr@5": 0.35833333333333334,
+          "coverage@5": 0.5,
+          "all_gold@5": 0.5
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.8833333333333334,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.8
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.7,
+          "hit@5": 0.7,
+          "mrr@5": 0.6333333333333333,
+          "coverage@5": 0.7,
+          "all_gold@5": 0.7
+        }
+      }
+    },
+    "router_rerank_dedup": {
+      "name": "router_rerank_dedup",
+      "old_file": "D:\\daima\\python project\\rag-eval\\out\\eval_v6_router_rd.json",
+      "new_file": "D:\\daima\\python project\\rag-eval\\out\\eval_v6_m3_router_rd.json",
+      "old": {
+        "hit@1": 0.6777777777777778,
+        "hit@3": 0.8,
+        "hit@5": 0.8555555555555555,
+        "mrr@5": 0.7394444444444447,
+        "coverage@5": 0.8444444444444444,
+        "all_gold@5": 0.8333333333333334
+      },
+      "new": {
+        "hit@1": 0.6777777777777778,
+        "hit@3": 0.8,
+        "hit@5": 0.8555555555555555,
+        "mrr@5": 0.7412962962962965,
+        "coverage@5": 0.8444444444444444,
+        "all_gold@5": 0.8333333333333334
+      },
+      "delta": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr@5": 0.001851851852,
+        "coverage@5": 0.0,
+        "all_gold@5": 0.0
+      },
+      "hit_changes": {
+        "hit@1_gain": 0,
+        "hit@1_loss": 0,
+        "hit@5_gain": 1,
+        "hit@5_loss": 1,
+        "top5_exact_same": 37
+      },
+      "old_elapsed_s": 9.55,
+      "new_elapsed_s": 9.3,
+      "by_type_old": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.8666666666666668,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.7333333333333333,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.9,
+          "mrr@5": 0.5316666666666666,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.9333333333333332,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.2,
+          "hit@3": 0.2,
+          "hit@5": 0.2,
+          "mrr@5": 0.2,
+          "coverage@5": 0.2,
+          "all_gold@5": 0.2
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 1.0,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.8,
+          "mrr@5": 0.54,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        }
+      },
+      "by_type_new": {
+        "simple": {
+          "n": 10,
+          "hit@1": 0.8,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr@5": 0.8583333333333332,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "term": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "comparison": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 0.95,
+          "coverage@5": 0.95,
+          "all_gold@5": 0.9
+        },
+        "aggregation": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.7333333333333333,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "conditional": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.7,
+          "hit@5": 0.9,
+          "mrr@5": 0.5399999999999999,
+          "coverage@5": 0.9,
+          "all_gold@5": 0.9
+        },
+        "number": {
+          "n": 10,
+          "hit@1": 0.9,
+          "hit@3": 0.9,
+          "hit@5": 0.9,
+          "mrr@5": 0.9,
+          "coverage@5": 0.85,
+          "all_gold@5": 0.8
+        },
+        "colloquial": {
+          "n": 10,
+          "hit@1": 0.2,
+          "hit@3": 0.3,
+          "hit@5": 0.3,
+          "mrr@5": 0.25,
+          "coverage@5": 0.3,
+          "all_gold@5": 0.3
+        },
+        "multi_hop": {
+          "n": 10,
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr@5": 1.0,
+          "coverage@5": 1.0,
+          "all_gold@5": 1.0
+        },
+        "false_premise": {
+          "n": 10,
+          "hit@1": 0.4,
+          "hit@3": 0.6,
+          "hit@5": 0.8,
+          "mrr@5": 0.54,
+          "coverage@5": 0.8,
+          "all_gold@5": 0.8
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "criterion": "current best config (router+rerank+dedup) must not be below old on any of the six metrics",
+    "pass_nonregression": true,
+    "winner_old": {
+      "hit@1": 0.6777777777777778,
+      "hit@3": 0.8,
+      "hit@5": 0.8555555555555555,
+      "mrr@5": 0.7394444444444447,
+      "coverage@5": 0.8444444444444444,
+      "all_gold@5": 0.8333333333333334
+    },
+    "winner_new": {
+      "hit@1": 0.6777777777777778,
+      "hit@3": 0.8,
+      "hit@5": 0.8555555555555555,
+      "mrr@5": 0.7412962962962965,
+      "coverage@5": 0.8444444444444444,
+      "all_gold@5": 0.8333333333333334
+    }
+  },
+  "total_elapsed_s": 64.01,
+  "api_calls": 0,
+  "query_encoder": "bge-m3 raw query, no prefix, max_seq_length=512, batch_size=1 per unique text"
+}

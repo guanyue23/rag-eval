@@ -7,7 +7,7 @@
 #   original    —— 原问题检索：向量 + BM25 + RRF，不改写、不单路
 #
 # 用法：
-#   python src/router.py --questions eval/questions_v6.jsonl            # 真调 API（有缓存）
+#   python src/router.py --questions eval/questions_v6.jsonl            # 真调 API
 #   python src/router.py --questions eval/questions_v6.jsonl --dry-run  # 只看缓存命中
 # 缓存：out/router_cache.json（key=原问题，value={"action","reason"}）
 from __future__ import annotations
@@ -85,7 +85,7 @@ def save_cache(cache: dict[str, dict], path: Path = CACHE_PATH) -> None:
 
 
 def parse_route(text: str) -> tuple[str, str]:
-    """解析模型输出；解析不了就回落 original（宁可少做，不要乱做）。"""
+    """解析模型输出；解析不了就回落 original。"""
     m = JSON_RE.search(text or "")
     if not m:
         return "original", "解析失败，回落 original"

@@ -12,7 +12,7 @@
 ## 坑
 - run_code 默认 120s 会杀掉 RAGAS；要设 top-level timeout 600000。
 - .venv 的 python 对 `D:/DSH-data/workspace_history_chat`（下划线）与项目 out/ 都 PermissionError；能写 `D:/DSH-data/workspace-history_chat`（连字符）。--out/--sum 写连字符路径，再由 node fs 复制回 out/。
-- hr08 的 faithfulness 首次为 null（judge max_tokens 截断）；用 llm_factory(..., max_tokens=8192) 重试得 1.0 并回填 scores + 重算 summary（overall faithfulness .9463→.9467）。
+- hr08 的 faithfulness 首次为 null；用 llm_factory(..., max_tokens=8192) 重试得 1.0 并回填 scores + 重算 summary（overall faithfulness .9463→.9467）。
 
 ## 结果（表头修复后，n=135）
 | 指标 | 修复后 | 修复前 |

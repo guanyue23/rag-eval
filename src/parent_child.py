@@ -1,4 +1,4 @@
-"""small-to-big（父子块）: 用子块检索，命中后把其所属的整个父节作为上下文。
+"""small-to-big: 用子块检索，命中后把其所属的整个父节作为上下文。
 
 约定：父节 = (doc_id, section) 完全相同的一组 chunk（section 是标题路径，
 不能只用 section 名，不同文档会有同名 Abstract）。父节内按 chunk_index 排序。
@@ -12,7 +12,7 @@ def parent_key(chunk: dict) -> tuple[str, str]:
 
 
 def index_parents(chunks: list[dict]) -> dict[tuple[str, str], list[dict]]:
-    """(doc_id, section) -> 该父节的全部 chunk（按 chunk_index 升序）。"""
+    """(doc_id, section) -> 该父节的全部 chunk。"""
     groups: dict[tuple[str, str], list[dict]] = {}
     for chunk in chunks:
         groups.setdefault(parent_key(chunk), []).append(chunk)

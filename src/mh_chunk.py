@@ -1,8 +1,8 @@
 """mh_chunk.py — MultiHop-RAG 语料切块（英文，句子边界，字符预算）
 
 输入: data/multihop/corpus.json   (609 篇新闻)
-输出: out/mh_chunks.jsonl         child chunk (>0 字符, <=MAX_CHARS 含前缀)
-      out/mh_parents.jsonl        B1 用的 parent（相邻 child 拼成 ~2000 字符）
+输出: out/mh_chunks.jsonl         child chunk
+      out/mh_parents.jsonl        B1 用的 parent
       out/mh_chunk_stats.json
 
 设计:

@@ -1,11 +1,11 @@
 # 035 — MultiHop-RAG：B0 单轮 → B1 父子块 → B2 缺口驱动多轮（2026-12-20）
 
-数据：MultiHop-RAG（yixuantt/MultiHopRAG）609 篇新闻，2,556 题；剔除 301 条 null_query（evidence_list 为空），
+数据：MultiHop-RAG（yixuantt/MultiHopRAG）609 篇新闻，2,556 题；剔除 301 条 null_query，
 可答 2,255 题 = inference_query 816 + comparison_query 856 + temporal_query 583。evidence fact 共 6,084 条（平均 2.38/题）。
 
 ## 切块 / 索引
 - 切块 `src/mh_chunk.py`：MAX_CHARS=1000（句子边界）、OVERLAP=100 字符、前缀 "{title} | {source} | {published_at}"；
-  产出 out/mh_chunks.jsonl **8,198 块**（min 80 / avg 899.7 / median 934 / max 1000），8,198 配 bge-m3（1024 维，max_seq 512）。
+  产出 out/mh_chunks.jsonl **8,198 块**（min 80 / avg 899.7 / median 934 / max 1000），8,198 配 bge-m3。
 - 父块 `mh_parents.jsonl`：相邻子块累积 ≥2000 字切一段（PARENT_MAX 2500）→ **4,048 个父块**（avg 1823.1 / max 2499）。
 - evidence fact 6,084/6,084 都能原样落在一个 chunk 内（gold 判定= fact 子串在 text 里）。
 - BM25 `src/mh_bm25.py`：英文小写词 + 停用词，k1=1.2 b=0.75；hybrid=向量+BM25 RRF(k=60)；精排=bge-reranker-base 20→5。
@@ -42,8 +42,8 @@
 → 说明多跳题缺的不是“把命中的块放大”，而是“换一条 query 去补没命中那几跳”。进入 B2。
 
 ## B2 缺口驱动多轮检索（src/mh_agent_loop.py）
-初始证据 = B1 的 top5 child 的 parent union（同 B1）；每轮：
-gap-check（deepseek-chat, temperature=0）把问题拆 1–4 个要点 → 逐条判 covered（必须能指出 [n] 原文）→
+初始证据 = B1 的 top5 child 的 parent union；每轮：
+gap-check（deepseek-chat, temperature=0）把问题拆 1–4 个要点 → 逐条判 covered→
 缺失要点合成 ≤25 词 query → hybrid(bge-m3+BM25 RRF) → 精排 top20→5 → child 的 parent 去重追加 → 再检；
 max_rounds=2；停 = done / no_query / repeat_query / no_new_evidence / max_rounds / gap_parse_error。
 最后用**全部 evidence** 生成简短答案（`ANSWER_SYSTEM`，与 baseline 用同一 prompt）。
@@ -81,5 +81,5 @@ mh_b1_results.json / mh_b1_bytype.json / mh_b2_full.jsonl / mh_b2_summary.json�
 src/mh_chunk.py / mh_bm25.py / mh_embed.py / mh_eval_b0.py / mh_eval_b1.py / mh_agent_loop.py。
 复现：python src/mh_eval_b0.py → mh_eval_b1.py → mh_agent_loop.py --workers 8 --max-rounds 2 --with-baseline-answers
 
-**还没做 / 待决定**：B3（B1+B2 叠加、换更强模型、调 RRF 权重 / 换 embedding）暂缓；简历要不要写这几组数字；
+**还没做 / 待决定**：B3 暂缓；简历要不要写这几组数字；
 MultiHop 的精度数字不可与旧书/异构 135 题横比（题、语料、gold 口径都不同）。

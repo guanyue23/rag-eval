@@ -2,7 +2,7 @@
 
 ## 为什么有这篇
 §20 / notes/035 里叫“B2”的那次实验，初始证据用的是 B1 的父节（top5 child → parent union → 4.43 父节 / 8,165 字）。
-这不是原计划的 B2（B2 = B0 单轮 + agent，用**子块**喂）。用户指出后，给 `src/mh_agent_loop.py` 加 `--init child`
+这不是原计划的 B2。用户指出后，给 `src/mh_agent_loop.py` 加 `--init child`
 （默认仍是 parent，旧结果可复现），用 B0 精排 top5 **child 块**（5 块，4519 字符，不展开父节）作初始证据，重跑 2255 题。
 
 ## 结果（n=2255，max_rounds=2，deepseek-chat）
@@ -21,7 +21,7 @@
 - stop_reasons: done 1773 / max_rounds 366 / no_new_evidence 71 / repeat_query 44 / no_query 1。
 - 分类型 accuracy（baseline → B2-child）：inference .897→.966；comparison .400→.466；temporal .348→.607。
 - usage_total：gap_in 8,498,257；gap_out 551,818；ans_in 4,592,889；ans_out 84,346。baseline usage: in 2,866,970；out 66,038。
-- 对照 §20 的 B2-parent（B1 父节初始证据）：Coverage .7272 / AllGold .4590 / accuracy .7055 / input 9,014 每题 / 延迟 1,753.5ms。
+- 对照 §20 的 B2-parent：Coverage .7272 / AllGold .4590 / accuracy .7055 / input 9,014 每题 / 延迟 1,753.5ms。
   B2-parent 质量更高但 input 更贵；B2-child 是我们原计划叫 B2 的那条线（B0+agent）。
 
 ## 结论

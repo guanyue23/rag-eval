@@ -2,7 +2,7 @@
 
 输入: out/eval_hetero_135_parent_child.json  (top5 子块、parent_sections)
        out/hetero_chunks.jsonl               (chunk 文本)
-       eval/questions_hetero_135.jsonl       (split 等字段)
+       eval/questions_hetero_135.jsonl
 输出: out/hetero_135_parent_dataset.jsonl   (每题: 问题、父节上下文、contexts)
 """
 from __future__ import annotations

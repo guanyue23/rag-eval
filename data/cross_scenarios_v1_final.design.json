@@ -1,0 +1,138 @@
+{
+  "schema_version": "cross_scenarios.final.v1",
+  "created": "2026-12-21",
+  "status": "post-cleanup revision: user m07609 ordered deleting English-term Chinese gloss parentheses from messages, then rerunning once and overwriting the prior final artifacts",
+  "dataset": "data/cross_scenarios_v1_final.jsonl",
+  "dataset_sha256": "427aa9c905f386082f44dd97d38ed914ad134d9dbe4bd59123208ef4cc1c76d6",
+  "dataset_bytes": 330744,
+  "n_threads": 280,
+  "n_turns": 595,
+  "counts": {
+    "clarify_expected": 35,
+    "abstain_expected": 70,
+    "answerable_turns": 490,
+    "gap_expected_turns": 35
+  },
+  "groups": {
+    "clear_reference": {
+      "threads": 35,
+      "turns": 70
+    },
+    "true_ambiguity": {
+      "threads": 35,
+      "turns": 105,
+      "clarification_turns": 35
+    },
+    "cross_turn_synthesis": {
+      "threads": 35,
+      "turns": 70
+    },
+    "parallel_two_source": {
+      "threads": 35,
+      "turns": 70
+    },
+    "bridge_two_source": {
+      "threads": 35,
+      "turns": 70
+    },
+    "three_source": {
+      "threads": 35,
+      "turns": 70
+    },
+    "gap_second_round": {
+      "threads": 35,
+      "turns": 70,
+      "gap_expected_turns": 35
+    },
+    "insufficient_abstain": {
+      "threads": 35,
+      "turns": 70,
+      "abstain_expected_turns": 70
+    }
+  },
+  "protocol": {
+    "requested_by": "user m06623: skip further dev reruns/prompt polishing and prepare direct final acceptance",
+    "target_scope": "8 groups x 35 = 280 newly authored threads, 595 turns; one frozen batch after separate explicit approval",
+    "candidate_model": "deepseek-chat; same Chat Gateway, local gate, max_rounds=3, top_k=5 as the prior frozen chat/scenario setup",
+    "no_automatic_rerun": true,
+    "planned_budget": {
+      "input_tokens": 3374470,
+      "output_tokens": 132283,
+      "total_tokens": 3506753,
+      "estimated_cny": 7.807207,
+      "range_cny": [
+        7,
+        8.6
+      ],
+      "hard_cap_cny": 9,
+      "wall_minutes_range": [
+        20,
+        35
+      ],
+      "price_basis": "budget prices input 2 CNY/M + output 8 CNY/M; not an invoice; cache not counted; projection from actual per-group dev usage on 191 calls; loading time extra"
+    },
+    "stage_accounting": "prior paid dev only: 191 calls, input 292,634, output 11,535, total 304,169 tokens, budget-price 0.677548 CNY, wall 132.6s",
+    "prior_cap_sum": "dev 0.677548 + final hard cap 9.0 = 9.677548 CNY, below the user phase budget of 10 CNY"
+  },
+  "validation": {
+    "script": "tools/test_cross_scenario_final_data.py",
+    "result": "FINAL SCENARIO DATA TESTS PASSED",
+    "checked": [
+      "sha256",
+      "280 threads / 595 turns",
+      "8 groups x 35 threads",
+      "per-group turn counts",
+      "unique thread ids",
+      "expect schema and route/status consistency",
+      "clarify fields and no retrieved gold",
+      "gold cids exist in out chunks.jsonl or hetero_chunks.jsonl or mh_chunks.jsonl",
+      "all regex compile",
+      "35 clarify turns",
+      "70 abstain turns",
+      "35 expect_gap turns",
+      "gap flags only on t1",
+      "all clarify turns are t2",
+      "all abstain turns expected",
+      "no removed 并简述 wording"
+    ],
+    "validation_only": "Main Python -B tools/run_cross_scenarios.py --phase final --dataset data/cross_scenarios_v1_final.jsonl with explicit final output paths and --max-cost-cny 9.0 --max-rounds 3 --top-k 5 --device cuda --gate-device cpu (no --run) exited 0, printed 280 threads/595 turns, 8 x 35, max cost CNY 9.0, and VALIDATION ONLY: no API called. Pass --run to execute this frozen dataset. No final result/summary/checkpoint files were created. Omitting final output paths falls back to dev paths and exits 2 because it refuses to overwrite existing dev outputs; that attempt also made zero API calls.",
+    "api_calls_this_prep": 0,
+    "tokens_this_prep": 0,
+    "cny_this_prep": 0
+  },
+  "scoring": "tools/evaluate_cross_scenarios.py, deterministic offline checks: base_pass = route/status + regex answer checks + abstain flag/string + citation existence/count consistency; full_pass additionally requires sufficient/stop fields and final evidence covering all fixed gold cids. Retrieval-stage coverage: candidates before rerank -> top20 after rerank -> top-k before book dedup -> final delivered evidence. Clarify turns require the expected clarification wording and no research.",
+  "gold_rule": "gold_cids are fixed supporting chunks, not an exhaustive enumeration of acceptable evidence. For expected abstain turns they are relevant context chunks, not answer evidence. Regex checks and citation existence do not establish semantic correctness or citation entailment.",
+  "provenance": [
+    "Authored for this final candidate from local textbook, technology-document and news chunk ids and explicit answer rubrics; not randomly sampled from live traffic.",
+    "Thread ids and messages have zero overlap with dev_v2 (verified locally).",
+    "Parts reuse atoms/chunk relationships exposed in dev, older 20/15 pilots or old 90/135/2255 question banks; this is not a blind held-out estimate.",
+    "gap_second_round threads adapt old MultiHop bank cases with prior initial gold coverage <1 and final coverage 1; expect_gap is inherited from the old pipeline and must be checked on the first actual run.",
+    "insufficient_abstain prompts ask for precise measurements not stated in the cited local passages; absence labels were not exhaustively verified against every document and may produce real failures."
+  ],
+  "boundaries": [
+    "Before approval there are no final model outputs, no accuracy figures and no final cost usage.",
+    "Single frozen acceptance run; no prompt/threshold tuning after seeing final results.",
+    "Base/stage/full pass numbers and per-stage retrieval coverage are deterministic checklist measurements, not semantic answer accuracy.",
+    "Some lists of acceptable alternative evidence are incomplete; fixed gold coverage may be overstrict for individual turns.",
+    "Final answer checks are regex plus citation existence and do not verify truth or citation support.",
+    "Planning/library coverage is evaluated only where expected collections are specified; insufficient and clarify turns need no claimed gold evidence."
+  ],
+  "related_files": [
+    "tools/run_cross_scenarios.py",
+    "tools/evaluate_cross_scenarios.py",
+    "tools/test_cross_scenario_final_data.py",
+    "tools/test_cross_scenarios_eval.py",
+    "out/cross_scenarios_v1_dev_results.jsonl"
+  ],
+  "hold_before_paid_run": false,
+  "next_step": "Run the gloss-free final batch once; overwrite prior final outputs; report actual usage, cost, acceptance readouts.",
+  "revision": {
+    "ordered_by": "user m07609",
+    "what": "Removed only the 23 kinds of English-term Chinese gloss parentheticals from message fields",
+    "changed_turns": 46,
+    "removed_spans": 58,
+    "old_dataset_sha256": "4bf63a08e5d423b46b2fb098101f882b2971dad25c05d391b943c0741187766e",
+    "new_dataset_sha256": "427aa9c905f386082f44dd97d38ed914ad134d9dbe4bd59123208ef4cc1c76d6",
+    "what_did_not_change": "expectations, gold_cids, regex checks, structural question-part labels and all non-gloss parenthetical qualifications unchanged; old artifacts backed up only during the replacement and removed after successful overwrite"
+  }
+}

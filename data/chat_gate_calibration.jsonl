@@ -1,0 +1,36 @@
+{"id":"cal_greeting_01","split":"calibration","text":"你好啊，来啦","expected_route":"direct","label":"greeting","category":"greeting","goal":"direct"}
+{"id":"cal_greeting_02","split":"calibration","text":"哈喽，在忙吗","expected_route":"direct","label":"greeting","category":"greeting","goal":"direct"}
+{"id":"cal_greeting_04","split":"calibration","text":"早上好~","expected_route":"direct","label":"greeting","category":"greeting","goal":"direct"}
+{"id":"cal_thanks_02","split":"calibration","text":"太谢谢你了","expected_route":"direct","label":"thanks","category":"thanks","goal":"direct"}
+{"id":"cal_thanks_04","split":"calibration","text":"收到，谢啦","expected_route":"direct","label":"thanks","category":"thanks","goal":"direct"}
+{"id":"cal_thanks_05","split":"calibration","text":"真谢谢你啊","expected_route":"direct","label":"thanks","category":"thanks","goal":"direct"}
+{"id":"cal_goodbye_01","split":"calibration","text":"好嘞，那我先下了","expected_route":"direct","label":"goodbye","category":"goodbye","goal":"direct"}
+{"id":"cal_goodbye_03","split":"calibration","text":"那我先忙去了，再见","expected_route":"direct","label":"goodbye","category":"goodbye","goal":"direct"}
+{"id":"cal_goodbye_04","split":"calibration","text":"今天就这样吧，拜","expected_route":"direct","label":"goodbye","category":"goodbye","goal":"direct"}
+{"id":"cal_identity_01","split":"calibration","text":"请问你是哪位","expected_route":"direct","label":"identity","category":"identity","goal":"direct"}
+{"id":"cal_identity_02","split":"calibration","text":"你能介绍下自己吗","expected_route":"direct","label":"identity","category":"identity","goal":"direct"}
+{"id":"cal_identity_03","split":"calibration","text":"你是AI助手吗","expected_route":"direct","label":"identity","category":"identity","goal":"direct"}
+{"id":"cal_capabilities_01","split":"calibration","text":"你都能干点什么呀","expected_route":"direct","label":"capabilities","category":"capabilities","goal":"direct"}
+{"id":"cal_capabilities_02","split":"calibration","text":"跟我说说你有啥本事","expected_route":"direct","label":"capabilities","category":"capabilities","goal":"direct"}
+{"id":"cal_capabilities_03","split":"calibration","text":"这个系统支持哪些能力","expected_route":"direct","label":"capabilities","category":"capabilities","goal":"direct"}
+{"id":"cal_recap_01","split":"calibration","text":"咱们前面说到哪儿了","expected_route":"direct","label":"recap","category":"recap","goal":"direct"}
+{"id":"cal_recap_02","split":"calibration","text":"我上一句问的是啥来着","expected_route":"direct","label":"recap","category":"recap","goal":"direct"}
+{"id":"cal_recap_04","split":"calibration","text":"我刚才都提了什么问题","expected_route":"direct","label":"recap","category":"recap","goal":"direct"}
+{"id":"cal_ret_greet_01","split":"holdout","text":"你好，请问 Momentum 更新里用到的 v 是什么？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"cal_ret_greet_02","split":"holdout","text":"嗨，Softmax 减最大值是为了解决什么问题？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"cal_ret_greet_03","split":"holdout","text":"早上好，PEFT 的 LoRA 可以设置哪些 init_lora_weights？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"cal_ret_greet_04","split":"holdout","text":"哈喽，rsLoRA 里的 r 指什么？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"cal_ret_greet_05","split":"holdout","text":"在吗，帮我讲讲反向传播和数值微分的区别","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"cal_ret_greet_06","split":"holdout","text":"多谢，顺便问一下 AdaGrad 更新时除的是什么？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"cal_ret_fact_01","split":"holdout","text":"Adam 的超参数 beta1 通常设为多少？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"cal_ret_fact_02","split":"holdout","text":"为什么权重初始值不能全设为 0？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"cal_ret_fact_03","split":"holdout","text":"Dropout 在推理时怎么输出？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"cal_ret_fact_04","split":"holdout","text":"为什么中心差分比前向差分更准确？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"cal_ret_fact_05","split":"holdout","text":"LoRA 论文的 arXiv 号是多少？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"cal_ret_fact_06","split":"holdout","text":"LoRA 里的秩 r 变大有什么代价？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"cal_ret_fact_07","split":"holdout","text":"批归一化的作用是什么？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"cal_ret_fact_08","split":"holdout","text":"im2col 是把卷积变成了什么运算？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"cal_ret_follow_01","split":"holdout","text":"那 Adam 呢？","expected_route":"retrieve","label":null,"category":"short_followup","goal":"retrieve"}
+{"id":"cal_ret_follow_02","split":"holdout","text":"它的公式是什么？","expected_route":"retrieve","label":null,"category":"short_followup","goal":"retrieve"}
+{"id":"cal_ret_follow_03","split":"holdout","text":"继续说说看","expected_route":"retrieve","label":null,"category":"short_followup","goal":"retrieve"}
+{"id":"cal_ret_follow_04","split":"holdout","text":"为什么？","expected_route":"retrieve","label":null,"category":"short_followup","goal":"retrieve"}

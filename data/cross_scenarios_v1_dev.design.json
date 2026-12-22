@@ -1,0 +1,83 @@
+{
+  "schema_version": "cross_scenarios.dev.v1",
+  "created": "2026-12-21",
+  "status": "frozen dev candidate; zero paid runs as of writing",
+  "dataset": "data/cross_scenarios_v1_dev.jsonl",
+  "dataset_sha256": "1acf4995536635f2bb5c475edbd4b32d2a1de8e7d029d3ab384118b52f0e0fff",
+  "n_threads": 24,
+  "n_turns": 52,
+  "counts": {
+    "clarify_expected": 3,
+    "abstain_expected": 6,
+    "answerable_turns": 43,
+    "gap_expected_turns": 3
+  },
+  "groups": {
+    "clear_reference": {
+      "threads": 3,
+      "turns": 6,
+      "tests": "follow-up pronoun/omission resolved to the named antecedent; then retrieve across the required source(s)"
+    },
+    "true_ambiguity": {
+      "threads": 3,
+      "turns": 9,
+      "clarification_turns": 3,
+      "tests": "two candidate referents over turns; the second turn asks one clarifying question without search, third turn names the intended object"
+    },
+    "cross_turn_synthesis": {
+      "threads": 3,
+      "turns": 7,
+      "tests": "combine a value from an earlier answer with a new source, or carry multiple prior facts into the next turn"
+    },
+    "parallel_two_source": {
+      "threads": 3,
+      "turns": 6,
+      "tests": "one turn asks independent facts that need two collections"
+    },
+    "bridge_two_source": {
+      "threads": 3,
+      "turns": 6,
+      "tests": "entity A in one source identifies an entity in another source; follow-ups may extend the chain"
+    },
+    "three_source": {
+      "threads": 3,
+      "turns": 6,
+      "tests": "one turn requires book + hetero + news evidence"
+    },
+    "gap_second_round": {
+      "threads": 3,
+      "turns": 6,
+      "tests": "first round fixed gold coverage < 1; a later assess round must add the missing gold evidence and the final answer must use it"
+    },
+    "insufficient_abstain": {
+      "threads": 3,
+      "turns": 6,
+      "tests": "evidence reports a qualitative statement but not the requested number; exact INSUFFICIENT is the expected answer"
+    }
+  },
+  "scoring": "tools/evaluate_cross_scenarios.py (pure offline): base_pass = route/status + deterministic answer regex + abstain flag/string + citation-existence and count consistency. full_pass = base_pass + sufficient/stop fields + final delivered evidence covers all fixed gold cids. Candidate-stage coverage uses per-query diagnostics: pooled candidates before rerank, top20 after rerank, top-k before book dedup, and final delivered evidence. Clarifications have no retrieval and are scored on expected clarification wording plus no research/citations/research calls.",
+  "gold_rule": "Each turn's gold_cids are fixed supporting chunk ids (not an exhaustive list of acceptable evidence); for intended abstain turns they are the relevant context chunks, not an answer. Regex checks are deterministic answer/keyword rubrics, not a semantic judge. Citation validity checks only that an id is in that turn's evidence, not that it supports the sentence.",
+  "provenance": [
+    "Designed for this development batch; not randomly sampled from live traffic.",
+    "Several threads are adapted from earlier exposed cases: gap_second_round t1 comes from MultiHop-15 multi-round cases; three_source t1/t2 include revisited cr15-cr18 relationships; insufficient_abstain uses cr19/cr20 plus a new PEFT-document latency question.",
+    "Because of that reuse and only three threads per group, this set is for debugging the pipeline/metrics, not a final accuracy estimate.",
+    "The final acceptance set (8 groups x 35 = 280) is to be authored separately after this dev batch, with no thread/message shared with this dev set."
+  ],
+  "frozen_before_results": true,
+  "observations": [
+    "One initial normalization pass fixed double-escaped regex patterns in JSON and one character-range typo before any model run; this and later regex loosening (LoRA bias) were syntax/grounding checks against gold chunk text only.",
+    "No paid run has produced out/cross_scenarios_v1_dev_* files at the time this metadata was written."
+  ],
+  "related_files": [
+    "tools/run_cross_scenarios.py",
+    "tools/evaluate_cross_scenarios.py",
+    "tools/test_cross_scenario_dev_data.py",
+    "tools/test_cross_scenarios_eval.py"
+  ],
+  "boundaries": [
+    "Evaluation is deterministic regex/existence and fixed-gold coverage; it does not measure semantic answer correctness or citation entailment automatically.",
+    "Coverage measures whether fixed gold chunk ids appear at each retrieval stage; multiple acceptable supporting chunks are not enumerated.",
+    "The answer checks were designed with access to gold text, and a few require a small calculation or comparison."
+  ],
+  "next_step": "After explicit approval, one dev run with the shared budget hard cap 1.5 CNY; inspect per-stage numbers, repair only evidence-backed defects, then write a separate unseen final set."
+}

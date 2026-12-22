@@ -1,6 +1,6 @@
 """mh_agent_loop.py — B2: MultiHop-RAG 缺口驱动多轮检索（在 B1 父子块证据上）.
 
-初始证据 = B1 同一份: B0 rerank top5 child → 所属 parent 去重 union (avg 4.43 个父节, 8165 字符).
+初始证据 = B1 同一份: B0 rerank top5 child → 所属 parent 去重 union.
 循环: gap-check LLM 把问题拆成 1–4 个要点 → 逐条判 covered → 缺失要点合成 query
       → hybrid (bge-m3 + BM25 RRF) → bge-reranker-base 20→5 → parent 去重追加 → 再检.
 停: done / no_query / repeat_query / no_new_evidence / max_rounds / gap_parse_error.
@@ -132,6 +132,8 @@ def coverage(ev: list[dict], facts: list[str]) -> float:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--qids-file", default="", help="optional JSON list or newline-delimited qids; restrict the run to these questions in original order")
+    ap.add_argument("--plan-only", action="store_true", help="validate the selected question set and exit before loading models or calling any API")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--max-rounds", type=int, default=2)
     ap.add_argument("--model", default="deepseek-chat")
@@ -151,6 +153,24 @@ def main() -> None:
     ans_qs = [q for q in qs if q.get("question_type") != "null_query"]
     if args.limit:
         ans_qs = ans_qs[:args.limit]
+    if args.qids_file:
+        raw = Path(args.qids_file).read_text(encoding="utf-8").strip()
+        if raw.startswith("["):
+            wanted = json.loads(raw)
+        else:
+            wanted = [line.strip() for line in raw.splitlines() if line.strip()]
+        if not all(isinstance(x, str) for x in wanted) or len(wanted) != len(set(wanted)):
+            raise SystemExit("qids file must contain unique string qids")
+        known = {q["qid"] for q in ans_qs}
+        unknown = sorted(set(wanted) - known)
+        if unknown:
+            raise SystemExit(f"qids file has {len(unknown)} unknown qids, e.g. {unknown[:5]}")
+        wanted_set = set(wanted)
+        ans_qs = [q for q in ans_qs if q["qid"] in wanted_set]
+    if args.plan_only:
+        from collections import Counter
+        print(json.dumps({"n": len(ans_qs), "by_type": dict(Counter(q["question_type"] for q in ans_qs)), "first": ans_qs[0]["qid"] if ans_qs else None, "last": ans_qs[-1]["qid"] if ans_qs else None}, ensure_ascii=False))
+        return
     top = json.loads((OUT / "mh_b0_predictions.json").read_text(encoding="utf-8"))["rerank"]
 
     emb = np.load(OUT / "mh_embeddings.npy")

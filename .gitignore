@@ -21,3 +21,8 @@ __pycache__/
 # temp files
 _q2.jsonl
 tools/__write_test.txt
+.tmp/
+.vscode/
+pip-*/
+torchinductor_*/
+*.egg-info/

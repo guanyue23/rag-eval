@@ -1,0 +1,35 @@
+{
+  "schema_version": "chat_pilot_multiturn.v2",
+  "created": "2026-12-21",
+  "author": "v2 = hand-authored pilot v1 with the invalid mt_a02 oracle repaired; other 10 threads unchanged",
+  "derived_from": "data/chat_pilot_multiturn.jsonl (v1 frozen; sha256 a34628d7e221d7f05f60a785c4c756a59cc7164c0f831adc559eb40d2a4e1dc7)",
+  "note": "11 threads / 27 user turns, same groups. v2 changes ONLY mt_a02: t1 now names the Quicktour LoraConfig example (lora_alpha=32, lora_dropout=0.1) so the answer is unique; t1 alpha regex 16->32; t2 still expects clarification between lora_alpha and lora_dropout; t3 now requires the context anchor quicktour in resolved_question and the dropout answer 0.1. The old v1 result (alpha16 from package reference) was not a valid unique gold because the old question listed all examples. Do not mix v1 and v2 scores.",
+  "change_log": [
+    {
+      "thread_id": "mt_a02",
+      "reason": "v1 t1 generic \"LoraConfig 使用示例\" matched three examples (quicktour lora_alpha=32; package reference 16; quantization 8 with dropout .05). t3 treated 0.1 as unique gold although both quicktour and package reference are 0.1. That oracle was invalid."
+    },
+    {
+      "thread_id": "mt_a02",
+      "turn_id": "t1",
+      "change": "message now explicitly selects the quicktour example; lora_alpha check \\b16\\b -> \\b32\\b; scenario clarified"
+    },
+    {
+      "thread_id": "mt_a02",
+      "turn_id": "t3",
+      "change": "anchor_any lora_dropout|dropout -> quicktour, so the resolved follow-up must retain the selected example context; value check stays 0\\.1(?!\\d)"
+    }
+  ],
+  "unchanged_threads": [
+    "mt_c01",
+    "mt_c02",
+    "mt_c03",
+    "mt_c04",
+    "mt_c05",
+    "mt_c06",
+    "mt_a01",
+    "mt_a03",
+    "mt_x01",
+    "mt_x02"
+  ]
+}

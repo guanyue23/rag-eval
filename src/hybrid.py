@@ -12,7 +12,7 @@
 #   out/eval_hybrid_rrf.json（默认）、out/eval_hybrid_count.json（消融）
 #
 # 排序键由 --fusion 决定：
-#   rrf   （默认）标准 RRF：融合分第一优先，后三键只在融合分相等时破并列；
+#   rrf标准 RRF：融合分第一优先，后三键只在融合分相等时破并列；
 #                  原始分不参与排序（余弦 ∈[-1,1] 与 BM25 无上限不同量纲）。
 #   count 消融用旧版“共识优先”：n_paths > min_rank > max_raw > id。
 #
@@ -34,7 +34,7 @@ SRC_DIR = ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-import bm25  # noqa: E402  （必须在 sys.path 调整之后导入）
+import bm25  # noqa: E402
 import decompose  # noqa: E402
 import rewrite  # noqa: E402
 import router  # noqa: E402
@@ -833,7 +833,7 @@ def _group_by(candidates: list[dict], key_func) -> list[list[tuple[int, dict]]]:
 def print_ties(
     payload: dict, candidates_by_qid: dict[str, list[dict]], fusion: str
 ) -> None:
-    """打印排序键完全并列的 qid（最后才由 id 破并列）。
+    """打印排序键完全并列的 qid。
 
     rrf 模式下并列就是融合分相等（1/61 这类值会重复出现），必须列出；
     count 模式下并列是 (n_paths, min_rank, max_raw) 全相等。

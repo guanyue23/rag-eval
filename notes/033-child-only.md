@@ -8,7 +8,7 @@ gap loop 的 evidence 是父节（子块命中 → 展开整节）。用户问�
 
 - 用同一份 top5 子块排序（`out/hetero_135_parent_dataset.jsonl` 的 top5，来自 bge-m3 + BM25 → RRF → rerank 20→5）。
 - context = 5 条 `[i] （section）\n 子块 360 字正文`；**不展开、不去重**。
-- prompt 同 `generate.SYSTEM_PROMPT`（编号换成 [1]–[5]），temperature 0、max_tokens 600，deepseek-chat，全 135 题各一次。
+- prompt 同 `generate.SYSTEM_PROMPT`，temperature 0、max_tokens 600，deepseek-chat，全 135 题各一次。
 - 代码 `eval/gen_hetero_child_answers.py`；输出 `out/hetero_135_child_answers.jsonl`（135 行）、`out/hetero_135_child_summary.json`。
 - RAGAS：`eval/ragas_dataset_hetero_child.jsonl`、`eval/run_ragas_hetero_child.py` → `out/ragas_hetero_child_{scores,summary}.*`。
 
@@ -16,7 +16,7 @@ gap loop 的 evidence 是父节（子块命中 → 展开整节）。用户问�
 
 | 项 | 父节基线（单轮） | child-only | 差 |
 |---|---:|---:|---:|
-| gold_coverage | .9420 | .7323 | −21.0pp（相对 −22.3%）|
+| gold_coverage | .9420 | .7323 | −21.0pp|
 | all_gold | .9185 | .6444 | −27.4pp |
 | 平均 context 字符 | 10,051 | 1,937 | −80.7% |
 | input tokens 总 / 题均 | 392,743 / 2,909 | 109,013 / 808 | −72.2%（3.60×）|
@@ -30,7 +30,7 @@ gap loop 的 evidence 是父节（子块命中 → 展开整节）。用户问�
 
 按 split（coverage / all_gold）：dev .9321 / .9136 → .6947 / .6049；test .9568 / .9259 → .7886 / .7037。
 
-按类型 coverage（child；父节 expanded_coverage）：term .800 (1.0)、semantic .844 (.933)、number .590 (.933)、comparison .722 (.789)、aggregation .689 (1.0)、conditional .711 (.956)、multi_hop .744 (.933)、colloquial .722 (.967)、false_premise .767 (.967)。
+按类型 coverage：term .800 (1.0)、semantic .844 (.933)、number .590 (.933)、comparison .722 (.789)、aggregation .689 (1.0)、conditional .711 (.956)、multi_hop .744 (.933)、colloquial .722 (.967)、false_premise .767 (.967)。
 按 doc_type（child）：api .761、faq .684、report .752。
 
 ## 结论
@@ -47,4 +47,4 @@ python eval/gen_hetero_child_answers.py --workers 4
 .venv\Scripts\python.exe eval\run_ragas_hetero_child.py --workers 4
 ```
 
-注：.venv 的 RAGAS 输出需写项目根（`_ragas_hetero_child_*`）再 copy 到 out（对 workspace 写会 PermissionError）。
+注：.venv 的 RAGAS 输出需写项目根（`_ragas_hetero_child_*`）再 copy 到 out。

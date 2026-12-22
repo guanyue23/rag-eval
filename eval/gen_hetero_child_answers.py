@@ -1,6 +1,6 @@
 """直接给 top5 子块（不展开父节）的生成侧对照。
 
-读取 out/hetero_135_parent_dataset.jsonl 的 top5（子块 id 与顺序）
+读取 out/hetero_135_parent_dataset.jsonl 的 top5
 读取 out/hetero_chunks.jsonl 取被命中子块的 360 字正文
 输出 out/hetero_135_child_answers.jsonl
 

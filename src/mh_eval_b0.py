@@ -9,8 +9,8 @@
 评价:
   - 2255 道可答题 (inference/comparison/temporal) 参加 retrieval 指标; 301 null_query 单独列。
   - 命中定义: 该题的 evidence fact 原样子串出现在某条 retrieved chunk.text 里 (6084 facts 全部可落在单个 chunk 内)。
-  - 自己口径: Hit@1/3/5/10, MRR@5, MRR@10, Coverage@5 (top5 覆盖的 facts 比例), AllGold@5。
-  - 官方式: Hits@4, Hits@10, MAP@10, MRR@10 (按官方 retrieval_evaluate.py 的算法, 去空格换行后子串匹配)。
+  - 自己口径: Hit@1/3/5/10, MRR@5, MRR@10, Coverage@5, AllGold@5。
+  - 官方式: Hits@4, Hits@10, MAP@10, MRR@10。
 
 用法: python src/mh_eval_b0.py [--limit N]
 """

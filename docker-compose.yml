@@ -1,0 +1,26 @@
+# Demo Compose file for the FastAPI + LangGraph service.
+# Usage (PowerShell):  $env:DEEPSEEK_API_KEY="sk-..."; $env:BGE_M3_HOST_DIR="C:\path\to\bge-m3"; docker compose up --build
+# The API spends DeepSeek tokens only when /api/ask or a LLM-backed flow is actually called.
+services:
+  rag-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rag-eval-service:demo
+    ports:
+      - "8000:8000"
+    environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?set DEEPSEEK_API_KEY before docker compose up}
+      RAG_EVAL_BGE_M3_DIR: /models/bge-m3
+      RAG_SERVICE_RERANKER_DIR: /models/bge-reranker-base
+      RAG_SERVICE_DEVICE: ${RAG_SERVICE_DEVICE:-cpu}
+      RAG_SERVICE_CHECKPOINT_DB: /data/rag_service_checkpoints.sqlite3
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - "${BGE_M3_HOST_DIR:-./models/bge-m3}:/models/bge-m3:ro"
+      - "./models/bge-reranker-base:/models/bge-reranker-base:ro"
+      - rag_checkpoints:/data
+    restart: unless-stopped
+
+volumes:
+  rag_checkpoints:

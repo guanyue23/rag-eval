@@ -9,7 +9,7 @@ from pathlib import Path
 logging.getLogger("pdfminer").setLevel(logging.ERROR)
 
 RAW, OUT = Path("data/raw"), Path("data")
-if len(sys.argv) > 1:                      # 显式指定输入 PDF（扩库时传全书）
+if len(sys.argv) > 1:                      # 显式指定输入 PDF
     pdf = Path(sys.argv[1])
 elif (RAW / "doc.pdf").exists():
     pdf = RAW / "doc.pdf"

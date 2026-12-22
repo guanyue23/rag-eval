@@ -1,0 +1,36 @@
+{"id":"hold_greeting_01","split":"calibration","text":"嗨嗨，我来了","expected_route":"direct","label":"greeting","category":"greeting","goal":"direct"}
+{"id":"hold_greeting_02","split":"calibration","text":"早安，今天天气真不错","expected_route":"direct","label":"greeting","category":"greeting","goal":"direct"}
+{"id":"hold_greeting_04","split":"calibration","text":"哈喽哈喽","expected_route":"direct","label":"greeting","category":"greeting","goal":"direct"}
+{"id":"hold_thanks_01","split":"calibration","text":"谢谢啦，回答得真清楚","expected_route":"direct","label":"thanks","category":"thanks","goal":"direct"}
+{"id":"hold_thanks_02","split":"calibration","text":"收到，感谢解答","expected_route":"direct","label":"thanks","category":"thanks","goal":"direct"}
+{"id":"hold_thanks_03","split":"calibration","text":"多亏你帮忙，谢啦","expected_route":"direct","label":"thanks","category":"thanks","goal":"direct"}
+{"id":"hold_goodbye_01","split":"calibration","text":"今天先到这吧，bye","expected_route":"direct","label":"goodbye","category":"goodbye","goal":"direct"}
+{"id":"hold_goodbye_02","split":"calibration","text":"那我撤啦，回头聊","expected_route":"direct","label":"goodbye","category":"goodbye","goal":"direct"}
+{"id":"hold_goodbye_03","split":"calibration","text":"晚安，明天再聊","expected_route":"direct","label":"goodbye","category":"goodbye","goal":"direct"}
+{"id":"hold_identity_01","split":"calibration","text":"请问你到底是谁呀","expected_route":"direct","label":"identity","category":"identity","goal":"direct"}
+{"id":"hold_identity_02","split":"calibration","text":"你是什么样的助手","expected_route":"direct","label":"identity","category":"identity","goal":"direct"}
+{"id":"hold_identity_04","split":"calibration","text":"我该怎么称呼你","expected_route":"direct","label":"identity","category":"identity","goal":"direct"}
+{"id":"hold_capabilities_01","split":"calibration","text":"你这个助手都会些啥","expected_route":"direct","label":"capabilities","category":"capabilities","goal":"direct"}
+{"id":"hold_capabilities_02","split":"calibration","text":"你能给我干点啥","expected_route":"direct","label":"capabilities","category":"capabilities","goal":"direct"}
+{"id":"hold_capabilities_03","split":"calibration","text":"你都能回答什么样的问题","expected_route":"direct","label":"capabilities","category":"capabilities","goal":"direct"}
+{"id":"hold_recap_01","split":"calibration","text":"我刚才到底问了啥","expected_route":"direct","label":"recap","category":"recap","goal":"direct"}
+{"id":"hold_recap_02","split":"calibration","text":"我上一轮说了什么","expected_route":"direct","label":"recap","category":"recap","goal":"direct"}
+{"id":"hold_recap_04","split":"calibration","text":"把我之前的问题再念一遍","expected_route":"direct","label":"recap","category":"recap","goal":"direct"}
+{"id":"hold_ret_greet_01","split":"holdout","text":"你好，LoRA 默认的 init_lora_weights 怎么初始化 A 和 B？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"hold_ret_greet_02","split":"holdout","text":"早上好，请问 AdaGrad 的 h 累加的是什么？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"hold_ret_greet_03","split":"holdout","text":"嗨，能讲讲 ResNet 的 shortcut 吗？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"hold_ret_greet_04","split":"holdout","text":"哈喽，PEFT 里的 merge_and_unload 是干什么的？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"hold_ret_greet_05","split":"holdout","text":"你好呀，Dropout 在推理时为什么还要乘 1-p？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"hold_ret_greet_06","split":"holdout","text":"晚上好，交叉熵和均方误差有什么区别？","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"hold_ret_greet_07","split":"holdout","text":"在吗？帮我查一下 LoRA 论文的 arXiv 编号。","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"hold_ret_greet_08","split":"holdout","text":"谢谢，我想知道 Adam 的两个 beta 一般取多少。","expected_route":"retrieve","label":null,"category":"greeting_plus_fact","goal":"retrieve"}
+{"id":"hold_ret_fact_01","split":"holdout","text":"Adam 的默认 beta1 和 beta2 是多少？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"hold_ret_fact_02","split":"holdout","text":"softmax 的数值溢出该怎么处理？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"hold_ret_fact_03","split":"holdout","text":"批归一化在推理时怎么用训练时的均值和方差？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"hold_ret_fact_04","split":"holdout","text":"rsLoRA 的缩放系数为什么用 sqrt(r)？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"hold_ret_fact_05","split":"holdout","text":"ResNet 原作者还提出过哪个视觉模型？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"hold_ret_fact_06","split":"holdout","text":"通过 LoRA 的哪个函数可以把 adapter 合并回 base model？","expected_route":"retrieve","label":null,"category":"domain_fact","goal":"retrieve"}
+{"id":"hold_ret_follow_01","split":"holdout","text":"那它和普通 SGD 有什么区别？","expected_route":"retrieve","label":null,"category":"short_followup","goal":"retrieve"}
+{"id":"hold_ret_follow_02","split":"holdout","text":"继续","expected_route":"retrieve","label":null,"category":"short_followup","goal":"retrieve"}
+{"id":"hold_ret_follow_03","split":"holdout","text":"这个的公式呢？","expected_route":"retrieve","label":null,"category":"short_followup","goal":"retrieve"}
+{"id":"hold_ret_follow_04","split":"holdout","text":"为什么呢？","expected_route":"retrieve","label":null,"category":"short_followup","goal":"retrieve"}

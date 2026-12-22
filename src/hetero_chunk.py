@@ -2,7 +2,7 @@
 
 输入（data/hetero/）：
   api_docs/**/*.md          PEFT / vLLM 官方 Markdown 文档
-  faq/faq_pairs.jsonl       StackOverflow QA（150 条）
+  faq/faq_pairs.jsonl       StackOverflow QA
   reports/*.html            arXiv HTML 技术报告
 
 输出：

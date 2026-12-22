@@ -15,7 +15,7 @@
 逐题：相对 B 变好 8 题（d03 3→1、d08 3→2、d27 2→1、d38 2→1、d39 2→1、d47 3→2、d81 2→1、d83 5→2），
 变差 9 题（d01 1→3、d10 1→2、d23 1→2、d24 1→2、d33 1→3、d49 4→5、d51 1→4、d54 1→2、d56 3→5）。
 
-分类型 Hit@1（B → 子块）：simple .80→.70、comparison .90→.80、number .90→.70、aggregation .60→.70、false_premise .40→.50，其余不变。
+分类型 Hit@1：simple .80→.70、comparison .90→.80、number .90→.70、aggregation .60→.70、false_premise .40→.50，其余不变。
 
 ## 结论
 没有净收益：Hit@1 -.022、MRR@5 -.011、Hit@5/Coverage/AllGold 不变。

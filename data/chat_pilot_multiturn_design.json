@@ -1,0 +1,6 @@
+{
+  "schema_version": "chat_pilot_multiturn.v1",
+  "created": "2026-12-21",
+  "author": "hand-authored for this pilot; not derived from the old 90-question colloquial subset",
+  "note": "11 threads / 27 user turns. All are new colloquial/elliptical questions: clear references can be resolved from history; three truly ambiguous cases should clarify before retrieval; two require facts from both earlier turns. No single-turn missing-info case: Chat Gateway deliberately only runs the LLM resolver when visible history exists."
+}

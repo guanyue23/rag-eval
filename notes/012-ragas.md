@@ -6,11 +6,11 @@ RAGAS 给生成侧补上 4 个可复算的指标，并按 9 类题型切片，�
 
 ## 怎么搭
 - 环境：项目内 `.venv`（ragas 0.4.4，独立 venv，避免动主环境的 torch / transformers 版本）
-- judge：DeepSeek `deepseek-chat`（`ragas.llms.llm_factory`，传 OpenAI client）；**生成与打分同模型，存在同模型偏差**
+- judge：DeepSeek `deepseek-chat`；**生成与打分同模型，存在同模型偏差**
 - 嵌入：本地 `BAAI/bge-small-zh-v1.5`（512 维）；ragas venv 没有 sentence-transformers，
   由 `eval/embed_server.py` 在装有 sentence-transformers 的环境里跑子进程，stdin/stdout 走 JSON 行
 - 输入：`eval/ragas_dataset.jsonl`（90 题 × {qid,type,split,expected_behavior,user_input,response,reference,retrieved_contexts}）
-- 4 个指标：faithfulness（答案有没有资料没说的）/ answer_relevancy（答案是否回应了问题）/ context_precision（top5 资料相关性的排序）/ context_recall（参考答案要点被 top5 覆盖多少）
+- 4 个指标：faithfulness/ answer_relevancy/ context_precision/ context_recall
 
 ## 复现
 ```powershell

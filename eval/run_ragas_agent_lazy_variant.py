@@ -1,4 +1,4 @@
-"""对 agent_lazy v2/v3 的 dev 81 题结果跑 RAGAS（.venv 运行）。
+"""对 agent_lazy v2/v3 的 dev 81 题结果跑 RAGAS。
 用法: $env:RAGAS_VARIANT='v2'; .venv\Scripts\python.exe eval\run_ragas_agent_lazy_variant.py --workers 4 --out _ragas_agent_lazy_dev_v2_scores.jsonl --sum _ragas_agent_lazy_dev_v2_summary.json
 """
 from __future__ import annotations

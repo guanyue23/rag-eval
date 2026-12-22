@@ -7,7 +7,7 @@
 ## 改了什么
 
 - 文件：`eval/questions_hetero_135.jsonl`（15 道 number）；旧版备份 `eval/questions_hetero_135.numeric_v1.jsonl`。
-- 每题保留原 `question`/`gold_chunks` 在 `old_question` / `old_gold_chunks`，新增 `rewrite: "location"`；`type` 仍为 number（9 类×15 配比不变）。
+- 每题保留原 `question`/`gold_chunks` 在 `old_question` / `old_gold_chunks`，新增 `rewrite: "location"`；`type` 仍为 number。
 - 新 gold = 目标小节**全部 chunk**（含子节）；rule: 同 `doc_id` 且 `section == 目标路径` 或 `section.startswith(目标路径 + " > ")`。
 - 只有 ha41 有子节：`Quantization > LoraConfig` → 含 LoftQ/PiSSA/QLoRA-style 子节，共 29 块。其余 14 题无子节。
 - gold 总数 195 → 332（15 道 number 从 19 → 156 块，平均 1.27 → 10.4）。因 gold 变大，**Coverage@5 / AllGold@5 新旧不可比**，只报 Hit@1/Hit@5/MRR。
@@ -34,7 +34,7 @@
 
 ## 重跑结果（n=135，同 6719 块、同引擎）
 
-### m3（主结果）+ hybrid RRF + bge-reranker-base
+### m3 + hybrid RRF + bge-reranker-base
 
 | 口径 | 改写前 Hit@1/Hit@5/MRR | 改写后 Hit@1/Hit@5/MRR |
 |---|---|---|

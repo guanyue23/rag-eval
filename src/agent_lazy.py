@@ -1,10 +1,10 @@
-"""Agent v1 step 3: lazy expansion (先给 top5 子块，证据不足再申请父节全文).
+"""Agent v1 step 3: lazy expansion.
 
 实验问题：在质量不掉的前提下，把「每轮平均输入 token」降下来。
 对照 = 单轮把 top5 子块展开的全部父节一次性给模型（out/hetero_135_parent_answers.jsonl）。
 
 流程（每题）：
-  第 1 轮：system(同 baseline 规则) + 问题 + 5 个子块全文(编号 [1]-[5])
+  第 1 轮：system + 问题 + 5 个子块全文(编号 [1]-[5])
            模型可选：直接回答，或调用 expand_section(nums=[...])
   若有工具调用：把对应 (doc_id, section) 的父节全文作为 [6]... 追加，再调一次模型（不再给 tools）
 输出：out/agent_lazy_dev.jsonl（逐题，含 token 用量、轮数、展开小节、最终证据覆盖）
@@ -118,7 +118,7 @@ def _tool_payloads(resp_msg) -> list[dict]:
 
 
 def _as_assistant_msg(msg) -> dict:
-    """把 SDK message 转成可回填的普通 dict（仅保留 text + tool_calls）。"""
+    """把 SDK message 转成可回填的普通 dict。"""
     return {
         "role": "assistant",
         "content": msg.content or "",

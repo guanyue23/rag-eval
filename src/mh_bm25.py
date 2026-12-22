@@ -2,7 +2,7 @@
 
 和旧 bm25.py 的差别:
   - 分词: 不用 jieba; 英文/数字正则 (保留带撇号的词) + 小写 + 英文停用词
-  - 索引: 倒排 posting list（每 term 只碰有该 term 的文档），2556 个 query 才跑得动
+  - 索引: 倒排 posting list，2556 个 query 才跑得动
   - 其余公式不变: idf = ln(1 + (N-df+0.5)/(df+0.5)), k1=1.2, b=0.75
   - search() 的返回形态与旧 bm25.BM25Index 一致 -> 可直接交给 hybrid.build_candidates
 """

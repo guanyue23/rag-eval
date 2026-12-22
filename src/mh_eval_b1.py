@@ -1,6 +1,6 @@
-"""mh_eval_b1.py — B1 父子块：检索到的 top child 扩大成 parent (约 1800 字) 后再看覆盖.
+"""mh_eval_b1.py — B1 父子块：检索到的 top child 扩大成 parent 后再看覆盖.
 
-不改变排名: 用的是 B0 的 predictions (vector/bm25/hybrid/rerank 的 top10 child)。
+不改变排名: 用的是 B0 的 predictions。
 B1 的“返回单位”改为 child 所属的 parent:
   - 按 child 名次顺序, 取前 k 个 child 的 parent 去重后的 union
   - 看 union 文本中能覆盖多少 evidence facts

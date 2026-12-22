@@ -5,7 +5,7 @@
 ## 链路（5 个新脚本）
 
 - `eval/build_hetero_parent_dataset.py` → `out/hetero_135_parent_dataset.jsonl`：读 135 题 + bge-m3 hybrid+rerank 的 top5 子块，按 (doc_id, section) 展开成父节（整节全部 chunk，按 chunk_index 拼接），contexts = 每个父节一段。字段 qid/split/type/doc_type/question/gold_chunks/top5/parent_sections[{doc_id,section,chars,chunks}]/contexts/n_parents/context_chars。
-- `eval/gen_hetero_parent_answers.py` → `out/hetero_135_parent_answers.jsonl`：每个父节编号 `[i] （section）\n正文`；系统提示用 generate.SYSTEM_PROMPT（把 [1]–[5] 改成 [1]–[n]），deepseek-chat、temperature=0、max_tokens=600、ThreadPool 4；support --limit/--dry-run，已写 qid 自动跳过（续跑 append）。
+- `eval/gen_hetero_parent_answers.py` → `out/hetero_135_parent_answers.jsonl`：每个父节编号 `[i] （section）\n正文`；系统提示用 generate.SYSTEM_PROMPT，deepseek-chat、temperature=0、max_tokens=600、ThreadPool 4；support --limit/--dry-run，已写 qid 自动跳过（续跑 append）。
 - `eval/gen_hetero_references.py` → `out/hetero_135_references.jsonl`：只用 gold_chunks 文本让 DeepSeek 生成 ≤120 字的中文参考答案（silver，不是人工标注）；有错误前提要纠正，资料不足说不足。
 - `eval/build_hetero_parent_ragas_dataset.py` → `eval/ragas_dataset_hetero_parent.jsonl`（135 行，字段 user_input/response/retrieved_contexts/reference/citations/n_parents/context_chars）。
 - `eval/run_ragas_hetero_parent.py`：设 run_ragas.DS_PATH / OUT_PATH / SUM_PATH 后调 main；输出 `out/ragas_hetero_parent_scores.jsonl`、`out/ragas_hetero_parent_summary.json`。
@@ -17,7 +17,7 @@
 - 上下文：平均 2.59 个父节 / 10,444 字；min 1,292，中位 8,578，max 57,574（hr32）。
 - 4 个父节级 miss：ha11、ha41、hr17、hr22；其中只有 ha11 拒答（答不出来是应得的分）。
 
-## RAGAS（n=135，judge=deepseek-chat，嵌入=bge-small-zh-v1.5）
+## RAGAS
 
 | 指标 | 值 |
 |---|---:|
@@ -58,7 +58,7 @@
 ## 边界与注意事项
 
 - 1 题拒答（ha11）在 RAGAS 中四指标记 0（它的 4 个指标都是 0）。
-- hr08 的 faithfulness 第一次跑为 null：judge 输出被 max_tokens 截断（IncompleteOutputException）。把 llm_factory 的 max_tokens 提到 8192 重跑得 1.0，已回填 `out/ragas_hetero_parent_scores.jsonl` 与 summary（所以 overall faithfulness .9599→.9602）。
+- hr08 的 faithfulness 第一次跑为 null：judge 输出被 max_tokens 截断（IncompleteOutputException）。把 llm_factory 的 max_tokens 提到 8192 重跑得 1.0，已回填 `out/ragas_hetero_parent_scores.jsonl` 与 summary。
 - 参考答案（reference）是由 gold chunk 文本自动生成的 silver，不是人工标注；context_recall 会偏向「gold 在上下文里」的题（131/135 父节级命中）。
 - 这些数字不能与教材 90 题的 RAGAS 直接比：语料/题型/上下文（整节 ~1 万字 vs 5 个 chunk）都不同。
 - context_precision 高与「上下文是整节、含多个相关 chunk」有关；不要解读为检索 Hit@1。

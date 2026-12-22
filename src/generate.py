@@ -169,7 +169,7 @@ def parse_answer(answer: str, k: int) -> tuple[list[int], bool, bool]:
 def citation_coverage(answer: str, candidates: list[dict], citations: list[int]) -> dict[int, float]:
     """粗略校验：答案关键词有多大比例出现在被引块里。
 
-    这不是严格的 faithfulness（严格的要另一套 LLM judge 或人工逐句核对），
+    这不是严格的 faithfulness，
     只用来把“引用了但明显不搭”的情况挑出来复核。
     """
     clean = CITE_RE.sub("", answer)

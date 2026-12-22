@@ -48,9 +48,9 @@
 & "D:/anaconda/envs/minimind/python.exe" src/eval_issues_peft_rerank.py
 ```
 - src/eval_hetero.py 的 meta.corpus 原先写死 "hetero 6719 chunks" → 改为 len(chunk_ids)（6288）。
-- src/eval_issues_peft_rerank.py（新）：HeteroAgentTools.search_kb（bge-m3 + BM25 + reranker + 父节展开）算 Hit。
+- src/eval_issues_peft_rerank.py（新）：HeteroAgentTools.search_kb 算 Hit。
 
 ## 边界/下一步
 - 这 8 条是把 issue 原文改写成中文提问，gold 是按答复中的文档链接/术语手工对到 chunk 的，**不是官方 gold**。
-- 配额：GitHub core 60/h（09:00 剩 53/h？reset 1797703667 到 10:07）；多数剩余候选的网络请求 30s 超时，没拿到。
+- 配额：GitHub core 60/h；多数剩余候选的网络请求 30s 超时，没拿到。
 - 下一步：若要扩到 30 题，需继续筛选（要人工看答复）；要写进简历还要谨慎（n=8 试水不作主要结论）。

@@ -7,13 +7,13 @@
     2) 没被支持的要点合成一条检索 query → HeteroAgentTools.search_kb(query, top_k=5)；
     3) 新命中的父节（按 doc_id+section 去重）追加进同一份 EvidenceStore；
     4) 再检查；done=true / 没有 query / 没有新证据 / 到 max_rounds 就停。
-  最后用与单轮基线相同的生成 prompt（把编号范围 [1]–[5] 换成 [1]–[n]）基于全部证据作答。
+  最后用与单轮基线相同的生成 prompt基于全部证据作答。
 
 保留前次 lazy-expansion（out/agent_lazy_dev*.jsonl）的所有输出，本脚本只写
 out/agent_gap_dev*.jsonl / out/agent_gap_dev_summary.json，不覆盖任何旧结果。
 
 用法：
-  python src/agent_gap_loop.py --qid ha11 --debug   # 单题看逐轮 trace（会真调 API）
+  python src/agent_gap_loop.py --qid ha11 --debug   # 单题看逐轮 trace
   python src/agent_gap_loop.py --limit 3            # 冒烟
   python src/agent_gap_loop.py                      # dev 81 全量（默认 max-rounds 2）
 """
