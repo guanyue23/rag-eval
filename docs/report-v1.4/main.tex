@@ -1,0 +1,779 @@
+% !TEX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\input{preamble.tex}
+\newcommand{\flownode}[1]{\fcolorbox{titlecolor!40}{lightgray}{\parbox{0.40\textwidth}{\centering\small #1}}}
+\newcommand{\flowarr}{\par\vspace{1pt}$\big\downarrow$\par\vspace{1pt}}
+
+\fancyhead[L]{\small\color{gray} 多资料库 Agentic RAG 问答系统}
+\fancyhead[R]{\small\color{gray} 项目总结 \textperiodcentered\ 关月}
+
+\renewcommand{\contentsname}{目录}
+\begin{document}
+
+%% ── 封面 ──
+\begin{center}
+  \vspace{1.2em}
+  {\Huge\bfseries\color{titlecolor} 多资料库 Agentic RAG\\ 问答系统} \\[0.4em]
+  {\LARGE\bfseries\color{titlecolor} 项目总结报告} \\[0.4em]
+  {\large\color{gray!70!black} 从教材单库检索，到证据缺口循环、跨库研究智能体与多轮对话} \\[0.4em]
+  \vspace{0.3em}
+  {\small\color{gray} 三库 15,184 块：教材 698 \;$\vert$\; 异构技术资料 6,288 \;$\vert$\; 新闻 8,198} \\[0.25em]
+  {\small\color{gray} 检索：bge-m3 + BM25 + RRF + CrossEncoder \;$\vert$\; 循环：LangGraph + SQLite} \\[0.25em]
+  {\small\color{gray} 评测：90 + 135 + 2,255 题检索；300 题诊断；20 + 15 题跨库；280 线程 / 595 轮规则评测} \\[0.4em]
+  {\small\color{gray} 关月 \quad 数学（硕士在读） \;$\vert$\; 个人项目} \\[0.4em]
+  {\normalsize\color{titlecolor!80!black}\textbf{版本：v1.4}} \\[0.1em]
+  {\small\color{gray} 2026 年 12 月 23 日} \\[0.5em]
+\end{center}
+
+\section*{项目概览}
+\begin{center}
+{\small
+\begin{tabular}{@{}p{1.8cm}p{15.7cm}@{}}
+\toprule
+\textbf{项目名称} & 多资料库 Agentic RAG 问答系统（rag-eval） \\
+\textbf{角色} & 独立完成：数据清洗与切块、检索、单库证据循环、跨库 Research Agent、多轮入口、评测与文档 \\
+\textbf{技术栈} & Python / PyTorch（CPU）/ sentence-transformers / BM25 / LangGraph / SQLite / FastAPI / MCP / DeepSeek API / RAGAS \\
+\textbf{三库资料} & 教材 698 块 / 90 题；异构技术资料 6,288 块 / 135 题；新闻 8,198 块 / 2,255 题；共 15,184 块 / 2,480 题 \\
+\textbf{阶段一} & 教材起步：结构切块 $\to$ BM25 + 向量 $\to$ RRF $\to$ 跨编码器精排 $\to$ 节去重 $\to$ 带引用生成；90 题与 RAGAS 评测 \\
+\textbf{阶段二} & 按故障依次增加：单库证据缺口循环；跨库 Research Agent；外层多轮聊天入口 \\
+\textbf{关键读数} & 教材库 Hit@1 .6778、MRR@5 .7413（bge-m3）\newline
+新闻循环 Coverage@5 .5343$\to$.7272、AllGold@5 .2475$\to$.4590（2,255 题同题）\newline
+跨库主集 20 题规则通过 20/20；补测 15 题中 7 题多轮，Coverage .7111$\to$.7889 \newline
+多轮 280 线程 / 595 轮：轮基础通过 576/595、轮完整通过 503/595 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\noindent\textbf{一句话主线}：先用可复核的检索指标把教材单库做扎实；再拿失败证据决定下一步改什么——单轮找不到全部证据，就在缺证据时补搜；一个问题要跨库就问不同库；指代不明、真歧义就不猜，先改写或澄清。
+\par\noindent\textbf{读数边界}：本报告的检索覆盖、答案规则通过、引用存在与生成侧 judge 分数都不是语义正确率；不同题集、不同模型版本的读数不横比。详细口径见表中各章与复盘。
+
+\section*{内容导航}
+\begin{center}
+{\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{章节} & \textbf{内容} \\
+\midrule
+两阶段总体架构 & 三库规模、阶段二总图、三种“轮”的对照 \\
+阶段一：教材单库检索 & 架构、模块、8 个事故、RAGAS 生成评测、90 题初版结果 \\
+阶段二（一）：单库多跳 & 证据缺口循环：节点、停止条件、全量 2,255 题结果、失败归因、D1 邻块重答 \\
+阶段二（二）：跨库 Research Agent & 规划分库、合并证据、充分性判断、补搜、引用校验；20 + 15 题结果 \\
+阶段二（三）：多轮聊天入口 & 线程记忆、上下文改写、歧义澄清、语义前门；冻结 280 线程 / 595 轮结果 \\
+两阶段复盘 & 数字如何连起来、可复用方法、可写与不可写边界、下一步 \\
+附录 & 关键参数、文件清单、复现入口 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\vspace{0.4em}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\vspace{0.4em}
+
+%% ══════════════════════════════════════════
+\section{两阶段总体架构}
+
+\noindent 同一套 RAG 工程，面对的问题不只有“从一本书里找一个定义”。阶段一先建立可测的单轮检索底座：从 PDF 清洗和结构切块，到混合召回、精排、去重、引用生成与指标。阶段二再根据失败证据，逐层补三种控制：单库缺证据时的循环，跨库问题的规划与分发，以及用户多次提问时的记忆与澄清。
+
+\subsection{三库：不同难度，不横比}
+\begin{center}
+{\small
+\begin{tabular}{@{}p{1.15cm}p{7.8cm}p{4.7cm}p{2.0cm}@{}}
+\toprule
+\textbf{库} & \textbf{来源与块} & \textbf{特点} & \textbf{题数} \\
+\midrule
+book & 《深度学习入门》正文 289 页；修复 707 个伪标题后保留 205 个结构标题，切成 698 块（平均 272.6 字、最长 394 字） & 9 类题型，含口语化、编号、对比、聚合 & 90 \\
+hetero & 178 份 API 文档、FAQ、技术报告；6,288 块 & 技术资料异构文本 & 135 \\
+news & MultiHop-RAG 新闻语料；8,198 块 & 答案要跨多个新闻块拼证据 & 2,255 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\subsection{阶段二总图：三种控制，各管一类失败}
+\begin{center}
+{\small
+\begin{tabular}{@{}p{0.455\textwidth}p{0.49\textwidth}@{}}
+\toprule
+\textbf{阶段一：单轮检索底座（可直接评测）} & \textbf{阶段二：单轮不够时再控制} \\
+\midrule
+资料 $\to$ 清洗 / 结构切块 $\to$ BM25 + 向量 $\to$ RRF $\to$ 精排 $\to$ 小节去重 $\to$ 前 5 块 $\to$ 带引用生成 &
+外层多轮入口：线程记忆 $\to$ 指代改写；仍有歧义只澄清；校准后的高置信闲聊才走固定模板，其余进研究图 \newline\newline
+跨库 Research Agent：规划 1--3 条查询 $\to$ 按库分发 $\to$ 合并去重 $\to$ 判断够不够 $\to$ 补搜或回答 $\to$ 引用校验 \newline\newline
+单库多跳循环：先取前 5 子块并展开同节父块 $\to$ 证据不足时列缺口、补查询、合并去重、再判（最多 2 轮补搜） \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\noindent 阶段一回答“一次查询找得准不准”；阶段二回答“一次没找全时，系统能知道自己缺什么并决定下一步吗”。这三块不是一条必须全部串起来的流水线：单库多跳循环独立在新闻 2,255 题上做同题对照；跨库 Research Agent 调三库各自的检索器；Chat Gateway 是外层多轮入口，每个可检索回合内部仍调用跨库研究图。各自的边界见后文。
+
+\subsection{三种“轮”不要混在一起}
+\begin{center}
+{\small
+\begin{tabular}{@{}p{2.4cm}p{4.0cm}p{9.1cm}@{}}
+\toprule
+\textbf{系统} & \textbf{这个“轮”是什么} & \textbf{上限与读数口径} \\
+\midrule
+单库新闻循环 & 证据缺口判断一轮（含补搜） & 最大 2 轮：初判之后最多补搜 2 次，共最多 3 次判断；2,255 题初始证据 $\to$ 终轮配对全覆盖率 .5343 $\to$ .7272 \\
+跨库 Research Agent & 一条用户回合内：检索 + 判断 & 最大 3 轮，含第 1 轮，之后最多补搜 2 轮；主集 18 道可答题都在第 1 轮结束，补测 15 题中 7 题多轮 \\
+多轮 Chat Gateway & 用户发一条消息到助手回复 & 共 280 线程 / 595 个用户回合；这是会话层计数，不是检索轮。轮基础通过 576/595、轮完整通过 503/595 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+%% ══════════════════════════════════════════
+\section{阶段一：教材单库检索架构}
+
+
+\subsection{阶段一：教材单库的整体链路}
+
+\noindent 系统分两条链路：\textbf{离线建索引}（一次）与\textbf{在线查询}（每题）。两条链路的公共产物只有两个文件：\texttt{out/chunks.jsonl} 与 \texttt{out/embeddings.npy}。
+
+\begin{center}
+\small
+\begin{minipage}[t]{0.47\textwidth}\centering
+{\small\bfseries\color{titlecolor} 离线建索引}\par\vspace{2pt}
+\flownode{book.pdf（289 页，第 1\textasciitilde 8 章）}\flowarr
+\flownode{clean\_merge.py：解析、过滤页眉页脚、合并段落}\flowarr
+\flownode{fix\_headings.py：正则去伪标题}\flowarr
+\flownode{chunk.py：按小节分组，360/280/50 $\rightarrow$ 698 块}\flowarr
+\flownode{embed.py（bge-small-zh-v1.5，512 维）\\ bm25.py（jieba 分词 + 倒排）}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+{\small\bfseries\color{titlecolor} 在线查询}\par\vspace{2pt}
+\flownode{用户问题}\flowarr
+\flownode{rewrite.py：dual 改写（1 句改写 + 术语）}\flowarr
+\flownode{双路召回：原句路（向量+BM25）\\ 改写路（改写句向量 + 术语 BM25）}\flowarr
+\flownode{hybrid.py：RRF 融合（k=60）\\ 路由：编号题走 BM25}\flowarr
+\flownode{精排（20$\to$5）+ 节去重 $\rightarrow$ top5}\flowarr
+\flownode{generate.py：带引用 [n] 的生成 \\ 拒答：“资料中未提及”}
+\end{minipage}
+\end{center}
+
+\noindent\infobox{两条链路只通过 \texttt{chunks.jsonl} 与 \texttt{embeddings.npy} 耦合：换语料只需重跑离线链路，在线代码一行不改。这是后面“全书扩库”能低成本做的原因。}
+
+\subsection{阶段一：核心模块}
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}p{3.0cm}p{3.2cm}p{9.0cm}@{}}
+\toprule
+\textbf{模块} & \textbf{功能} & \textbf{关键设计} \\
+\midrule
+clean\_merge.py & PDF $\to$ 纯文本 & unstructured 分区（Title/Text 等）→ 过滤页眉页脚 → 按行合并成段 → 写 doc.txt \\
+fix\_headings.py & 标题清洗 & 只留“第 X 章 / X.Y”式真标题；纯数字、代码注释等降级为正文 \\
+chunk.py & 文本 $\to$ 块 & 读 Markdown 结构，按 Title 分节（204 节），节内用 by\_title 切块（360/280/50），块数 698；空 section 记为“第 N 章 · 章导语” \\
+embed.py & 向量化 & bge-small-zh-v1.5（24M，512 维，512 token）；query 加检索前缀，向量归一化；HF\_HUB\_OFFLINE=1 防联网 \\
+bm25.py & 稀疏检索 & jieba 分词 + 倒排索引；k1=1.2、b=0.75；数字/小数保留为整词；停用词过滤 \\
+hybrid.py & 融合/精排/去重 & 向量 + BM25 候选池，RRF（k=60）；CrossEncoder 精排（20→5）；按 section 去重最多 1 条；按 router 动作执行 original/dual/single\_bm25 \\
+router.py & 动态路由 & LLM 三动作语义路由（original / dual / single\_bm25）；只输出 JSON，解析失败回落 original；缓存 out/router\_cache.json \\
+rewrite.py & 双路改写 & dual：一次调用返回 1 句改写 + 1 组术语；两条路各自召回再 RRF 融合；带缓存与失败回落 \\
+decompose.py & 分解 & 对比题按“和/与/vs”拆实体，各取 1 条再合并（实验证明在全书上不划算） \\
+generate.py & 生成 & 5 条 system 约束（只用资料、每句标 [n]、资料不足拒答、$\le$200 字、无开场白）；temperature=0；解析引用/拒答/覆盖率 \\
+ask.py & 统一入口 & Engine 一次性加载，retrieve() 与 ask()；交互模式；--debug 打印名次 \\
+eval/eval.py & 评测 & Hit@1/3/5、MRR@5、Coverage@5、AllGold@5，按题型分组，题集 JSONL 驱动 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\subsection{阶段一：技术选型理由}
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{4.0cm}p{8.6cm}@{}}
+\toprule
+\textbf{选型点} & \textbf{方案} & \textbf{为什么} \\
+\midrule
+切块 & 结构感知（Markdown 标题）+ by\_title & 固定长度会把“一个知识点”切断；Markdown 标题显式可靠，比 PDF 字号启发式稳定（后者在本项目产出 707 个伪标题） \\
+向量模型 & bge-small-zh-v1.5 & 24M 参数、512 维、8GB 单卡可 CPU 跑；检索任务需要的是“句相似度”而非生成能力 \\
+精排 & bge-reranker-base（CrossEncoder） & 单段打分看“query 和这段文字是否相关”，与 BiEncoder 的“各自编码再比余弦”互补；A/B 可开关 \\
+融合 & 手写 RRF（k=60） & 只依赖名次、不需要分数归一；两路分数尺度不同（余弦 vs BM25）不能直接相加 \\
+路由 & LLM 三动作（+编号规则兜底） & original：原句；dual：改写句补语义+术语补字面；single\_bm25：只查一个小节时走字面；编号规则保留作兜底；每题一次判定、缓存可复用 \\
+改名/改写 & LLM dual 改写 + 双路 & 口语题（“训练集准得离谱”）向量与 BM25 都失效；用改写句补语义、术语补字面，原句保留作兜底 \\
+生成 & DeepSeek + 约束提示 & 只做 RAG 的“说”，不做模型的“学”；引用与拒答用规则校验，可评测 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\subsection{阶段一：数据流与关键数量}
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}p{4.2cm}p{5.2cm}p{5.8cm}@{}}
+\toprule
+\textbf{阶段} & \textbf{产物} & \textbf{数量/参数} \\
+\midrule
+解析 & data/doc.txt & 176,068 字、2,151 段、205 标题、204 小节 \\
+切块 & out/chunks.jsonl & 698 块；min 47、avg 272、max 394（>420 字的块 0 个） \\
+向量化 & out/embeddings.npy & 698 $\times$ 512 float，L2 归一化 \\
+BM25 & 内存索引 & 文档数 698，k1=1.2、b=0.75，top-10 候选 \\
+评测 & eval/questions\_v6.jsonl & 90 题、9 题型各 10、gold 覆盖 8 章 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+%% ══════════════════════════════════════════
+\section{阶段一：模块详情}
+
+\subsection{解析与清洗（clean\_merge.py）}
+
+\noindent 流程：PDF $\to$ 元素列表（unstructured，fast 策略）$\to$ 过滤 Header/Footer/PageBreak $\to$ 按行合并成段（句末标点或字数超 400 强制 flush）$\to$ 标题去重 $\to$ 剥段尾 3 位页码 $\to$ 空白规范化 $\to$ 写 doc.txt。
+\par\noindent 两个设计点：\textbf{(1) 段落与块分离}——段落是“书里的自然段”（avg 86 字、不可控），块是“检索单元”（avg 272 字、带 section、可重叠）；\textbf{(2) 只做必要清洗}——页眉页脚与伪标题必须剥，但正文里的代码注释、坐标刻度保留在正文里，由 chunk.py 只按标题语法切分。
+
+\subsection{切块（chunk.py）}
+
+\noindent 切块单位是“元素”而非“字符”：先按 Title 分节（204 节），再在节内按 by\_title 策略装箱。三个参数分工：
+\begin{itemize}
+  \item \textbf{max\_characters=360}：硬上限，超过必断（中文 1 字 $\approx$ 1 token，360 字远低于 bge 的 512 窗口）；
+  \item \textbf{new\_after\_n\_chars=280}：软上限，超过后遇新标题才开新块；
+  \item \textbf{overlap=50}：只在单个元素被硬切时生效，防止句子被切断。
+\end{itemize}
+\noindent 结果：698 块、avg 272、max 394、min 47，没有一块超过 512 token。开头的对照：原参数 600/400/80 在 38 页版本上只有约 57 块、avg 450，会静默截断。
+
+\subsection{向量、BM25 与融合（embed.py / bm25.py / hybrid.py）}
+
+\noindent\textbf{向量}：query 加“为这个句子生成表示以用于检索相关文章：”前缀，段落不加；编码后 L2 归一化，余弦 = 点积。
+\par\noindent\textbf{BM25}：jieba 分词后建倒排；数字串（含小数，如 6.2.3）作为整词保留；停用词过滤；k1=1.2、b=0.75。
+\par\noindent\textbf{融合}：两路各取 top-10，RRF 分数 $\sum 1/(60+\mathrm{rank})$，重排后保留候选池 $\le 20$。
+\par\noindent\textbf{精排}：CrossEncoder 对 (query, 段) 逐对打分，取前 20 重排到 top 5。
+\par\noindent\textbf{节去重}：同一 section 最多 1 条；去重后不足 5 条时，从 20 名候选里按顺序补。
+\par\noindent\textbf{路由}：问题里有 \texttt{数字.数字} 时走 BM25 单路（如 6.1.4），否则走混合。
+\par\noindent\textbf{双路（--dual）}：原句一路（向量 + BM25），改写句 + 术语一路（改写句做向量、术语拼成串做 BM25），两路各自 RRF 后再融合；精排只作用于混合路，编号路不重排。
+
+\subsection{生成与引用（generate.py / ask.py）}
+
+\noindent system 提示 v2 共八条：只用提供的 [1]\textasciitilde[5] 资料；每句标 [n]；资料不足时只输出“资料中未提及”；$\le$200 字；无开场白；资料未给出公式/表格时如实说明；不编造推导；不臆测。\texttt{temperature=0}、\texttt{max\_tokens=600}。
+\par\noindent 输出解析：正则抽引用 \texttt{[n]}、判断拒答串、计算引用覆盖率（jieba 去停用词后，被引段与答案的重合比例，只做提示不做判决）。
+\par\noindent ask.py 交互模式一次性加载索引（9.5 秒），每题约 0.5\textasciitilde 1.5 秒（含 API 调用）；\texttt{--no-llm} 只做检索、\texttt{--debug} 打印每个候选的名次与来源。
+
+%% ══════════════════════════════════════════
+%% ══════════════════════════════════════════
+\section{阶段一：问题与决策（8 个事故故事）}
+
+\subsection{事故 1：707 个伪标题}
+\textbf{现象}：unstructured fast 策略在 38 页上产出 707 个 Title 元素、461 个 UncategorizedText。\textbf{排查}：fast 策略靠字号/加粗/行高启发式；中文按行抽取且无大小写信号。\textbf{根因}：版式启发式与 PDF 的中文排版不匹配。\textbf{解法}：不再依赖字号，改为先输出 Markdown（标题带 \texttt{\#}），用 Markdown 结构分节；再写正则过滤伪标题（标题必须含非数字非点字符）。\textbf{结果}：从 707 个 Title 降到 27 个真标题（38 页版）/ 205 个（全书版）。\textbf{经验}：能靠语法结构就别靠启发式。
+
+\subsection{事故 2：段落 avg 86 字太碎}
+\textbf{现象}：282 段 avg 86 字，其中很多只有一句话。\textbf{排查}：合并规则按句末标点 flush，一句话一段没有被合并。\textbf{根因}：把“段落”当成了“块”。\textbf{解法}：段落保持原样，另做切块：先分节，再在节内按字符预算装箱（360/280/50），得到 97 块（38 页版）avg 276、max 388。\textbf{结果}：块粒度均匀、可溯源（带 section）、块数在 80\textasciitilde120 区间。\textbf{经验}：段落是“书”的单位，块是“检索”的单位。
+
+\subsection{事故 3：600 字块会静默截断}
+\textbf{现象}：初版参数 600/400/80，块数只有约 57、avg 450。\textbf{根因}：bge-small-zh-v1.5 窗口 512 token，中文约 1 字 = 1 token，600 字会被静默截断（不报错）。\textbf{解法}：由窗口反推 360 字，新参数 360/280/50。\textbf{结果}：698 块、max 394、超 420 字的块 0 个。\textbf{经验}：参数要从模型的物理约束推，不要凭手感。
+
+\subsection{事故 4：预览截断误判“断句”}
+\textbf{现象}：chunk 预览里 c0002 以“在前”结尾，怀疑句子被切断。\textbf{排查}：写 peek.py 打印头部/尾部 120 字和 doc.txt 中“在前”的上下文。\textbf{根因}：\texttt{str(chunk)[:120]} 截断，不是数据丢失。\textbf{解法}：\texttt{repr()} 查看全文、打印 HEAD/TAIL 两段。\textbf{经验}：边界问题必须看 repr，不能看截断预览。
+
+\subsection{事故 5：RRF 并列与文档顺序}
+\textbf{现象}：同一 RRF 分的候选，顺序由输入文档顺序（chunk id）决定，top5 不稳定。\textbf{根因}：RRF 只累加 1/(k+rank)，两路各有一个 rank1 时分数完全相等；没有并列规则时按 id 升序排序，而 id 是文档顺序。\textbf{解法}：融合后加四层 tie-break——RRF 分（保留 9 位小数）、命中路数 n\_paths、最小名次 min\_rank、chunk id；同时用“节去重”避免同一小节占满 top5；编号类查询改走 BM25 单路（真正的解法）。\textbf{经验}：任何排序都要明确并列时的规则，否则结果不可复现。
+
+\subsection{事故 6：精排在 compare 题上变差}
+\textbf{现象}：20 题开发集 Hit@1 0.80 不变，但 Hit@3 0.95$\to$0.90、MRR 0.867$\to$0.854；q19/q20 两题排名下降。\textbf{排查}：q19 的 gold 6.1.4 精排分 0.0197，而 6.1.6（Adam 介绍）0.5392；q20 的 gold 6.3.1 第 3、6.4.3 第 4。\textbf{根因}：CrossEncoder 给“两个名字同框”的概述段高分，给“单一定义段”低分；比较题需要两段拼接，单段打分表达不了“覆盖度”。\textbf{解法}：分类型报告 + 判据事先定（留出集 Hit@1$\ge$0.80 才保留）；精排保留为开关，默认关。\textbf{结果}：留出集 0.60$\to$0.80、MRR 0.783$\to$0.900；训练集 Hit@3 微降。\textbf{经验}：小样本上整体指标会掩盖分类型的反转；判据必须事前写下来。
+
+\subsection{事故 7：双路改写与精排不叠加}
+\textbf{现象}：DUAL 无精排 Hit@1 0.567（口语 0.10$\to$0.30），但“DUAL + 精排 + 去重”与“精排 + 去重”在旧题集上完全一样（0.656/0.811/0.867/0.736），口语 0.10$\to$0.20；题集修订后前者 0.667/0.800/0.856/0.734。\textbf{根因}：精排给定义段低分，而口语题要的正是定义段；改写解决的是“召回”，精排解决的是“排序”，但两者争夺的都是“选哪段”。\textbf{决策}：精排默认开、双路作为可选（\texttt{--dual}）；把“为什么两者不叠加”写成结论，而不是硬凑组合。\textbf{经验}：两种改进是否叠加，是实验问题，不是直觉问题。
+
+\subsection{事故 8：路由把多跳题判成“编号直查”}
+\textbf{现象}：第一版 LLM 路由把 multi\_hop 10 道题全部判成 single\_bm25（因为题干带小节编号），Hit@1 没有提升。\textbf{根因}：路由 prompt 只按“有没有编号”判断，没区分“只查一个小节”与“比较两个小节”。\textbf{解法}：prompt 增加规则——同时提到两个及以上编号、或问区别/关系时选 original；缓存清空重跑。\textbf{结果}：multi\_hop 10/10 改判 original，Hit@1 0.578（无精排）/0.678（+精排+去重），比全双路+精排多 1 题；oracle 0.764，仍有提升空间。\textbf{经验}：路由是分类任务，标签定义要写清“边界条件”，否则模型学的是表面特征。
+
+%% ══════════════════════════════════════════
+\clearpage
+\section{阶段一：生成侧评测（RAGAS 四指标）}
+
+\subsection{为什么做与怎么搭}
+
+\noindent 检索侧有 Hit@K / MRR，生成侧此前只有 5 条人工验收（g01\textasciitilde g05）。RAGAS 把“答得真不真”拆成 4 个可复算的 0\textasciitilde 1 指标：用另一个 LLM（judge）做二元小判断，再算比例。
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}p{3.2cm}p{3.2cm}p{8.8cm}@{}}
+\toprule
+\textbf{指标} & \textbf{输入} & \textbf{算什么} \\
+\midrule
+faithfulness & 答案 + 检索资料 & 把答案拆成断言，逐条判断是否有资料支持；= 有支持断言数 / 总断言数（查幻觉） \\
+answer\_relevancy & 问题 + 答案 & 由答案反推 3 个问题，与原问题算余弦并平均（查是否答非所问；是余弦不是正确率） \\
+context\_precision & 问题 + 参考 + 资料 & 逐条判断 top-5 资料是否相关，按名次加权平均（查排序） \\
+context\_recall & 问题 + 参考 + 资料 & 参考要点被 top-5 覆盖的比例（查是否找全） \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\noindent 实现：\texttt{ragas 0.4.4} 装在项目独立 \texttt{.venv}（不动主环境的 torch/transformers 依赖）；judge = DeepSeek \texttt{deepseek-chat}（\texttt{llm\_factory} + OpenAI client），嵌入 = 本地 \texttt{bge-small-zh-v1.5}（512 维，由 \texttt{eval/embed\_server.py} 在装有 sentence-transformers 的环境以子进程提供）；输入 \texttt{eval/ragas\_dataset.jsonl}（90 行，含 response、top-5 contexts、reference）；4 线程并发、每指标重试 2 次、每题追加写 \texttt{out/ragas\_scores.jsonl}，汇总 \texttt{out/ragas\_summary.json}；全量 90 题约 156 秒。
+
+\subsection{结果（n=90，提示词 v2）}
+
+\noindent 生成端 system 提示由 5 条增至 8 条（补“资料未给出公式/表格时如实说明”“不编造推导”等）后重跑；另建 20 条拒答集（\texttt{eval/refuse\_set.jsonl}）验证：拒答正确 20/20，均未纳入以下四指标。
+
+\begin{center}
+{\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{指标} & \textbf{整体（90 题）} & \textbf{只看作答的 85 题} & \textbf{v1 整体（旧）} \\
+\midrule
+faithfulness & 0.880 & 0.932 & 0.737 \\
+answer\_relevancy & 0.669 & 0.708 & 0.555 \\
+context\_precision & 0.706 & 0.742 & 0.686 \\
+context\_recall & 0.685 & 0.725 & 0.689 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{类型（n=10）} & faithfulness & answer\_relevancy & context\_precision & context\_recall \\
+\midrule
+simple & 1.00 & 0.80 & 0.77 & 0.90 \\
+term & 1.00 & 0.82 & 0.98 & 0.75 \\
+comparison & 0.95 & 0.61 & 0.84 & 0.81 \\
+aggregation & 0.91 & 0.67 & 0.56 & 0.49 \\
+conditional & 0.93 & 0.70 & 0.61 & 0.77 \\
+number & 0.90 & 0.58 & 0.88 & 0.75 \\
+colloquial & 0.47 & 0.30 & 0.20 & 0.15 \\
+multi\_hop & 0.93 & 0.73 & 0.63 & 0.70 \\
+false\_prem & 0.84 & 0.81 & 0.88 & 0.85 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\subsection{分口径：5.6\% 空答与作答子集}
+
+\noindent 90 题里有 \textbf{5 题（5.6\%）}的 response 是“资料中未提及。”（全部是 colloquial 题），RAGAS 对无主张答案记 0；其余 85 题作答，faithfulness 0.932、answer\_relevancy 0.708、precision 0.742、recall 0.725。
+
+\noindent\textbf{读数}：(1) 提示词修改后，空答由 25 题降到 5 题，假前提题从“只会说未提及”变为按资料纠正；(2) colloquial 仍是短板——precision 0.20、recall 0.15，与检索侧“口语题 gold 进前 20 仅 2/10”一致，属召回失败；(3) number 的 precision 0.88、aggregation recall 0.49，仍是“编号定位精确、跨小节覆盖不足”。
+\par\noindent\textbf{边界}：judge 与生成同为 DeepSeek，只用于相对比较与找 badcase，不当绝对分；与人工评分的相关性、重复 3 次取均值均未做；20 条拒答集只验证了拒答正确率 20/20，未纳入以上四指标。
+
+\noindent\textbf{v1.4 口径提示：}上表的 RAGAS（检索增强生成评测框架）四项分数及 25$\to$5 空答读数来自阶段一初版 bge-small 单轮教材链路。换 bge-m3 后只做了检索侧 A/B，没有重跑这些生成侧指标；它们不能贴到跨库 Research Agent 或多轮 Chat Gateway 上，也不能当作语义终答正确率。
+
+\clearpage
+\section{阶段一：成果与复盘}
+
+\subsection{阶段一初版 90 题主结果（bge-small）}
+
+\begin{center}
+{\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{配置} & \textbf{Hit@1} & \textbf{Hit@5} & \textbf{MRR@5} & \textbf{说明} \\
+\midrule
+A 基线（向量+BM25+RRF） & 0.567 & 0.844 & 0.677 & 无精排、无去重 \\
+DUAL（双路改写） & 0.567 & 0.867 & 0.687 & 口语 0.10$\to$0.30 \\
+B 精排+节去重 & 0.656 & 0.856 & 0.728 & 最强单点（+0.089） \\
+DUAL+精排+去重 & 0.667 & 0.856 & 0.734 & 略高于 B \\
+路由（无精排） & 0.578 & 0.867 & 0.691 & 3 动作路由 \\
+路由+精排+去重 & \textbf{0.678} & 0.856 & \textbf{0.739} & 阶段一初版最优 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\begin{center}
+{\small\bfseries Hit@1}\par\vspace{2pt}
+\begin{tabular}{cccc}
+\textcolor{titlecolor!70}{\rule{1.4cm}{1.70cm}} &
+\textcolor{titlecolor!70}{\rule{1.4cm}{1.97cm}} &
+\textcolor{titlecolor!70}{\rule{1.4cm}{1.70cm}} &
+\textcolor{titlecolor!70}{\rule{1.4cm}{2.00cm}} \\[3pt]
+{\scriptsize 0.567} & {\scriptsize 0.656} & {\scriptsize 0.567} & {\scriptsize 0.667} \\
+{\footnotesize A 基线} & {\footnotesize B 精排} & {\footnotesize DUAL} & {\footnotesize DUAL+RD}
+\end{tabular}
+\end{center}
+
+\noindent\textbf{v1.4 教材检索读数更新（bge-m3）。} 同一批 90 题把查询向量模型从 512 维 bge-small-zh-v1.5 换成 1024 维 bge-m3，粗排、精排和节去重不变：默认配置（B 精排 + 节去重）Hit@1 .6556$\to$.6667、MRR@5 .7283$\to$.7357；最优配置（路由 + 精排 + 去重）Hit@1 .6778 不变、MRR@5 .7394$\to$.7413，Hit@5 .8556、Coverage@5 .8444、AllGold@5 .8333。换模型并未让所有配置都上升：无精排的几项 Coverage 留有小回退（$-.0056$ 到 $-.0222$）。这个切换只用于跨库 Research Agent 的 book 分支；旧 \texttt{ask.py} 仍是 bge-small 索引，之后没有重跑跨库与多轮流程。
+
+\subsection{阶段一初版分类型证据（bge-small）}
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{题型} & simple & term & comparison & aggregation & conditional & number & colloquial & multi\_hop & false\_prem \\
+\midrule
+A 基线 & .70 & .50 & .80 & .40 & .30 & .90 & .10 & .90 & .50 \\
+B 精排+去重 & .80 & .90 & .90 & .60 & .40 & .90 & .10 & .90 & .40 \\
+DUAL & .70 & .40 & .80 & .50 & .30 & .90 & .30 & .80 & .40 \\
+DUAL+RD & .80 & .90 & .90 & .60 & .40 & .80 & .20 & 1.00 & .40 \\
+路由 & .70 & .50 & .80 & .40 & .30 & .90 & .30 & .80 & .50 \\
+路由+RD & .80 & .90 & .90 & .60 & .40 & .90 & .20 & 1.00 & .40 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\noindent 读法：精排把 term .50$\to$.90、aggregation .40$\to$.60、comparison .80$\to$.90、simple .70$\to$.80，但 false\_premise .50$\to$.40 会掉、number 不变；双路把 colloquial .10$\to$.30（无精排）；三动作路由+精排把 multi\_hop .90$\to$1.00、colloquial .10$\to$.20，Hit@1 到 .678——不同改进各有自己的适用范围。
+
+\subsection{可复用资产}
+\begin{itemize}
+  \item \textbf{评测体系}：题型分类（9 类）+ 多指标（Hit@1/3/5、MRR、Coverage@5、AllGold@5）+ 留出集纪律 + RAGAS 4 指标（作答/空答分口径）；
+  \item \textbf{判据模板}：任何“该不该开”的功能，先写阈值，再跑 A/B，事后不改阈值；
+  \item \textbf{失败归因路径}：现象 $\to$ 假设 $\to$ 验证（对照实验）$\to$ 结论 $\to$ 边界；
+  \item \textbf{代码资产}：\texttt{hybrid.py} 1081 行，四开关（--route/--rerank/--dedup/--dual）对应四个实验；
+  \item \textbf{文档资产}：\texttt{docs/架构总览.md}、\texttt{notes/001\textasciitilde016}。
+\end{itemize}
+
+\subsection{阶段一的边界：进入阶段二前留下的四个问题}
+\begin{enumerate}
+  \item \textbf{单轮拿不全证据。} 新闻题单次只取前 5 个子块，Coverage$@5$ .4919、AllGold$@5$ .2239；先展开同节父块到 .5343 / .2475，但单轮仍会在证据不全时停下，系统不会自己发现缺口。
+  \item \textbf{多库问题没有统一规划。} 教材 90 题、异构 135 题与新闻 2,255 题各自有检索与评测，但面对一道需要跨库的问题，还没有“拆查询、选库、合并去重、判断够不够”的工作流。
+  \item \textbf{真实多轮输入没有被处理。} “它”“那 r 呢”要先恢复指代；真正有歧义时应先问清；闲聊不应该走检索。前两部分只收一条独立问句，没有线程记忆与澄清。
+  \item \textbf{评测仍是代理。} 检索指标只能说明标准证据是否在上下文中；RAGAS 也是模型 judge 的分数。最终答案是否语义正确，仍需参考答案、独立裁判与人工抽检；这一点贯穿全报告。
+\end{enumerate}
+
+\subsection{阶段一个人复盘}
+\begin{itemize}
+  \item \textbf{做得好的}：每个改进都有对照实验与事前判据；失败也写成结论（分解、gate、双路不叠加）；文档与代码同步。
+  \item \textbf{可以改进的}：评测集样本量偏小（90 题、留出 20 题，单题权重 1.1\%）；多 gold 题的 Coverage 口径要提前定义；LLM 改写引入外部依赖与缓存一致性问题。
+\end{itemize}
+
+%% ══════════════════════════════════════════
+
+
+\section{阶段二：单库多跳证据缺口循环}
+
+\subsection{触发：单轮先查，证据不全才补}
+单库多跳使用 MultiHop-RAG 新闻语料：一个问题常要几个证据块才能拼齐。系统先走普通单轮检索：混合召回、交叉重排，取前 5 个子块，此时 Coverage@5 为 .4919、AllGold@5 为 .2239。若把命中的子块展开为同节父块后不再补查，单轮 Coverage@5 为 .5343、AllGold@5 为 .2475；这是缺口循环的起点。循环不是固定对每道题选多个工具、也不是固定多轮：只有 \texttt{gap\_check}（证据缺口检查）判定当前证据不足，且还有补搜余量时，才生成下一条查询。全量 2,255 题中，1,788 题由 \texttt{gap\_check} 判够，289 题到轮数上限，127 题无新证据，49 题查询重复，2 题解析失败。
+\infobox{触发条件是单轮证据不全。检查节点读完问题、当前证据与已发查询，才决定是结束还是再补一条查询；每条补查仍走同一个新闻检索器，而不是让模型逐题挑多种工具。}
+
+\subsection{节点顺序：缺口检查、补查、重排合并、去重、再判}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{1.55cm}p{9.4cm}p{6.05cm}@{}}
+\toprule
+\textbf{节点} & \textbf{做什么} & \textbf{输出／去向} \\
+\midrule
+初始 & 原问题混合召回、交叉重排，取前 5 个子块；展开同节父块并按父块去重（第 0 轮）。 & 初始证据；单轮 .5343／.2475 \\
+\texttt{gap\_check} & 读问题、当前证据和已发查询，判断是否足够；不足时给出缺失项与下一条查询。 & 足够 → 回答；不足 → 看轮次与停止条件 \\
+补查询 & 新查询走同一套混合召回与交叉重排，取前 5 个子块，再展开同节父块。 & 至多 5 个新候选父块 \\
+合并去重 & 新父块与旧证据按父块编号合并，只加入未见过的块。 & 当前证据，再交 \texttt{gap\_check} \\
+再判 & 同一检查节点重看合并后的证据；够则结束，仍不够则再补。 & 到上限或其它停止条件 → 用当前证据作答 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{max\_rounds=2} 说的是初判后最多再补搜 2 次：第 0、1、2 次检查合计最多 3 次判断。最后一次检查若仍报缺，循环不再检索；不论因足够、上限、重复查询、无新证据还是解析失败而停，都会把当前证据交给 \texttt{answer}。因此到上限不是报错，也不丢证据。
+
+\subsection{全量结果与准确率口径}
+在 2,255 题全量上，父块证据进入缺口循环后 Coverage@5 为 .7272、AllGold@5 为 .4590；相对父块单轮，1,003 题变好、0 题变差。平均每题 1.83 次缺口检查、.89 条新增查询，终轮平均 7.15 个证据块。strict 准确率代理为 .7055，只比较预测答案与参考答案的词重叠，不是语义 judge，不能当作语义正确率。
+
+\subsection{失败归因与邻块只重答诊断}
+在 300 题诊断小样里，被判为足够的 213 题中只有 88 题 Coverage@5 为 1：自称足够不等于全覆盖。125 条覆盖率未满的失败题共缺 192 个标准事实；这些事实所在块都不在证据里，严格子串判定造成的误伤为 0 个。这 192 个缺失事实里，120 个位于已检索文档的其他块，其中 47 个是相邻块。
+D1 取这 300 题的最终证据快照，只补同文档 \texttt{chunk\_index} 恰好 $\pm1$ 的邻块，再原样重答一次 300 题：Coverage@5 .681111 → .759722，AllGold@5 .3867 → .4900（116 → 147 题）。它没有生成新查询，也没有重跑 \texttt{gap\_check}；这是事后只重答诊断，不是新的在线循环，不能据此声称端到端准确率提升。
+边界：Coverage@5、AllGold@5 是证据覆盖指标，strict 准确率代理只是词重叠，不是语义 judge，也不是语义正确率。2,255 题全量循环、300 题诊断小样与 D1 重答的读数按各自批次报告，不跨批次混表，也不当作同题 A/B。
+
+\vspace{0.4em}
+\noindent\textbf{事实来源（4 条）}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item 全量 2,255 题循环：\texttt{out/mh\_b2\_summary.json}（首末 Coverage／AllGold、gained／lost、均值、\texttt{stop\_reasons}）；单轮子块 .4919／.2239 与单轮父块 .5343／.2475：\texttt{out/mh\_b1\_results.json}；\texttt{README.md} 第 4.1 节。
+\item 300 题失败归因（213／88、125／192／120／47／0）：\texttt{notes/038-multihop-v2-badcase.md}；小样汇总：\texttt{out/mh\_b2\_v2\_sample\_summary.json}。
+\item D1：\texttt{out/mh\_b2\_d1\_adjacent\_answer\_summary.json}；说明：\texttt{notes/042-d1-adjacent-answer.md}。
+\item \texttt{max\_rounds=2} 的轮次含义与到限仍作答：\texttt{src/mh\_agent\_loop.py:226--263} 的循环顺序；\texttt{README.md} 第 4.1 节；\texttt{out/mh\_b2\_summary.json} 的 \texttt{stop\_reasons}。
+\end{enumerate}
+
+
+% 阶段二：跨资料库 Research Agent（v1.4 补写）
+\section{阶段二：跨资料库 Research Agent}
+\begingroup
+\setlength{\emergencystretch}{3em}
+
+\subsection{动机与边界}
+
+\noindent 阶段一让三个库各自有了题集和检索器；但一个真实问题可能同时要教材里的定义、技术文档里的参数和一条带日期的新闻。\texttt{src/rag\_service/research\_agent.py} 把“选库 $\to$ 检索 $\to$ 判断够不够 $\to$ 补搜 $\to$ 回答”写成一个 LangGraph 状态图，由证据缺口决定要不要再查一轮。三个库的规模是：
+
+\begin{center}
+{\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{资料库} & \textbf{块数} & \textbf{题数} \\
+\midrule
+\texttt{book}（教材） & 698 & 90 \\
+\texttt{hetero}（技术资料） & 6,288 & 135 \\
+\texttt{news}（新闻） & 8,198 & 2,255 \\
+\midrule
+合计 & \textbf{15,184} & 2,480 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\noindent 即 \texttt{book} 有 698 块、90 题，\texttt{hetero} 有 6,288 块、135 题，\texttt{news} 有 8,198 块、2,255 题，共 15,184 块、2,480 题。三库各自沿用冻结的检索配置；融合发生在选库、收集证据和合并上下文这一层，不是把三个索引混进一个向量空间。本节只写单题的 Research graph（研究状态图）：多轮指代改写、真歧义澄清和闲聊前门由多轮聊天入口处理，不在这个状态图内。
+
+\subsection{状态与节点}
+
+\noindent 状态图的骨架是：
+
+\begin{center}
+\small
+\texttt{START} $\to$ \texttt{planner} $\to$ \texttt{Send} $\to$ \texttt{retrieve\_one} $\to$ \texttt{merge\_evidence} $\to$ \texttt{assess} $\to$ \texttt{answer} $\to$ \texttt{finalize} $\to$ \texttt{END}
+\end{center}
+
+\noindent \texttt{assess} 判不够时会再 \texttt{Send} 一次、回到 \texttt{retrieve\_one}；上面的直线只画判够或触发停止条件后的主路。各节点读什么、写什么、交给谁，见下表。
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}p{2.5cm}p{5.0cm}p{8.5cm}@{}}
+\toprule
+\textbf{节点} & \textbf{读什么} & \textbf{写什么，交给谁} \\
+\midrule
+\texttt{planner} & 问题 + 三库说明（\texttt{book}、\texttt{hetero}、\texttt{news} 各一段目录描述） & 输出一个 JSON：\texttt{intent} 加 1--3 条 \texttt{\{collection, query\}}；JSON 解析失败或清理后为空时，用原问题给三库各发一条，回落为同问题三库查询 \\
+\texttt{retrieve\_one} & 一条查询的 \texttt{collection}、\texttt{query}、\texttt{round} & 调该库检索器取 \texttt{top\_k=5}，把命中、错误和逐层诊断写进 \texttt{retrieval\_events}，交给 \texttt{merge\_evidence} \\
+\texttt{merge\_evidence} & 游标之后的新 \texttt{retrieval\_events} + 已有证据 & 按 \texttt{cid} 去重并累积，\texttt{round} 加 1；空证据记 \texttt{no\_evidence}，第二轮以后零新增记 \texttt{no\_new\_evidence}，其余交 \texttt{assess} \\
+\texttt{assess} & 问题、历史查询、已搜/未搜库、带编号的当前证据 & 输出 JSON：\texttt{sufficient}、\texttt{missing}、最多 2 条 \texttt{next\_queries}；重复的“库 + 查询”会被过滤。够则去 \texttt{answer}，不够且有新查询则再次分发 \\
+\texttt{answer} & 问题 + 带编号的当前证据 & 只依据证据作答，事实句后带 \texttt{[collection:raw\_id]} 引用；证据不足时只输出精确的 \texttt{INSUFFICIENT}。交 \texttt{finalize} \\
+\texttt{finalize} & 回答文本 + 本轮证据的 \texttt{cid} 集合 & 用正则抽出引用，统计合法/非法数量并写记录；\textbf{只校验引用是否存在，不判断引用是否语义支持答案}，然后到 \texttt{END} \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\noindent \textbf{分发。} \texttt{Send} 不是一次性把三库全查一遍：\texttt{planner} 之后，以及 \texttt{assess} 判不够之后，只要 \texttt{next\_step} 是 \texttt{retrieve} 且 \texttt{pending} 非空，状态图就为 \texttt{pending} 里的每条查询各返回一个发往 \texttt{retrieve\_one} 的 \texttt{Send} 任务；一轮发几条查询，就有几个 \texttt{retrieve\_one} 执行。每个 \texttt{retrieve\_one} 只调一个库的检索器一次，把命中写进 \texttt{retrieval\_events}；\texttt{merge\_evidence} 用游标只合并本批新增事件。所有本地向量与重排调用在 \texttt{CrossCorpusRuntime\allowbreak.search} 里被同一把 \texttt{RLock} 串行保护。
+
+\noindent \textbf{重复过滤与补库。} \texttt{assess} 读的是“问题 + 已有全部查询 + 已搜/未搜库 + 带编号的当前证据”，返回 \texttt{sufficient}、\texttt{missing}、\texttt{next\_queries}。\texttt{next\_queries} 最多 2 条；生成时把“库 + 归一化查询”与 \texttt{all\_queries} 比对，重复的丢掉。还有一个不调模型的补库动作：若候选全落在已搜过的库、且仍有未搜过的库，就保留模型候选的第一条，用原问题填满空余槽位去查未搜库，总数仍不超过 2 条。
+
+\noindent \textbf{轮次与停止。} \texttt{max\_rounds=3} 含第一轮：状态里的 \texttt{round} 初始为 0，第一次 \texttt{merge\_evidence} 之后变成 1。\texttt{assess} 在 \texttt{round} 为 1 或 2 时判不够才会再分发，所以第一轮之后最多补 2 轮。停止条件有 \texttt{sufficient}（判定证据够）、\texttt{max\_rounds}（第 3 轮后仍不够）、\texttt{no\_query}（不够但过滤后没有新查询）、\texttt{no\_new\_evidence}（第 2 轮起本轮新增证据为 0）；另有 \texttt{no\_evidence} 及 \texttt{plan\_error}、\texttt{assess\_error}、\texttt{assess\_parse\_error}、\texttt{answer\_error} 等失败出口。前四类都去 \texttt{answer}，由它带引用作答或输出 \texttt{INSUFFICIENT}。一道首轮就够的可答题，典型是 \texttt{planner} $\to$ \texttt{assess} $\to$ \texttt{answer} 共 3 次模型调用；每补一轮，多一次 \texttt{assess}。检索在本地做，不算模型调用。
+
+\subsection{结果与解释}
+
+\subsubsection{主集 20 题：规则全过，但多轮没有被触发}
+
+\noindent 主集 20 题是手写规则验证题，分四类：\texttt{parallel\_multisource} 8 题、\texttt{serial\_bridge} 6 题、\texttt{all\_three} 4 题、\texttt{insufficient} 2 题。结果 \textbf{20/20 规则通过}：18 道可答题的题面正则全部通过且都有合法引用，2 道预期资料不足题在走满 3 轮后以精确的 \texttt{INSUFFICIENT} 拒答；47 条引用全部能在本轮证据集中找到，无效引用 0 条。另有 16/20 题含全部标准证据（\texttt{gold\_evidence\_all}），这是机械诊断，不是答对率。
+
+\noindent 轮次分布更能说明这批题测到了什么：\texttt{stop\_reason} 为 \texttt{sufficient} 的有 18 题、\texttt{max\_rounds} 的 2 题；轮数为 1 的有 18 题、为 3 的有 2 题（cr19、cr20，都是预期不足题）。\textbf{18 道可答题全部第 1 轮就 \texttt{sufficient}} 并直接作答，因此主集没有出现“第一轮不够 $\to$ 补搜 $\to$ 后续答对”的题，\textbf{没有证明多轮补搜比单轮更好}。调用数也对得上：18 道首轮题各 3 次，2 道 3 轮题各 5 次，共 64 次；同一批的用量是 100,950 输入 + 4,476 输出 token，预算价 0.237708 元。
+
+\subsubsection{补测 15 题：多轮确实转起来}
+
+\noindent 为检查循环到底会不会转，另从 MultiHop-RAG 新闻可答题里分层抽了 15 题补测（同一状态图、\texttt{top\_k=5}、\texttt{max\_rounds=3}）。\textbf{7/15 题走过不止一轮}；1/2/3 轮的计数是 8/3/4，\texttt{stop\_reason} 是 \texttt{sufficient} 11、\texttt{max\_rounds} 3、\texttt{no\_query} 1。机械读数上，Coverage 从 .7111 升到 .7889，AllGold 从 8 题升到 9 题；逐题比较为 3 题变好、0 题变差、12 题不变。这里的 Coverage 是：原题 \texttt{evidence\_list} 的 fact 字符串是否作为精确子串出现在检索到的证据文本里（首轮只算第一轮，终轮算全部轮），不是答案语义正确率。两批合计 35 题、120 次模型调用、242,691 输入 + 8,908 输出 token，预算价 0.556646 元。
+
+\subsubsection{口径边界}
+
+\begin{itemize}
+  \item \textbf{\texttt{Send} 不等于并行提速。} \texttt{Send} 只是 LangGraph 的逻辑分发；本地向量模型和重排模型的调用被 \texttt{CrossCorpusRuntime\allowbreak.search} 里同一把 \texttt{RLock} 串行保护。状态图可以把多个 \texttt{retrieve\_one} 排进队列，但检索本身一次只跑一个，不能声称“并行检索提速”；真实吞吐需要另测。
+  \item \textbf{规则通过不是语义准确率。} 20 题主集看的是手写正则检查与引用存在性：\texttt{finalize} 只查 \texttt{[collection:raw\_id]} 是否在本轮证据集合里，\textbf{不判断引用是否语义支持答案}。规则通过、引用合法与答对之间还隔着独立裁判和人工抽检。
+  \item \textbf{不是同题 A/B。} 主集 20 题与补测 15 题是不同题集，评分也不同（前者是手写规则 + 引用检查，后者是 fact 子串 Coverage）；不能拼成同题单轮对多轮的对照，也不能把 .7111 $\to$ .7889 说成主集的提升。主集 18 道可答题全在首轮结束，本就没有多轮增益的证据。主集题面还带书名、库名或日期等来源线索，只能算给定来源的跨库综合，不是盲选库。
+\end{itemize}
+\endgroup
+
+
+% 阶段二：多轮聊天入口（Chat Gateway）（v1.4 补写）
+\section{阶段二：多轮聊天入口（Chat Gateway）}
+
+\begingroup
+\setlength{\emergencystretch}{5em}
+
+\noindent 前面的 Research Agent 把一次跨库提问写成“选库 $\to$ 检索 $\to$ 判断 $\to$ 补搜 $\to$ 回答”，但它的输入是一句已经说完整的独立问句。280 条线程、595 个用户回合里，这样的问句常常不能直接拿到：用户会说“那 r 呢”“它和上一节的方法有什么区别”，要先从上一轮找出“r”和“它”指什么；上一轮列了多个候选时，只问“它呢”就缺了必要信息，系统应先问清是哪一个；还有“你好”“谢谢”等根本不应检索的回合。把 595 个用户回合原样塞进检索循环，等于让 \texttt{planner}（规划器：选资料库、拆查询）替用户猜指代；猜错以后，最多三轮检索都在为错问句补证据，还会为一句问候付规划与判断的调用。
+
+\warning{595 是用户回合数，不是检索轮数。外层一个用户回合进入 Research Agent 后，最多走 3 个检索轮（含第 1 轮）；137 个用户回合用了至少 2 个检索轮。外层轮记的是 thread（线程）里的第几次问答，内层轮只数证据补齐次数，不能混算。}
+
+\begin{center}
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l p{5.5cm}p{7.5cm}@{}}
+\toprule
+\textbf{路由} & \textbf{何时走} & \textbf{这个用户回合的结果} \\
+\midrule
+\texttt{clarify}（先澄清） & 有历史可改写，但问题仍对应多个合理对象、信息不足 & 只回澄清问句；不进语义前门，不检索，无引用 \\
+\texttt{direct}（直接模板） & 已校准的本地语义前门判为六类白名单闲聊之一，且置信度达到阈值 & 返回固定模板；不调生成模型，无引用 \\
+\texttt{retrieve}（检索） & 其余全部情形，包括资料事实题 & 交原 Research Agent；本回合独立预算，最多 3 个检索轮 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\noindent 固定顺序是：先按历史改写成独立问句；判 \texttt{clarify} 就直接结束；否则交本地语义前门，只有白名单高置信闲聊才 \texttt{direct}，其余一律 \texttt{retrieve}。
+
+\subsection{外层记忆：按线程保存，只给改写器最近 3 轮 3000 字}
+
+\noindent Chat Gateway 有自己的外层状态图。\texttt{ChatState.messages} 保存用户可见的消息，\texttt{turns} 逐回合累计响应；\texttt{add\_messages} 追加消息，\texttt{SqliteSaver} 以 \texttt{thread\_id} 为检查点键把状态存进 SQLite。同一线程跨请求、跨进程重启仍能读回：\texttt{POST /api/chat} 提交一回合，\texttt{GET /api/chat/\{thread\_id\}} 读回整条线程；同一 \texttt{thread\_id} 与 \texttt{turn\_id} 的重复提交走幂等路径，线程锁保证同一线程的请求不交叠。响应内嵌 \texttt{research}（研究）原始记录，离线评测直接复用，不用从显示文本反推。
+
+\noindent 上下文改写器 \texttt{context\_resolve} 只在有可见历史时调用。它看到的不是整条线程，而是一个窗口：\texttt{history\_window} 取最近 3 个用户回合，用户与助手文本字数合计不超过 3000；超了就从最旧的一对对话起整对丢掉，最新一对即使单独超 3000 字也保留。无历史的第一轮直接把原话当独立问句，不调改写模型。改写器返回 JSON：\texttt{action} 为 \texttt{ready} 时给 \texttt{resolved\_question} 与 \texttt{used\_turn\_ids}；为 \texttt{clarify} 时给 \texttt{clarification} 与 \texttt{used\_turn\_ids}。它只恢复指代，不作答、不选库。上一轮唯一提到了“LoRA 文档的 Usage 示例”，本轮“那 r 呢？”可改成“LoRA 文档的 Usage 示例里的 r 是多少？”；上一轮列了多个候选，同样的“它呢？”就只能追问指哪一个。
+
+\noindent \texttt{clarify} 经 \texttt{route\_after\_resolve} 直接结束：不进语义前门，不进研究图，没有研究模型调用，\texttt{research} 与 \texttt{citations} 为空。若改写输出不是合法 JSON 或动作非法，按 \texttt{RESOLVER\_FALLBACK} 也转澄清；若原句只是单数追问、改写却擅自扩成“各”“分别”，一道确定性兜底会把 \texttt{ready} 再拦回 \texttt{clarify}。两条都是失败即收口：宁可问清，不押一个猜的指代去检索。
+
+\subsection{语义前门：六类高置信闲聊直达模板，其余交给原研究图}
+
+\noindent 本地语义前门 \texttt{chat\_gate.py} 只回答一件事：这一回合能否跳过检索，用固定闲聊模板结束。白名单只有六个标签：\texttt{greeting}（问候）、\texttt{thanks}（致谢）、\texttt{goodbye}（告别）、\texttt{identity}（询问助手身份）、\texttt{capabilities}（询问能做什么）、\texttt{recap}（复述上一轮用户提问）。要走 \texttt{direct}，必须同时满足：前门已用样本校准、标签在这六类内、置信度不低于该标签的阈值、阈值存在且没有 \texttt{fallback}（回退）。\texttt{direct} 用固定模板作答，不调生成模型、不带引用；\texttt{recap} 读上一条用户消息，不生成摘要。非白名单、低置信、未校准、无阈值、前门异常或没有路由，全部 \texttt{retrieve}。
+
+\noindent 资料事实题绝不能被直接模板回答：它不在白名单，前门也不解释资料、不选库、不生成澄清，只决定“要不要检索”。默认的 \texttt{chat\_app.py} 装的是 \texttt{RetrieveOnlyGate}（只检索门），永远检索；最终跨场景批次由运行器显式装入以 bge-m3 校准的语义前门，才启用 \texttt{direct}。因此看到 \texttt{direct}，说明命中了一个高置信闲聊模板，不是系统在答知识题。
+
+\noindent 进入 \texttt{retrieve} 后，聊天入口不改检索逻辑，只调原来的 \texttt{build\_research\_graph}：把 \texttt{resolved\_question} 当成问题，沿用 \texttt{top\_k=5} 与 \texttt{max\_rounds=3}，返回原记录并嵌入 \texttt{research}。规划、分发、检索、合并、\texttt{assess}（证据够不够的检查）与 \texttt{answer} 都是前面章节的节点；外层聊天消息不会送进 \texttt{ResearchState}，只有改写后的独立问句进入。这里的 3 个检索轮含第 1 轮，是这一用户回合内的证据补齐轮，不是把 595 个用户回合各算一轮。
+
+\noindent 每个用户回合新建一份 \texttt{CostBudget}（成本预算）。同一份预算对象被 \texttt{context\_resolve} 和 Research Agent 在这一回合的每一次模型调用共用，包括规划、不足判断与回答，覆盖本回合上下文改写与检索循环的全部模型调用。额度不足、结构化输出坏掉等会被记为停止原因，不自动重试，也不会透支后续调用。评测另有一个整批共享的硬上限作外层护栏；每回合自己的 \texttt{CostBudget} 只约束本回合。
+
+\subsection{冻结结果：v2 规则离线重评，不是重新生成}
+
+\noindent 最终冻结批次为 8 组、每组 35 条线程，共 280 条线程、595 个用户回合。回答生成后，只用修正后的 v2（第二版）规则对同一批冻结回答做离线重评（重新判分，不重新生成），所以模型调用 0 次、输入与输出 token 均为 0、重评新增费用 0 元，也没有改回答或旧结果。v2 改了 37 个用户回合的 \texttt{checks}（检查项）：答案正则先做 NFKC（Unicode 兼容归一化）并接受同义表述与自然语言拒答，对首轮已经全覆盖的补证题不再硬要求第二轮。\texttt{message}、固定标准证据 \texttt{gold\_cids}、\texttt{expected\_abstain}、\texttt{route}、\texttt{status}、\texttt{expect\_gap} 都没有动。旧 v1（第一版）的轮基础／轮完整为 542/462，线程为 231/166；v2 的四种读数是 576/503、262/202，没有原本通过、重评后转失败的回合。
+
+\noindent v2 的总表如下；线程口径要求该线程的每一轮都通过，不是只看有一轮通过。
+
+\begin{center}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{口径} & \textbf{基础通过（\texttt{base\_pass}）} & \textbf{完整通过（\texttt{full\_pass}）} & \textbf{分母} \\
+\midrule
+用户回合 & 576（96.81\%） & 503（84.54\%） & 595 \\
+线程（每轮都过） & 262（93.57\%） & 202（72.14\%） & 280 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{澄清}：35 个预期澄清轮全部通过，即 35/35；澄清轮不检索，\texttt{full\_pass} 与 \texttt{base\_pass} 相同。
+\item \textbf{应答题}：490 轮里 472 轮基础通过，464 轮的记录最终判为充分（\texttt{sufficient} 为真）。
+\item \textbf{预期拒答}：70 轮里 69 轮基础通过。
+\item \textbf{预期补证}：35 轮中，24 轮首轮已经覆盖全部标准证据块；首轮不足的 11 轮里，8 轮补到至少第 2 个检索轮且终轮全覆盖，另 3 轮没有补齐。\texttt{n\_gap\_recovered} 记的就是这 8 轮。
+\item \textbf{多轮判定与引用}：137 个用户回合的检索轮数不少于 2；答案正文共出现 1,003 次引用，回合内去重后 944 条，指向本轮证据外的无效引用 0 条；检索错误事件 0 个。
+\end{itemize}
+
+\noindent \textbf{两个口径的定义。}\texttt{base\_pass}（基础通过）看接口和答案可用性：HTTP 200，实际 \texttt{status} 与 \texttt{route} 等于预期；答案正则通过（v2 作 NFKC 归一化，允许同义写法与自然语言拒答）；应答题不能意外拒答，至少有一条引用且每个引用 \texttt{cid} 都属于本轮证据；预期拒答题须为 \texttt{INSUFFICIENT} 或明确说资料没有给出，预期澄清题须有澄清文本且 \texttt{research}、\texttt{citations} 为空、研究调用 0 次；有 \texttt{anchor\_any} 的还检查改写后的问句命中必要词。\texttt{full\_pass}（完整通过）在 \texttt{base\_pass} 之上，对检索轮再加过程与证据条件：逐轮 \texttt{retrieval\_events} 存在，\texttt{diagnostics.selected} 与最终证据一致，事件命中与最终证据一致，\texttt{round\_count} 对得上；应答题的 \texttt{sufficient} 为真、\texttt{abstain} 为假、\texttt{stop\_reason} 为 \texttt{sufficient} 且终轮覆盖全部固定 \texttt{gold\_cids}；预期拒答题的 \texttt{sufficient} 为假、\texttt{abstain} 为真且有检索证据；预期补证题只有首轮真的没有覆盖满时，才要求 \texttt{round\_count}$\ge$2 且终轮全覆盖。非检索轮 \texttt{full\_pass} 等于 \texttt{base\_pass}；线程通过指该线程所有轮都通过。
+
+\noindent \textbf{这是规则代理，不是语义正确率。} \texttt{base\_pass} 看的是接口、路由、状态、答案正则与引用是否存在，\texttt{full\_pass} 再加过程诊断、充分性字段与终轮固定证据覆盖；二者都是确定性规则代理。正则命中不等于答案在语义上正确，引用编号在本轮证据里不等于这句话受到该证据支持，固定 \texttt{gold\_cids} 全中也只是证据覆盖。流程没有独立语义裁判或人工抽检，96.81\% 与 84.54\% 不能叫准确率。旧 90 题的 RAGAS（检索增强生成评测框架）四指标不在这个新流程中计算，不能和本表混读。
+
+\noindent \textbf{逐层诊断（同为规则指标）。}\texttt{retrieval\_events} 会记每个检索轮的 collection、query、round 与 diagnostics；其中 \texttt{pre\_rerank} 是粗排候选池，\texttt{reranked} 是精排后前 20，\texttt{selected} 是最终选中的证据，还各带 \texttt{cid}、名次与分数。在 484 个可算逐层诊断的应答题轮上，三层及中间的去重前 top-k 平均 Coverage 依次为 \texttt{pre\_rerank} .986226、\texttt{reranked} .986226、\texttt{rerank\_topk} .951446、\texttt{selected}（即最终证据）.942837；同一批 484 轮的首轮证据平均 Coverage 是 .860021。这里 Coverage 指固定标准证据块 \texttt{gold\_cids} 被相应集合选中的比例，也是规则指标。不能说 \texttt{rerank\_topk} 的 .951446 是最终证据覆盖率：去重截断之后的最终值 .942837 才是。
+
+\noindent\textbf{事实来源（5 条）}
+\begin{enumerate}[leftmargin=1.7em,itemsep=1pt]
+\item \texttt{README.md} 第 4.3、4.4、5、6 节：Chat Gateway 与最终冻结口径。
+\item \path{src/rag_service/chat_agent.py}（记忆窗口、改写、前门路由、\texttt{CostBudget}）、\path{chat_gate.py}（六类白名单）、\path{chat_app.py}（SQLite、幂等、默认门）。
+\item \path{tools/evaluate_cross_scenarios.py}（\texttt{base\_pass}、\texttt{full\_pass}、覆盖率定义）与 \path{tools/rescore_cross_scenarios_final_evalfix_v2.py}（离线重评入口）。
+\item \path{out/cross_scenarios_v1_final_evalfix_v2_summary.json}：\newline \texttt{new\_overall}、\texttt{delta\_overall}、\texttt{inputs} 与 \texttt{measurement\_note}。旧读数取同文件的 \texttt{old\_overall}。
+\item \path{notes/063-cross-scenario-final-evalfix-v2.md} 与 \path{data/cross_scenarios_v1_final_evalfix_v2.jsonl}：37 轮检查修改、修正规则与剩余失败。
+\end{enumerate}
+\endgroup
+
+
+%% ══════════════════════════════════════════
+\section{两阶段复盘：数字如何连起来，以及还缺什么}
+
+\subsection{主线结果表（不同题集不可横比）}
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}p{1.7cm}p{3.0cm}p{5.8cm}p{5.3cm}@{}}
+\toprule
+\textbf{环节} & \textbf{问题} & \textbf{改动 / 对照} & \textbf{读数} \\
+\midrule
+教材单轮 & 单次查询怎样找得又准又能溯源 & 结构切块；BM25 + 向量 $\to$ RRF $\to$ 精排 $\to$ 节去重；从初版到 bge-m3 与路由组合 & 90 题：Hit@1 .5667$\to$.6778；MRR@5 .6772$\to$.7413 \\
+新闻循环 & 一次检索证据不全怎么办 & 先取子块并展开同节父块；证据不足时列缺口、补查询、合并去重、再判 & 2,255 题：Coverage .5343$\to$.7272；AllGold .2475$\to$.4590；1,003 题变好、0 题变差 \\
+失败归因 & 系统称“证据足够”时到底缺什么 & 300 题小样逐条查 125 条反例：192 个缺失事实，0 个字符串误伤；补同文档相邻块后只重答 & Coverage .6811$\to$.7597；AllGold .3867$\to$.4900 \\
+跨库 Research Agent & 一个问题怎样查不同库并决定是否再搜 & 规划 1--3 条查询 $\to$ 按库分发 $\to$ 合并 $\to$ 充分性判断 $\to$ 补搜或回答 $\to$ 引用校验 & 主集 20/20 规则通过；补测 15 题中 7 题多轮，Coverage .7111$\to$.7889 \\
+多轮聊天入口 & 用户说“它/那 r 呢”、有歧义或只是闲聊 & 线程记忆 + 上下文改写；仍有歧义只澄清；高置信闲聊模板；其余走研究图 & 280 线程 / 595 轮：轮基础 576/595、轮完整 503/595；线程完整 202/280 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+\noindent 表中箭头不相同：教材是同一批 90 题的链路读数；新闻循环是同一批 2,255 题的初始与终轮配对；300 题诊断只重答、不是端到端循环；跨库主集与补测是两批题；多轮是另一次 280 线程冻结批次。不要把不同题集、不同模型的分数拼成“总提升”。
+
+\subsection{五条可复用的方法}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{先分清指标，再谈提升。} Hit@K（前 k 是否命标准证据）和 Coverage@5（前 5 条覆盖多少标准证据）只看检索；RAGAS 四项是模型 judge（裁判模型）给出的生成侧分数；基础通过 / 完整通过是确定性规则代理。它们都不是“最终答对率”。比如 300 题中系统自称验证够了的 213 题，只有 88 题 Coverage $=1$，所以“模型说够了”不能直接当评测通过。
+  \item \textbf{用同题配对与失败分类选下一步。} 新闻循环让 1,003 题好、0 题差；125 条反例中 120 个缺失事实在同文档其他块，其中 47 个在相邻块，才引出邻块补全 D1。先被失败模式说服，再加机制，而不是先堆新组件。
+  \item \textbf{给循环定死上限和出口。} 单库循环最大 2 轮、跨库最大 3 轮；还有重复查询过滤、无新证据提前停、解析失败 / 调用失败的结构化出口。循环有明确的停止条件，否则“多查几次”既贵也不一定对。
+  \item \textbf{小样本先验证机制，再决定是否全量。} 单库循环、跨库主集、补测 15 题、多轮 280 线程都是分层验证；小样本 20 题可以找接口与规则问题，却不能当统计准确率。
+  \item \textbf{证据覆盖与答案正确分开验收。} 补到 gold（标准）证据块不等于模型读对；引用编号合法只证明编号在本轮证据集里，不证明这句话被该证据支持。最终语义正确率需要参考答案、独立裁判与人工抽检，本报告没有把它当作已完成的指标。
+\end{enumerate}
+
+\subsection{目前不能声称的}
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item 不能把 96.81\%、84.54\%、Hit@1 或 Coverage 叫语义准确率；没有独立语义裁判或已执行的人工抽检协议。
+  \item 不能说跨库主集证明了多轮收益：18 道可答题全部首轮 sufficient；补测 15 题的结果来自另一批题，不能和主集配对比较。
+  \item 不能把 D1 讲成端到端循环或线上提升：它是对同一批诊断结果的最终证据补同文档相邻块，再只重答一次；重答仍属机制诊断。
+  \item 不能把 20 题 20/20 规则通过外推为总体准确率；主集是手写规则验证题，题面含来源线索，且最终 280 线程也不是盲测。
+  \item 不能称并行检索提速：状态图的 Send 逻辑分发，底层本地向量与重排模型被同一把 RLock 串行保护。
+  \item 不能说 MCP / Function Calling 已接入默认调度，也不能说 Docker 镜像已验收：只做了工具声明、stdio 握手与本地 mock / 冒烟；镜像未构建验收。
+\end{itemize}
+
+\subsection{下一步建议}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{补语义终答评测}：在冻结的 280 线程 / 595 轮及跨库结果上，先准备参考答案，再用独立裁判（另一个模型）做答对判定，并抽人工协议校准。这是把“规则通过”升级为“答对率”的缺口。
+  \item \textbf{把 D1 推进到循环内}：当前只有事后邻块补全的离线读数。D2 应是把邻块展开放进证据缺口检查前后做同题 A/B；必须另立预算、控制上下文长度，不能预设会赢。
+  \item \textbf{增加真正需要多轮的盲测}：跨库主集多数首轮就够，下一次应冻结新的多轮必答题与来源切换题，并报告置信区间、同题对照和失败原因。
+  \item \textbf{把工程边界补齐}：容器构建验收、MCP / 工具调用接入一条明确路径、真实 API 的端到端冒烟；这些是工程验收项，不是研究数字。
+\end{enumerate}
+
+
+%% ══════════════════════════════════════════
+\appendix
+
+\section{关键参数}
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}p{4.0cm}p{11.3cm}@{}}
+\toprule
+\textbf{参数} & \textbf{值} \\
+\midrule
+教材切块 & max=360、new\_after=280、overlap=50；698 块；min 47、avg 272.6、max 394；没有块超过 512 token \\
+阶段一向量（初版） & bge-small-zh-v1.5；512 维；查询前缀“为这个句子生成表示以用于检索相关文章：” \\
+当前跨库 book 向量 & bge-m3；1024 维；只用于跨库 Research Agent 的 book 分支；旧 ask.py 仍用 bge-small 旧索引 \\
+BM25 与融合 & k1=1.2、b=0.75；RRF（倒数排名融合）k=60；候选池 $\le$20；数字 / 小数整词保留 \\
+精排与去重 & bge-reranker-base（CrossEncoder）；20$\to$5；同一 section 最多去重留下 1 条 \\
+阶段一口语化改写 & dual：1 句改写 + 1 组术语；原句一路、改写一路，各自召回后融合；它是早期 90 题对照，不是当前跨库 book 默认 \\
+阶段一生成 & DeepSeek chat；temperature=0；max\_tokens=600；只用给定资料、逐句引用、资料不足拒答 \\
+RAGAS 四指标 & 旧单轮 90 题；judge=deepseek-chat；faithfulness .8801、answer\_relevancy .6689、context\_precision .7057、context\_recall .6848；其他流程未重跑 \\
+单库证据循环 & news 2,255 题；top\_k=5；父子块 union；max\_rounds=2（初判后最多补搜 2 次，共最多 3 次判断）；重复 query 过滤、无新证据提前停 \\
+跨库 Research Agent & top\_k=5；max\_rounds=3（含第 1 轮，之后最多补搜 2 轮）；planner 出 1--3 条 \{collection, query\}；每轮补搜最多 2 条；引用校验看存在性 \\
+多轮 Chat Gateway & SQLite checkpointer 按 thread\_id；记忆窗口最近 3 轮且 3,000 字以内；有历史才 context\_resolve；六类高置信闲聊模板可 direct，其余 retrieve；每回合独立 CostBudget \\
+阶段二评测 & 单库 n=2,255 配对；诊断 300 题；跨库主 20 + 补 15；多轮 280 线程 / 595 回合；都属于规则／检索代理，未做语义终答判分 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\section{文件清单（当前主线的阅读入口）}
+\begin{verbatim}
+rag-eval/
+|-- README.md                  # 当前总览、口径边界与启动命令（以此为准）
+|-- data/                      # 冻结题集、设计说明、重评后的多轮数据
+|-- out/                       # 逐题 JSONL、汇总 JSON、检查点
+|-- src/
+|   |-- chunk.py, fix_headings.py, bm25.py, hybrid.py
+|   |-- ask.py                 # 早期单轮教材入口，仍用旧 bge-small 索引
+|   |-- mh_agent_loop.py, mh_agent_loop_v2.py
+|   |-- mh_agent_loop_v2_langgraph.py
+|   |-- rag_service/
+|   |   |-- research_agent.py, cross_retrieval.py
+|   |   |-- chat_agent.py, chat_app.py, chat_gate.py
+|   |   |-- app.py, mcp_server.py, tools.py
+|-- tools/                     # mock、数据校验、runner、evaluator
+|-- notes/                     # 逐次实验与决策；archive 是历史文档
+`-- results/                   # 90 题等汇总结果
+\end{verbatim}
+
+\noindent 主要证据文件：
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt]
+  \item 教材检索：\path{results/90q_m3_ab_summary.json} 与 \path{out/eval_v6_m3_router_rd.json}
+  \item 技术库：\path{out/eval_hetero_135_bge-m3.json}
+  \item 单库循环：\path{out/mh_b2_summary.json}
+  \item 跨库主集：\path{out/cross_research_v1_eval_summary.json}
+  \item 多轮最终：\path{out/cross_scenarios_v1_final_evalfix_v2_summary.json}
+\end{itemize}
+
+\section{复现入口}
+\noindent 当前仓库 README 第 8 节是权威版本；下面只列 v1.4 重读时最重要的入口。
+\begin{verbatim}
+# 只读校验 / 本地 mock 测试，不调用大语言模型接口
+python tools/test_cross_scenarios_evalfix_v2.py
+python tools/test_research_agent_mock.py
+python tools/test_chat_agent_mock.py
+
+# 启动多轮聊天入口（默认 8001；可检索请求才加载检索运行时）
+$env:PYTHONPATH = "src"
+python -m uvicorn rag_service.chat_app:app --host 127.0.0.1 --port 8001
+
+# 评测 runner 默认 validation only；只有显式 --run 才真实调用模型并写新结果
+python tools/run_cross_scenarios.py --phase final
+\end{verbatim}
+
+\noindent 备注：默认 \texttt{chat\_app.py} 的前门是 RetrieveOnlyGate（永远只检索）；最终跨场景批次由 runner 显式注入校准后的 semantic router（语义路由）前门，才启用 direct（直接模板）。旧教材单轮入口 \texttt{src/ask.py} 仍用 bge-small-zh-v1.5 旧索引，与当前跨库 book 分支的 bge-m3 不同。任何真实调用前先读 README 的限额说明；评测只在校验时不会调用模型。
+
+\end{document}
